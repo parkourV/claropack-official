@@ -3198,5 +3198,64 @@ export const posts = {
       { q: 'Are these 90mm U-shape PET cups suitable for hot drinks?', a: 'The supplied category data does not provide a verified temperature rating for these exact rows. Treat temperature use as Pending factory confirmation and request written documentation before ordering.' }
     ]
   },
+  '90mm-high-foot-pp-carton-planning-guide': {
+    title: '90mm High-Foot PP Cups: Carton Planning by Model',
+    description: 'Compare six 90mm high-foot injection PP cup models from 400ml to 700ml by catalog dimensions, listed weight and carton quantity.',
+    date: '2026-11-26',
+    dateModified: '2026-11-26',
+    author: 'Claropack Sourcing Advisor',
+    img: '/assets/images/prod-pp-hard.webp',
+    excerpt: 'The high-foot PP catalog includes six 90mm models with different capacities, dimensions and listed weights. Use the full row to plan samples and cartons before ordering.',
+    quickFacts: [
+      { label: 'Catalog format', value: '90mm High-Foot PP' },
+      { label: 'Listed capacities', value: '400 / 500 / 520 / 600 / 650 / 700ml' },
+      { label: 'Listed weights', value: '13 / 16.5 / 17.2 / 21 / 24 / 24.5g' },
+      { label: 'Carton quantity', value: '500 pcs per listed model' }
+    ],
+    content: [
+      {
+        type: 'text',
+        h2: 'Why the High-Foot Format Needs a Complete Row',
+        body: 'The injection PP catalog lists six high-foot models at a shared 90mm caliber. Capacity, catalog dimensions, listed weight and carton quantity still vary by model, so the nominal rim is not enough for a sourcing request. Copy the exact model row into your inquiry and request the current production drawing.'
+      },
+      {
+        type: 'comparison',
+        h2: '90mm High-Foot PP Catalog Specifications',
+        body: 'These values reproduce the high-foot rows in the injection PP category data. Confirm dimension order, tolerances, rim profile and the final production revision before ordering.',
+        table: {
+          head: ['Catalog model', 'Caliber', 'Capacity', 'Catalog dimensions', 'Listed weight', 'Carton'],
+          rows: [
+            ['90-400 High-Foot PP', '90 mm', '400 ml', '90 × 122 × 53 mm', '13 g', '500 pcs'],
+            ['90-500 High-Foot PP', '90 mm', '500 ml', '90 × 147 × 53 mm', '16.5 g', '500 pcs'],
+            ['90-520 High-Foot PP', '90 mm', '520 ml', '90 × 156 × 52 mm', '17.2 g', '500 pcs'],
+            ['90-600 High-Foot PP', '90 mm', '600 ml', '90 × 175 × 55 mm', '21 g', '500 pcs'],
+            ['90-650 High-Foot PP', '90 mm', '650 ml', '90 × 183 × 56 mm', '24 g', '500 pcs'],
+            ['90-700 High-Foot PP', '90 mm', '700 ml', '90 × 210 × 53 mm', '24.5 g', '500 pcs']
+          ]
+        }
+      },
+      {
+        type: 'text',
+        h2: 'Plan Cup Holders, Carriers and Storage by Model',
+        body: 'The listed 400ml row is 90 × 122 × 53mm and 13g, while the listed 700ml row is 90 × 210 × 53mm and 24.5g. These differences matter when checking holder clearance, carrier fit, shelf height and storage density. The catalog values are references for model selection, not approval of usable fill level or end-use performance.'
+      },
+      {
+        type: 'text',
+        h2: 'What Remains Pending Factory Confirmation',
+        body: 'The category data does not establish a universal lid or sealing-film match, temperature rating, food-contact document set, printing option, MOQ, price or lead time for every high-foot model. Treat these fields as Pending factory confirmation and request a matched cup-and-closure sample plus the final technical documents.'
+      },
+      {
+        type: 'text',
+        h2: 'What to Include in a Supplier Inquiry',
+        body: 'State the exact model code, 90mm caliber, listed capacity, catalog dimensions, listed weight and 500-piece carton reference. Add your intended beverage, lid or sealing requirement, artwork status and destination market, then ask the factory to confirm the missing commercial and technical fields.'
+      }
+    ],
+    faqs: [
+      { q: 'Which capacities are listed for the 90mm high-foot PP series?', a: 'The current category data lists 400ml, 500ml, 520ml, 600ml, 650ml and 700ml high-foot PP models.' },
+      { q: 'Do the six listed high-foot models use the same carton quantity?', a: 'Each supplied high-foot row lists 500 pieces per carton. Confirm the final packing configuration for the ordered version.' },
+      { q: 'Does the 90mm caliber guarantee one lid for every high-foot model?', a: 'No. Nominal caliber alone does not establish rim-profile or closure compatibility. Test the selected cup and lid or sealing setup together.' },
+      { q: 'Are these high-foot PP cups suitable for hot drinks?', a: 'The supplied category data does not provide a verified temperature rating for these exact rows. Treat temperature use as Pending factory confirmation and request written documentation.' }
+    ]
+  },
 
 }

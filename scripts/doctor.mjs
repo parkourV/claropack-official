@@ -142,7 +142,8 @@ async function run() {
         'https://claropack.com/blog/92mm-pet-cup-size-chart-200ml-500ml',
         'https://claropack.com/blog/90mm-u-shape-pp-cup-size-chart',
         'https://claropack.com/blog/90mm-pet-cup-size-chart-260ml-600ml',
-        'https://claropack.com/blog/90mm-u-shape-pet-cup-size-chart-300ml-700ml'
+        'https://claropack.com/blog/90mm-u-shape-pet-cup-size-chart-300ml-700ml',
+        'https://claropack.com/blog/90mm-high-foot-pp-carton-planning-guide'
     ];
     for (const url of requiredSitemapUrls) {
         if (!sitemap.includes(`<loc>${url}/</loc>`)) {
@@ -223,7 +224,8 @@ async function run() {
         { path: 'blog/90mm-u-shape-pp-cup-size-chart/index.html', route: '/blog/90mm-u-shape-pp-cup-size-chart' },
         { path: 'blog/90mm-pet-cup-size-chart-260ml-600ml/index.html', route: '/blog/90mm-pet-cup-size-chart-260ml-600ml' },
         { path: 'blog/80mm-injection-pp-cup-size-chart/index.html', route: '/blog/80mm-injection-pp-cup-size-chart' },
-        { path: 'blog/90mm-u-shape-pet-cup-size-chart-300ml-700ml/index.html', route: '/blog/90mm-u-shape-pet-cup-size-chart-300ml-700ml' }
+        { path: 'blog/90mm-u-shape-pet-cup-size-chart-300ml-700ml/index.html', route: '/blog/90mm-u-shape-pet-cup-size-chart-300ml-700ml' },
+        { path: 'blog/90mm-high-foot-pp-carton-planning-guide/index.html', route: '/blog/90mm-high-foot-pp-carton-planning-guide' }
     ];
 
     let allPassed = true;
