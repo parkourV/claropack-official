@@ -82,6 +82,7 @@ const routes = [
   "/blog/80mm-injection-pp-cup-size-chart",
   "/blog/90mm-u-shape-pet-cup-size-chart-300ml-700ml",
   "/blog/90mm-high-foot-pp-carton-planning-guide",
+  "/blog/95mm-u-shape-pp-cup-size-chart",
   "/about",
   "/contact"
 ];

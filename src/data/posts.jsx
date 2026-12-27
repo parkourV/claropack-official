@@ -3257,5 +3257,55 @@ export const posts = {
       { q: 'Are these high-foot PP cups suitable for hot drinks?', a: 'The supplied category data does not provide a verified temperature rating for these exact rows. Treat temperature use as Pending factory confirmation and request written documentation.' }
     ]
   },
+  '95mm-u-shape-pp-cup-size-chart': {
+    title: '95mm U-Shape PP Cups: 500ml and 700ml Size Chart',
+    description: 'Compare the two listed 95mm U-shape injection PP cup models by capacity, catalog dimensions, weight and carton quantity before requesting a matched sample.',
+    date: '2026-12-27',
+    dateModified: '2026-12-27',
+    author: 'Claropack Sourcing Advisor',
+    img: '/assets/images/prod-pp-hard.webp',
+    excerpt: 'The injection PP catalog lists two 95mm U-shape models at 500ml and 700ml. Compare their complete rows before confirming the final cup and closure setup.',
+    quickFacts: [
+      { label: 'Catalog format', value: '95mm U-Shape PP' },
+      { label: 'Listed capacities', value: '500 / 700ml' },
+      { label: 'Listed weights', value: '15 / 22g' },
+      { label: 'Carton quantity', value: '500 pcs per listed model' }
+    ],
+    content: [
+      {
+        type: 'text',
+        h2: 'What the 95mm U-Shape PP Rows Show',
+        body: 'The injection PP category data lists two 95mm U-shape models: 95-500 U PP and 95-700 U PP. They share the nominal caliber and listed carton quantity, but their capacity, catalog dimensions and listed weight differ. Use the exact model row in a sourcing request rather than selecting by the 95mm label alone.'
+      },
+      {
+        type: 'comparison',
+        h2: '95mm U-Shape PP Catalog Specifications',
+        body: 'The table reproduces the two 95mm U-shape rows from the injection PP category data. Confirm dimension order, tolerances, rim profile and the current production drawing before ordering.',
+        table: {
+          head: ['Catalog model', 'Caliber', 'Capacity', 'Catalog dimensions', 'Listed weight', 'Carton'],
+          rows: [
+            ['95-500 U PP', '95 mm', '500 ml', '95 × 112 × 70 mm', '15 g', '500 pcs'],
+            ['95-700 U PP', '95 mm', 'Pending factory confirmation', '95 × 155 × 70 mm', '22 g', '500 pcs']
+          ]
+        }
+      },
+      {
+        type: 'text',
+        h2: 'Compare the Complete Model Row Before Sampling',
+        body: 'The 95-500 U PP row lists 500ml, 95 × 112 × 70mm and 15g. The 95-700 U PP row lists 95 × 155 × 70mm and 22g, while the supplied category data leaves its capacity as Pending factory confirmation. These references help identify the intended model, but they do not establish usable fill level, closure compatibility or end-use performance.'
+      },
+      {
+        type: 'text',
+        h2: 'What to Confirm Before Ordering',
+        body: 'Include the exact model code, nominal caliber, listed capacity or the missing capacity confirmation, catalog dimensions, listed weight and carton quantity in the supplier request. Ask for the final drawing and a physical cup-and-closure sample. Rim-profile fit, lid or sealing-film compatibility, temperature rating, food-contact documents, printing, MOQ, price and lead time are 待工厂确认 for the selected model.'
+      }
+    ],
+    faqs: [
+      { q: 'Which 95mm U-shape PP capacities are listed?', a: 'The category data lists a 500ml 95-500 U PP model. The 95-700 U PP row has a pending capacity field and should be confirmed with the factory.' },
+      { q: 'Do both 95mm U-shape models use the same carton quantity?', a: 'Yes. Both supplied rows list 500 pieces per carton. Confirm the final packing configuration for the ordered version.' },
+      { q: 'Which 95mm U-shape model is lighter?', a: 'The 95-500 U PP row lists 15g, while the 95-700 U PP row lists 22g. Confirm production tolerance for the selected model.' },
+      { q: 'Does the 95mm caliber guarantee a matching lid?', a: 'No. Nominal caliber alone does not establish rim-profile or closure compatibility. Test the selected cup and lid or sealing setup together.' }
+    ]
+  },
 
 }
