@@ -61,7 +61,7 @@ export default function BlogList() {
         <div className="container">
           <div className="cat-grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))' }}>
             {postList.map((post) => (
-              <Link to={`/blog/${post.slug}`} className="cat-card" key={post.slug}>
+              <Link to={`/blog/${post.slug}/`} className="cat-card" key={post.slug}>
                 <div className="cat-art" style={{ height: 200 }}>
                   <img src={getBlogImage(post.slug, post.img)} alt={post.title} width="800" height="450" style={{ width: '100%', height: '100%', aspectRatio: '16 / 9', objectFit: 'cover', borderRadius: '12px 12px 0 0' }} loading="lazy" />
                 </div>
@@ -81,7 +81,7 @@ export default function BlogList() {
         <div className="container">
           <h2>Need professional advice on cup materials?</h2>
           <p>Our experts help brands choose the perfect caliber and material for their menu.</p>
-          <Link to="/contact" className="btn btn-primary">Talk to an Expert</Link>
+          <Link to="/contact/" className="btn btn-primary">Talk to an Expert</Link>
         </div>
       </section>
     </>

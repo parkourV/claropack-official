@@ -1,12 +1,16 @@
-import React from 'react'
+import React, { useState, useEffect } from 'react'
+import './catalog.css'
 import { Link, useParams, Navigate } from 'react-router-dom'
 import { useSEO, useJsonLd } from '../seo.jsx'
 import { categories } from '../data/categories.jsx'
-import { fallbackImages, getImage, getVerifiedImage } from '../data/verifiedImages.js'
+import { fallbackImages, getImage } from '../data/verifiedImages.js'
 
 export default function Category() {
   const { slug } = useParams()
   const cat = categories[slug]
+  const [caliber, setCaliber] = useState('')
+  const [capacity, setCapacity] = useState('')
+  useEffect(() => { setCaliber(''); setCapacity('') }, [slug])
   const imgIdx = cat?.specs?.head?.indexOf('Img') ?? -1
   const categoryFallback = slug === 'injection-pp-cups' ? fallbackImages.pp : slug === 'lids-sealing-films' ? fallbackImages.lids : slug === 'paper-pla-cups' ? fallbackImages.paper : fallbackImages.pet
 
@@ -36,38 +40,30 @@ export default function Category() {
             acceptedAnswer: { '@type': 'Answer', text: f.a },
           })),
         },
-        cat.specs.head.includes('Model') && {
-          '@type': 'ItemList',
-          name: cat.name,
-          itemListElement: cat.specs.rows.map((row, i) => ({
-            '@type': 'ListItem',
-            position: i + 1,
-            item: {
-              '@type': 'Product',
-              name: `${row[0]} ${cat.name} ${row[2]}`,
-              image: getImage(imgIdx !== -1 ? row[imgIdx] : cat.img, categoryFallback),
-              description: `${row[2]} capacity, ${row[1]} caliber.`,
-              url: `https://claropack.com/products/${slug}/#${row[0].replace(/\s+/g, '-').toLowerCase()}`,
-              sku: `${slug}-${row[0].replace(/\s+/g, '-').toLowerCase()}-${row[2].replace(/\s+/g, '-').toLowerCase()}`,
-              brand: { '@type': 'Brand', name: 'Claropack' }
-            }
-          }))
-        }
       ].filter(Boolean),
     }
   )
 
-  if (!cat) return <Navigate to="/products" replace />
+  const isCup = slug === 'pet-cold-cups' || slug === 'injection-pp-cups'
+  const category = slug === 'lids-sealing-films' ? 'lids' : slug === 'paper-pla-cups' ? 'paper' : slug === 'pet-cold-cups' ? 'pet' : 'pp'
+  const inquiry = (model) => '/contact/?' + new URLSearchParams({ ...(isCup && model ? { model } : { category }), from: slug }).toString()
+  const rows = cat?.specs.rows ?? []
+  const caliberIdx = cat?.specs.head.indexOf('Caliber') ?? -1
+  const capacityIdx = cat?.specs.head.indexOf('Capacity') ?? -1
+  const options = idx => idx < 0 ? [] : [...new Set(rows.map(row => row[idx]).filter(v=>/^\d/.test(v)))].sort((a, b) => (parseFloat(a.replace(/,/g, '')) || 0) - (parseFloat(b.replace(/,/g, '')) || 0))
+  const visibleRows = rows.filter(row => (!caliber || row[caliberIdx] === caliber) && (!capacity || row[capacityIdx] === capacity))
+
+  if (!cat) return <Navigate to="/products/" replace />
 
   return (
     <>
       <section className="page-hero">
         <div className="container">
           <nav className="breadcrumb" aria-label="Breadcrumb">
-            <Link to="/">Home</Link> <span>/</span> <Link to="/products">Products</Link> <span>/</span> <strong>{cat.name}</strong>
+            <Link to="/">Home</Link> <span>/</span> <Link to="/products/">Products</Link> <span>/</span> <strong>{cat.name}</strong>
           </nav>
           <h1>{cat.h1}</h1>
-          <p>{cat.intro}</p>
+          <p>{cat.intro}</p><a className="text-link" href="#models">Compare models and sizes ↓</a>
         </div>
       </section>
 
@@ -83,7 +79,7 @@ export default function Category() {
               {cat.features.map((f) => <li key={f}>{f}</li>)}
             </ul>
             <div style={{ display: 'flex', gap: 12, marginTop: 18, flexWrap: 'wrap' }}>
-              <Link to="/contact" className="btn btn-primary">Request a Quote</Link>
+              <Link to={inquiry()} className="btn btn-primary">Request a Quote</Link>
               <a href="https://wa.me/8618102511685" target="_blank" rel="noreferrer" className="btn btn-outline">WhatsApp Us</a>
             </div>
 
@@ -114,16 +110,27 @@ export default function Category() {
       <section className="section">
         <div className="container">
           <div className="section-head">
-            <h2>{cat.name} Size Reference</h2>
+            <h2 id="models">{cat.name} Size Reference</h2>
             <p>Listed catalog specifications — request a final drawing and sample for your selected model.</p>
           </div>
+          {isCup && <div className="catalog-filters" aria-label="Filter catalog">
+            <label>Rim diameter<select value={caliber} onChange={e => setCaliber(e.target.value)}>
+              <option value="">All diameters</option>{options(caliberIdx).map(v => <option key={v}>{v}</option>)}
+            </select></label>
+            <label>Capacity<select value={capacity} onChange={e => setCapacity(e.target.value)}>
+              <option value="">All capacities</option>{options(capacityIdx).map(v => <option key={v}>{v}</option>)}
+            </select></label>
+            <button type="button" className="btn btn-outline" onClick={() => { setCaliber(''); setCapacity('') }}>Clear filters</button>
+            <span role="status">{visibleRows.length} of {rows.length} models</span><a className="text-link" href="#specifications">View table ↓</a>
+          </div>}
+          {visibleRows.length === 0 && <p role="status">No models match these filters. <button type="button" onClick={() => { setCaliber(''); setCapacity('') }}>Clear filters</button></p>}
           <div className="product-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '24px', marginBottom: '48px' }}>
-            {cat.specs.rows.map((row, i) => (
+            {visibleRows.map((row, i) => (
               <div key={i} className="product-card" style={{ background: '#fff', border: '1px solid #e2e8f0', borderRadius: '12px', overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
                 <div style={{ height: '220px', background: '#f8fafc', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
                   <img
                     src={getImage(imgIdx !== -1 ? row[imgIdx] : cat.img, categoryFallback)}
-                    alt={`${row[0]} ${cat.name} catalog product`}
+                    loading="lazy" alt={`${cat.name} series example`}
                     width="800"
                     height="800"
                     style={{ width: '100%', height: '100%', objectFit: 'cover' }}
@@ -135,22 +142,22 @@ export default function Category() {
                     {cat.specs.head.slice(1, 3).map((heading, j) => <span key={heading} style={{ fontSize: '0.8rem', padding: '4px 10px', background: '#f1f5f9', borderRadius: '4px', color: '#475569' }}>{heading}: {row[j + 1]}</span>)}
                     {cat.specs.head.includes('Weight') && <span style={{ fontSize: '0.8rem', padding: '4px 10px', background: '#f1f5f9', borderRadius: '4px', color: '#475569' }}>Weight: {row[cat.specs.head.indexOf('Weight')]}</span>}
                   </div>
-                  <p style={{ fontSize: '0.85rem', color: '#64748b', marginBottom: '20px' }}>Confirm order quantity, print options and final specifications.</p>
-                  <Link to="/contact" className="btn btn-primary" style={{ marginTop: 'auto', textAlign: 'center' }}>Request Quote</Link>
+                  <p style={{ fontSize: '0.85rem', color: '#64748b', marginBottom: '20px' }}>Series image. Confirm dimensions and print options for this model.</p>
+                  <Link to={inquiry(row[0])} className="btn btn-primary" style={{ marginTop: 'auto', textAlign: 'center' }}>Request Quote</Link>
                 </div>
               </div>
             ))}
           </div>
           
-          <div className="spec-table-wrap">
+          <div id="specifications" className="spec-table-wrap catalog-table">
             <h3 style={{ fontSize: '1.2rem', marginBottom: '16px' }}>Technical Specification Table</h3>
             <table className="spec-table">
               <thead>
-                <tr>{cat.specs.head.filter((h) => h !== 'Img').map((h) => <th key={h}>{h}</th>)}</tr>
+                <tr>{cat.specs.head.filter((h) => h !== 'Img').map((h) => <th key={h}>{h}</th>)}<th>Quote</th></tr>
               </thead>
               <tbody>
-                {cat.specs.rows.map((row, i) => (
-                  <tr key={i}>{row.filter((_, j) => j !== imgIdx).map((cell, j) => <td key={j}>{cell}</td>)}</tr>
+                {visibleRows.map((row, i) => (
+                  <tr key={i}>{row.filter((_, j) => cat.specs.head[j] !== 'Img').map((cell, j) => <td key={j}>{cell}</td>)}<td><Link className="text-link" to={inquiry(row[0])}>Select →</Link></td></tr>
                 ))}
               </tbody>
             </table>
@@ -179,7 +186,7 @@ export default function Category() {
           </div>
           <div className="cat-grid" style={{ gridTemplateColumns: 'repeat(2, 1fr)', maxWidth: 720, margin: '0 auto' }}>
             {cat.related.map((r) => (
-              <Link to={`/products/${r}`} className="cat-card" key={r}>
+              <Link to={`/products/${r}/`} className="cat-card" key={r}>
                 <div className="cat-art">
                   <img src={getImage(categories[r].img, r === 'injection-pp-cups' ? fallbackImages.pp : r === 'lids-sealing-films' ? fallbackImages.lids : r === 'paper-pla-cups' ? fallbackImages.paper : fallbackImages.pet)} alt={`${categories[r].name} catalog product line`} width="800" height="800" style={{ height: 110, width: 'auto', objectFit: 'contain' }} loading="lazy" />
                 </div>
@@ -193,11 +200,22 @@ export default function Category() {
         </div>
       </section>
 
+      <section className="section">
+        <div className="container">
+          <h2>Buying guides</h2>
+          <ul>
+            <li><Link to="/blog/cup-lid-compatibility-guide/">Cup lid compatibility guide</Link></li>
+            <li><Link to={slug === 'injection-pp-cups' ? '/blog/injection-pp-cup-model-weight-guide/' : slug === 'paper-pla-cups' ? '/blog/paper-vs-pla-cups-guide/' : slug === 'lids-sealing-films' ? '/blog/cup-sealing-film-machine-guide/' : '/blog/pet-cup-capacity-carton-planning-guide/'}>{slug === 'injection-pp-cups' ? 'Injection PP model and weight guide' : slug === 'paper-pla-cups' ? 'Paper vs PLA cups' : slug === 'lids-sealing-films' ? 'Sealing film and machine guide' : 'PET capacity and carton planning'}</Link></li>
+            <li><Link to="/blog/cup-custom-printing-methods-guide/">Custom cup printing methods</Link></li>
+          </ul>
+        </div>
+      </section>
+
       <section className="cta-band">
         <div className="container">
           <h2>Find the right {cat.name} specification</h2>
               <p>Share the exact model, quantity, destination and artwork requirements to request a quotation.</p>
-          <Link to="/contact" className="btn btn-primary">Start Your Inquiry</Link>
+          <Link to={inquiry()} className="btn btn-primary">Start Your Inquiry</Link>
         </div>
       </section>
     </>

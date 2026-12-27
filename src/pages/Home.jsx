@@ -1,7 +1,7 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import { Package, Palette, Factory, ShieldCheck, Truck, Globe } from 'lucide-react'
-import { CupArt } from '../art.jsx'
+import { categories as catalog } from '../data/categories.jsx'
 import { useSEO, useJsonLd } from '../seo.jsx'
 import { posts } from '../data/posts.jsx'
 import { fallbackImages, productImages, verifiedImages, getBlogImage, getImage } from '../data/verifiedImages.js'
@@ -13,14 +13,14 @@ function verifiedArt(src, fallback, alt) {
 }
 
 const categories = [
-  { title: 'PET Cold Cups', slug: 'pet-cold-cups', desc: 'Crystal-clear cups from 74 to 107 mm, with capacities from 3 to 32 oz for boba, iced coffee and smoothies.', art: verifiedArt(productImages.pet93, fallbackImages.pet, 'Clear PET cold cups in multiple sizes') },
-  { title: 'Injection PP Cups', slug: 'injection-pp-cups', desc: 'Hard-wall PP cups for hot and cold drinks, in round, U-shape and square formats.', art: verifiedArt(productImages.ppRound700, fallbackImages.pp, 'Injection PP hard cups') },
+  { title: 'PET Cold Cups', slug: 'pet-cold-cups', desc: 'Compare clear PET cups for boba, iced coffee and smoothies by rim diameter and capacity.', art: verifiedArt(productImages.pet93, fallbackImages.pet, 'Clear PET cold cups in multiple sizes') },
+  { title: 'Injection PP Cups', slug: 'injection-pp-cups', desc: 'Compare round, U-shaped and square PP cups by model and intended use.', art: verifiedArt(productImages.ppRound700, fallbackImages.pp, 'Injection PP hard cups') },
   { title: 'Lids & Sealing Films', slug: 'lids-sealing-films', desc: 'Flat, dome and sipper lids plus PP/PET sealing films matched to each cup caliber.', art: verifiedArt(verifiedImages.ppFlatLid, fallbackImages.lids, 'Verified injection PP flat lid') },
-  { title: 'Paper & PLA Cups', slug: 'paper-pla-cups', desc: 'Single, double and ripple-wall paper cups alongside compostable PLA cold cup options.', art: verifiedArt(null, fallbackImages.paper, 'Paper and PLA beverage cups') },
+  { title: 'Paper & PLA Cups', slug: 'paper-pla-cups', desc: 'Choose a paper wall and coating or ask about PLA cold cups and matching lids.', art: verifiedArt(null, fallbackImages.paper, 'Paper and PLA beverage cups') },
 ]
 
 const whyItems = [
-  { icon: <Package size={22} />, title: 'MOQ from 1,000 pcs', desc: 'Start with a size, quantity and artwork brief that matches your sourcing plan.' },
+  { icon: <Package size={22} />, title: 'Volume Pricing', desc: 'Start with a size, quantity and artwork brief that matches your sourcing plan.' },
   { icon: <Palette size={22} />, title: 'Custom Logo Printing', desc: 'PET, PP and paper cup lines can be specified for branded beverage programs.' },
   { icon: <Factory size={22} />, title: 'ODM / OEM Coordination', desc: 'Discuss custom calibers, capacities and mold requirements with our sourcing team.' },
   { icon: <ShieldCheck size={22} />, title: 'Specification-Led Sourcing', desc: 'Match material, caliber, capacity and lid style before production is arranged.' },
@@ -33,14 +33,14 @@ const solutions = [
     title: 'PET Cold Cup Solutions',
     desc: 'Clear PET cups for cold beverages, with matched lids available across the core caliber range.',
     art: verifiedArt(productImages.pet95, fallbackImages.pet, 'Clear PET cold cups'),
-    points: ['74 / 78 / 90 / 93 / 95 / 98 / 107 mm options', '3 oz to 32 oz capacity range', 'Straight-wall, U-shape and dessert formats', 'Matching flat, dome and sipper lids'],
+    points: ['90 / 92 / 95 / 98 / 107 / 117 mm options', '200 to 1,000 ml listed capacities', 'Straight-wall, U-shape and dessert formats', 'Matching flat, dome and sipper lids'],
     apps: 'Bubble tea · Iced coffee · Smoothies · Desserts',
   },
   {
     title: 'Injection PP Cup Solutions',
-    desc: 'Hard injection-molded PP cups in round, U-shape and square formats for hot and cold drinks.',
+    desc: 'Compare injection-molded PP formats by shape, capacity and serving conditions.',
     art: verifiedArt(productImages.ppFrosted90, fallbackImages.pp, 'Injection PP beverage cups'),
-    points: ['90 / 92 square / 95 mm caliber options', '360 ml to 960 ml capacity range', 'Clear and frosted finishes', 'Compatible with standard sealing machines'],
+    points: ['90 / 92 square / 95 mm caliber options', '260 to 1,000 ml listed capacities', 'Clear and frosted finishes', 'Sample checks for your sealing machine'],
     apps: 'Milk tea chains · Fresh juice · Yogurt drinks',
     flip: true,
   },
@@ -55,8 +55,8 @@ const solutions = [
 
 export default function Home() {
   useSEO({
-    title: 'PET & PP Cups Manufacturer | Custom Packaging — Claropack',
-    description: 'Compare PET cold cups, injection PP cups, lids and paper cups by caliber, capacity and carton data. Request samples and model-specific documents.',
+    title: 'Custom Plastic Cups & Food Packaging Supplier | Claropack',
+    description: 'Compare wholesale PET cold cups and injection-molded PP cups by size. Request custom printing, matching lids and takeaway food packaging in one quote.',
   })
   useJsonLd({
     '@context': 'https://schema.org',
@@ -85,22 +85,21 @@ export default function Home() {
       <section className="hero">
         <div className="container hero-inner">
           <div>
-            <h1>One-Stop Solution for Premium Beverage Packaging</h1>
+            <h1>Custom Plastic Cups &amp; Food Packaging</h1>
             <p className="lead">
-              Factory-direct PET cold cups, injection PP cups, lids and paper cups —
-              custom printed for beverage brands, cafés and distributors worldwide.
+              Source PET and PP cups for your café, drink brand or distribution business. Add printed logos, matching lids and food containers to one order.
             </p>
             <div className="hero-ctas">
-              <Link to="/contact" className="btn btn-primary">Request a Quote</Link>
-              <Link to="/products" className="btn btn-outline">Browse Products</Link>
+              <Link to="/contact/?from=home" className="btn btn-primary">Get a Quote</Link>
+              <Link to="/products/" className="btn btn-outline">Explore Plastic Cups</Link>
             </div>
             <div className="hero-badges">
-              <span className="hero-badge">MOQ from 1,000 pcs</span>
-              <span className="hero-badge">Custom Logo Printing</span>
-              <span className="hero-badge">Food-Grade Materials</span>
+              <Link to="/food-packaging/">Food packaging →</Link>
+              <Link to="/contact/?from=home&intent=print">Custom printing →</Link>
+              
             </div>
           </div>
-          <div className="hero-art"><CupArt straw /></div>
+          <div className="hero-art"><img src="/assets/images/prod-pet.webp" width="2048" height="2048" fetchpriority="high" alt="Clear takeaway cups with lids for iced tea, coffee and matcha" /></div>
         </div>
       </section>
 
@@ -108,11 +107,11 @@ export default function Home() {
         <div className="container">
           <div className="section-head">
             <h2>Product Categories</h2>
-            <p>Four core lines covering everything a beverage brand needs, from cup to lid.</p>
+            <p>Choose a cup, check the finish and request a lid sample for your exact model.</p>
           </div>
           <div className="cat-grid">
             {categories.map((c) => (
-              <Link to={`/products/${c.slug}`} className="cat-card" data-component="product-item" key={c.title}>
+              <Link to={`/products/${c.slug}/`} className="cat-card" data-component="product-item" key={c.title}>
                 <div className="cat-art">{c.art}</div>
                 <div className="cat-body">
                   <h3>{c.title}</h3>
@@ -126,11 +125,12 @@ export default function Home() {
 
       <section className="section alt">
         <div className="container">
+          <div className="food-invite"><div><h2>Serving food alongside drinks?</h2><p>Compare 400, 500 and 700 ml PP dessert buckets or get a combined quote for bowls, takeaway boxes and bags.</p></div><Link className="btn btn-outline" to="/food-packaging/">Explore food packaging →</Link></div>
           <div className="stats-row">
-            <div className="stat"><h3>74–107</h3><p>mm PET cup caliber range</p></div>
-            <div className="stat"><h3>3–32</h3><p>oz PET capacity range</p></div>
-            <div className="stat"><h3>360–960</h3><p>ml injection PP range</p></div>
-            <div className="stat"><h3>1,000</h3><p>pieces custom-print MOQ</p></div>
+            <div className="stat"><h3>90–117</h3><p>mm PET cup caliber range</p></div>
+            <div className="stat"><h3>200–1,000</h3><p>ml PET capacities</p></div>
+            <div className="stat"><h3>260–1,000</h3><p>ml injection PP range</p></div>
+            <div className="stat"><h3>{catalog['pet-cold-cups'].specs.rows.length + catalog['injection-pp-cups'].specs.rows.length}</h3><p>PET &amp; PP models</p></div>
           </div>
         </div>
       </section>
@@ -157,7 +157,7 @@ export default function Home() {
         <div className="container">
           <div className="section-head">
             <h2>Quality You Can Verify</h2>
-            <p>Raw material traceability and finished-product inspection on every order.</p>
+            <p>Ask for samples, drawings and available material documents for your chosen model.</p>
           </div>
           <div className="trust-row" data-component="trust-marquee">
             <span className="trust-badge">Material &amp; caliber guidance</span>
@@ -174,7 +174,7 @@ export default function Home() {
           <div className="section-head">
             <h2>Solutions by Product Line</h2>
           </div>
-          {solutions.map((s) => (
+          {solutions.map((s, index) => (
             <div className={`solution${s.flip ? ' flip' : ''}`} key={s.title}>
               <div className="sol-art">{s.art}</div>
               <div>
@@ -186,7 +186,7 @@ export default function Home() {
                 <p style={{ fontSize: '0.88rem', color: '#64748B', marginBottom: 16 }}>
                   <strong style={{ color: '#0C4A6E' }}>Applications:</strong> {s.apps}
                 </p>
-                <Link to="/contact" className="btn btn-primary">Get Pricing</Link>
+                <Link to={'/contact/?from=home&category='+['pet','pp','lids'][index]} className="btn btn-primary">Get Pricing</Link>
               </div>
             </div>
           ))}
@@ -199,9 +199,9 @@ export default function Home() {
             <h2>Packaging Guides &amp; Sourcing Insights</h2>
             <p>Compare materials, calibers and sizes before you order.</p>
           </div>
-          <div className="cat-grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))' }}>
+          <div className="cat-grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 300px), 1fr))' }}>
             {featuredGuides.map((slug) => (
-              <Link to={`/blog/${slug}`} className="cat-card" key={slug}>
+              <Link to={`/blog/${slug}/`} className="cat-card" key={slug}>
                 <div className="cat-art" style={{ height: 180 }}>
                   <img src={getBlogImage(slug, posts[slug].img)} alt={posts[slug].title} width="800" height="800" style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '12px 12px 0 0' }} loading="lazy" />
                 </div>
@@ -214,7 +214,7 @@ export default function Home() {
             ))}
           </div>
           <div style={{ textAlign: 'center', marginTop: 28 }}>
-            <Link to="/blog" className="btn btn-outline">View All Guides</Link>
+            <Link to="/blog/" className="btn btn-outline">View All Guides</Link>
           </div>
         </div>
       </section>
@@ -223,7 +223,7 @@ export default function Home() {
         <div className="container">
           <h2>Ready to source your custom cups?</h2>
           <p>Send us your size, quantity and logo — our team responds within 24 hours on business days.</p>
-          <Link to="/contact" className="btn btn-primary">Start Your Inquiry</Link>
+          <Link to="/contact/?from=home" className="btn btn-primary">Start Your Inquiry</Link>
         </div>
       </section>
     </>

@@ -1,151 +1,139 @@
-import React, { useState } from 'react'
-import { Link } from 'react-router-dom'
-import { useSEO } from '../seo.jsx'
-import { supabase } from '../supabaseClient'
+import React, { useEffect, useState, useRef } from 'react'
+import { Link, useLocation } from 'react-router-dom'
+import { useSEO, useJsonLd } from '../seo.jsx'
+import { categories } from '../data/categories.jsx'
+import { posts } from '../data/posts.jsx'
+import './quote.css'
+
+const address = 'jackygary6666@gmail.com'
+const chat = 'https://wa.me/8618102511685'
+const types = ['Bulk Order', 'Sample Request', 'Customization / OEM']
+const lines = {pet:'PET Cold Cups',pp:'Injection PP Cups',lids:'Lids & Sealing Films',paper:'Paper & PLA Cups',food:'Food Packaging',mixed:'Multiple / One-stop sourcing'}
+const foods = {takeout:'Takeout containers', bowls:'Paper bowls', deli:'Salad and deli packaging', portion:'Sauce and portion cups', bakery:'Bakery packaging', bags:'Packaging bags'}
+const sources = new Set(['home','products','food-packaging','custom-printed-cups',...Object.keys(categories),...Object.keys(posts)])
+const models = new Map()
+for (const [slug, code] of [['pet-cold-cups','pet'],['injection-pp-cups','pp']]) {
+  for (const [name,rim,capacity] of categories[slug].specs.rows) {
+    models.set(name,{ name, code, details: [name,rim,/^\d/.test(capacity) ? capacity : 'capacity to confirm'].join(' · ') })
+  }
+}
+function defaults(search) {
+  const params = new URLSearchParams(search)
+  const model = models.get(params.get('model'))
+  const item = Object.hasOwn(foods,params.get('item')) ? foods[params.get('item')] : ''
+  const code = model?.code || (item ? 'food' : Object.hasOwn(lines,params.get('category')) ? params.get('category') : 'mixed')
+  const from = sources.has(params.get('from')) ? params.get('from') : 'contact'
+  const kind = types[params.get('intent')==='sample' ? 1 : params.get('intent')==='print' ? 2 : 0]
+  return {model,code,item,from,kind}
+}
 
 export default function Contact() {
-  const [sent, setSent] = useState(false)
-  const [loading, setLoading] = useState(false)
-  const [error, setError] = useState(null)
-
-  useSEO({
-    title: 'Custom PET & PP Cup Quote | Claropack',
-    description: 'Request PET cups, PP cups or lids with your target size, quantity and artwork brief. Response time: within 24 hours on business days.'
-  })
-
-  async function handleSubmit(e) {
-    e.preventDefault()
-    setLoading(true)
-    setError(null)
-
-    const formData = new FormData(e.target)
-    const data = Object.fromEntries(formData.entries())
-
-    try {
-      const { error: sbError } = await supabase
-        .from('inquiries')
-        .insert([data])
-
-      if (sbError) throw sbError
-
-      setSent(true)
-      e.target.reset()
-    } catch (err) {
-      console.error('Error submitting inquiry:', err)
-      setError('Sorry, there was a problem sending your inquiry. Please try again or email us directly.')
-    } finally {
-      setLoading(false)
-    }
-  }
-
-  return (
-    <>
-      <section className="page-hero">
-        <div className="container">
-          <nav className="breadcrumb" aria-label="Breadcrumb">
-            <Link to="/">Home</Link> <span aria-hidden="true">/</span> <span aria-current="page">Contact</span>
-          </nav>
-          <h1>Contact Us</h1>
-          <p>Share your size, quantity and artwork brief. Our response time is within 24 hours on business days.</p>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="container contact-grid">
-          <div className="contact-info">
-            <h2>Talk to Our Sales Team</h2>
-            <p>
-              Tell us your cup size, quantity, target market and whether you need
-              logo printing — we'll reply with pricing, lead time and shipping options.
-            </p>
-            <div className="contact-lines">
-              <div><strong>Email</strong><br /><span>jackygary6666@gmail.com</span></div>
-              <div><strong>WhatsApp / WeChat</strong><br /><span>+86 181 0251 1685</span></div>
-              <div><strong>Factory</strong><br /><span>Guangdong, China</span></div>
-              <div><strong>Response time</strong><br /><span>Within 24 hours on business days</span></div>
-            </div>
-          </div>
-
-          <form className="inquiry-form" data-component="b2b-form" onSubmit={handleSubmit}>
-            {sent && (
-              <div className="form-success">
-                        Thank you! Your inquiry has been recorded. We will get back to you within 24 hours on business days.
-                You can also email us directly at jackygary6666@gmail.com.
-              </div>
-            )}
-            {error && (
-              <div className="form-error" style={{ color: '#dc2626', background: '#fef2f2', padding: '12px', borderRadius: '6px', marginBottom: '16px', fontSize: '0.9rem' }}>
-                {error}
-              </div>
-            )}
-            <div className="form-row">
-              <div className="form-field">
-                <label htmlFor="f-name">Name *</label>
-                <input id="f-name" name="name" required placeholder="Your name" />
-              </div>
-              <div className="form-field">
-                <label htmlFor="f-email">Email *</label>
-                <input id="f-email" name="email" type="email" required placeholder="you@company.com" />
-              </div>
-            </div>
-            <div className="form-row">
-              <div className="form-field">
-                <label htmlFor="f-company">Company</label>
-                <input id="f-company" name="company" placeholder="Company name" />
-              </div>
-              <div className="form-field">
-                <label htmlFor="f-country">Country / Region</label>
-                <input id="f-country" name="country" placeholder="e.g. United States" />
-              </div>
-            </div>
-            <div className="form-row">
-              <div className="form-field">
-                <label htmlFor="f-type">Inquiry Type *</label>
-                <select id="f-type" name="inquiry_type" required defaultValue="">
-                  <option value="" disabled>Select one</option>
-                  <option value="Sample Request">Sample Request</option>
-                  <option value="Bulk Order">Bulk Order</option>
-                  <option value="Customization / OEM">Customization / OEM</option>
-                </select>
-              </div>
-              <div className="form-field">
-                <label htmlFor="f-qty">Order Quantity</label>
-                <select id="f-qty" name="quantity" defaultValue="">
-                  <option value="" disabled>Select range</option>
-                  <option value="1,000 – 10,000 pcs">1,000 – 10,000 pcs</option>
-                  <option value="10,000 – 50,000 pcs">10,000 – 50,000 pcs</option>
-                  <option value="50,000 – 200,000 pcs">50,000 – 200,000 pcs</option>
-                  <option value="Full container (20ft / 40HQ)">Full container (20ft / 40HQ)</option>
-                </select>
-              </div>
-            </div>
-            <div className="form-field">
-              <label htmlFor="f-cat">Product Category</label>
-              <select id="f-cat" name="category" defaultValue="">
-                <option value="" disabled>Select category</option>
-                <option value="PET Cold Cups">PET Cold Cups</option>
-                <option value="Injection PP Cups">Injection PP Cups</option>
-                <option value="Lids & Sealing Films">Lids & Sealing Films</option>
-                <option value="Paper & PLA Cups">Paper & PLA Cups</option>
-                <option value="Multiple / One-stop sourcing">Multiple / One-stop sourcing</option>
-              </select>
-            </div>
-            <div className="form-field">
-              <label htmlFor="f-msg">Message *</label>
-              <textarea
-                id="f-msg"
-                name="message"
-                rows={5}
-                required
-                placeholder="Cup size / caliber, capacity, quantity, logo printing needs, target market..."
-              />
-            </div>
-            <button type="submit" className="btn btn-primary" style={{ width: '100%' }} disabled={loading}>
-              {loading ? 'Sending...' : 'Send Inquiry'}
-            </button>
-          </form>
-        </div>
-      </section>
-    </>
-  )
+  const {search} = useLocation()
+  const [ready,setReady] = useState(false)
+  useEffect(()=>setReady(true),[])
+  useSEO({ title: 'Request a Plastic Cup or Food Packaging Quote | Claropack',
+    description: 'Get a quote or request matched samples for PET cups, PP cups, lids and food packaging. Share your model, destination and order quantity with Claropack.' })
+  useJsonLd({'@context':'https://schema.org','@type':'ContactPage',name:'Contact Claropack sales',url:'https://claropack.com/contact/'})
+  return <QuoteForm key={ready ? search : ''} preset={defaults(ready ? search : '')} />
 }
+
+function QuoteForm({preset}) {
+  const [code,setCode]=useState(preset.code)
+  const [model,setModel]=useState(preset.model)
+  const [kind,setKind]=useState(preset.kind)
+  const [values,setValues]=useState({name:'',email:'',country:'',company:'',quantity:'',message:''})
+  const [status,setStatus]=useState('')
+  const [note,setNote]=useState('')
+  const started=useRef(false)
+  const busy=useRef(false)
+  const track=(event)=>{ window.dataLayer?.push?.({event,source_page:preset.from,product_line:code,model_code:model?.name||''}) }
+  function change(e) {
+    if (!started.current) { started.current=true; track('quote_start') }
+    setValues(v=>({...v,[e.target.name]:e.target.value}))
+    setNote('')
+  }
+  const item=code==='food' && preset.item
+  const subject=kind+' • '+(model?.name||item||lines[code])
+  const message=[model?.details||item||lines[code],values.message.trim(), 'Source: '+preset.from].filter(Boolean).join('\n')
+  const draft=['Hello Claropack,',subject,model?.details,values.message.trim(),values.quantity && 'Quantity: '+values.quantity,values.country && 'Destination: '+values.country,values.name,values.company,values.email,'Source: '+preset.from].filter(Boolean).join('\n')
+  const mail='mailto:'+address+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(draft)
+  const wa=chat+'?text='+encodeURIComponent(draft)
+  const directOnly=import.meta.env.VITE_QUOTE_BACKEND !== 'supabase'
+  async function submit(e){
+    e.preventDefault()
+    if (busy.current || directOnly || status==='sent') return
+    if (!values.name.trim() || (!model && !item && !values.message.trim())) {setStatus('missing'); return}
+    busy.current=true
+    setStatus('sending')
+    try {
+      const row={...values, name:values.name.trim(),email:values.email.trim(),message,inquiry_type:kind,category:code==='food'?lines.mixed:lines[code]}
+      const {supabase}=await import('../supabaseClient')
+      const result=await supabase.from('inquiries').insert([row]).abortSignal(AbortSignal.timeout(10000))
+      if (result.error || result.status<200 || result.status>=300) throw new Error('Unconfirmed')
+      setStatus('sent')
+      track('generate_lead')
+    } catch {
+      setStatus('failed')
+      track('quote_unconfirmed')
+    } finally { busy.current=false }
+  }
+  async function copy(){
+    try {await navigator.clipboard.writeText(draft);setNote('Copied. Paste the request into your email or chat and send it.')}
+    catch {setNote('Select and copy the request below.')}
+  }
+  return <section className="quote-area">
+    <div className="container">
+      <nav className="breadcrumb" aria-label="Breadcrumb"><Link to="/">Home</Link> / Contact</nav>
+      <div className="contact-grid">
+        <div className="quote-intro">
+          <h1>Get a packaging quote</h1>
+          <p>Tell us what you’re packing, how many you need and where to ship. We’ll check the model, printing options and lead time.</p>
+          <div className="quote-direct">
+            <strong>Speak with sales</strong>
+            <a className="sales-address" href={'mailto:'+address}>{address}</a>
+            <a href={chat} target="_blank" rel="noreferrer">WhatsApp · +86 181 0251 1685</a>
+          </div>
+          <p className="quote-hint">Need help choosing? Include a photo of your cup rim, lid or current packaging in your email or chat.</p>
+        </div>
+        {status==='sent' ? <div className="form-success" role="status" ref={el=>el?.scrollIntoView({block:'nearest'})}>
+          <h2>Thank you, we received your request.</h2><p>We’ll reply to {values.email} about {model?.name||item||lines[code]}.</p>
+          <Link to="/products/" className="text-link">Back to the catalog →</Link>
+        </div> :
+        <form className="inquiry-form" method="post" data-component="b2b-form" onSubmit={submit}>
+          {model && <div className="quote-choice"><div><strong>{model.name}</strong><p>{model.details.split(' · ').slice(1).join(' · ')}</p></div><button type="button" onClick={()=>setModel(null)}>Remove</button></div>}
+          {item && <div className="quote-choice"><strong>{item}</strong></div>}
+          <fieldset disabled={status==='sending'}>
+          <div className="form-row">
+            <label className="form-field">Product line<select name="category" value={code} onChange={e=>{setCode(e.target.value);setModel(null);setNote('')}}>
+              {Object.entries(lines).map(([k,n])=><option key={k} value={k}>{n}</option>)}</select></label>
+            <label className="form-field">I need<select name="inquiry_type" value={kind} onChange={e=>setKind(e.target.value)}>{types.map(t=><option key={t}>{t}</option>)}</select></label>
+          </div>
+          <label className="form-field">What should we quote?{!model && !item && !directOnly ? ' *' : ''}
+            <textarea name="message" rows="3" maxLength="1000" required={!model && !item && !directOnly} value={values.message} onChange={change} placeholder={code==='food'?'Food type, portion size, closure and other items…':'Size, lid or film, logo printing and any other packaging…'}/></label>
+          <div className="form-row">
+            <label className="form-field">Order quantity<input name="quantity" maxLength="60" placeholder="e.g. 20,000 pcs" value={values.quantity} onChange={change}/></label>
+            <label className="form-field">Ship to<input name="country" autoComplete="country-name" maxLength="90" placeholder="Country or port" value={values.country} onChange={change}/></label>
+          </div>
+          {!directOnly && <><div className="form-row">
+            <label className="form-field">Name *<input required name="name" autoComplete="name" maxLength="100" value={values.name} onChange={change}/></label>
+            <label className="form-field">Email *<input required name="email" autoComplete="email" type="email" maxLength="160" value={values.email} onChange={change}/></label>
+          </div>
+          <label className="form-field">Company (optional)<input name="company" autoComplete="organization" maxLength="120" value={values.company} onChange={change}/></label>
+          <button type="submit" className="btn btn-primary quote-send">{status==='sending' ? 'Sending…' : status==='failed'?'Try again':'Send inquiry'}</button></>}
+          </fieldset>
+          {status==='missing' && <p role="alert">Please enter your name and a product or project description.</p>}
+          {status==='failed' && <p role="alert">We couldn’t confirm delivery. Your details are still here. Please send your request by email or WhatsApp below.</p>}
+          <div className="quote-alternatives">
+            <p>{directOnly ? 'Choose how to send your request.' : 'Prefer email or WhatsApp?'} Review your draft and press Send in your app.</p>
+            <div><a className={'btn '+(directOnly?'btn-primary':'btn-outline')} href={mail} onClick={()=>track('quote_email_open')}>Open email draft</a>
+              <a className="btn quote-whatsapp" href={wa} onClick={()=>track('quote_whatsapp_open')} rel="noreferrer" target="_blank">Open WhatsApp</a></div>
+            <button type="button" onClick={copy}>Copy request</button>
+            <span role="status">{note}</span>
+            {note.startsWith('Select') && <textarea readOnly rows="6" aria-label="Your request" onFocus={e=>e.target.select()} value={draft}/>}
+          </div>
+        </form>}
+      </div>
+    </div>
+  </section>
+}
+

@@ -6,87 +6,12 @@ import { spawn } from "child_process";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST_DIR = path.resolve(__dirname, "../dist");
-const CHROME_PATH = "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe";
+import { existsSync } from 'node:fs'
+const CHROME_PATH = [process.env.CHROME_PATH, 'C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', '/usr/bin/google-chrome', '/usr/bin/chromium'].find(p=>p && existsSync(p))
 const PORT = Number(process.env.PREVIEW_PORT || 4173);
 
-const routes = [
-  "/",
-  "/products",
-  "/products/pet-cold-cups",
-  "/products/injection-pp-cups",
-  "/products/lids-sealing-films",
-  "/products/paper-pla-cups",
-  "/blog",
-  "/blog/pet-vs-pp-cups",
-  "/blog/cup-lid-compatibility-guide",
-  "/blog/bubble-tea-cup-sizes-guide",
-  "/blog/how-to-import-plastic-cups-from-china",
-  "/blog/pet-cup-weight-cost-guide",
-  "/blog/cup-sealing-film-machine-guide",
-  "/blog/paper-vs-pla-cups-guide",
-  "/blog/cup-caliber-standardization-guide",
-  "/blog/square-injection-pp-cups-branding",
-  "/blog/pet-cup-capacity-carton-planning-guide",
-  "/blog/injection-pp-cup-model-weight-guide",
-  "/blog/cup-lid-weight-caliber-guide",
-  "/blog/paper-cup-wall-types-guide",
-  "/blog/u-shape-fat-cup-guide",
-  "/blog/strawless-sipper-lids-guide",
-  "/blog/injection-vs-thermoformed-cups",
-  "/blog/large-format-30-32oz-cups-guide",
-  "/blog/leak-proof-takeaway-cups-and-carriers",
-  "/blog/us-standard-98mm-pet-cups-guide",
-  "/blog/pet-cups-cold-chain-performance",
-  "/blog/hot-drink-cup-selection-guide",
-  "/blog/custom-printed-cups-guide",
-  "/blog/coffee-cup-sizes-guide",
-  "/blog/food-grade-cups-fda-guide",
-  "/blog/cup-accessories-sleeves-carriers-guide",
-  "/blog/clear-vs-frosted-pp-cups-guide",
-  "/blog/cup-moq-small-order-guide",
-  "/blog/smoothie-and-slush-cup-sizes-guide",
-  "/blog/sustainable-cup-sourcing-guide",
-  "/blog/cafe-cup-buying-guide",
-  "/blog/cup-custom-printing-methods-guide",
-  "/blog/pet-dessert-cups-sourcing-guide",
-  "/blog/u-shape-pet-vs-pp-cups-comparison",
-  "/blog/pet-cup-printing-design-guide",
-  "/blog/90mm-injection-lid-selection-guide",
-  "/blog/starbucks-vs-dunkin-iced-cup-sizes",
-  "/blog/custom-cup-printing-cost-guide",
-  "/blog/pet-cup-recycling-sustainability-guide",
-  "/blog/80mm-caliber-high-foot-injection-cups",
-  "/blog/78mm-pet-cups-5-5oz-8oz-selection-guide",
-  "/blog/93mm-pet-cups-9oz-12oz-selection-guide",
-  "/blog/pet-cup-size-comparison-78mm-93mm",
-  "/blog/95mm-pet-cups-16oz-22oz-selection-guide",
-  "/blog/95mm-pet-pp-menu-planning-guide",
-  "/blog/74mm-pet-dessert-cups-sourcing-guide",
-  "/blog/92mm-square-injection-pp-cups-selection-guide",
-  "/blog/107mm-pet-jumbo-cups-30oz-32oz-guide",
-  "/blog/95mm-round-injection-pp-cups-selection-guide",
-  "/blog/117mm-pet-cup-sizes-330ml-1000ml",
-  "/blog/90mm-flat-bottom-injection-pp-cup-size-chart",
-  "/blog/119mm-pp-cup-size-chart-700ml-1000ml",
-  "/blog/109mm-pp-fruit-bucket-torch-cup-size-chart",
-  "/blog/85mm-anti-scald-screw-lid-pp-cup-chart",
-  "/blog/108mm-1000ml-injection-pp-cup-guide",
-  "/blog/105mm-dessert-bucket-pp-cup-guide",
-  "/blog/82mm-square-pp-cup-size-chart",
-  "/blog/90mm-straight-pp-cup-size-chart",
-  "/blog/90mm-high-foot-pp-cup-size-chart",
-  "/blog/90mm-wide-foot-pp-cup-size-chart",
-  "/blog/92mm-pet-cup-size-chart-200ml-500ml",
-  "/blog/90mm-u-shape-pp-cup-size-chart",
-  "/blog/90mm-pet-cup-size-chart-260ml-600ml",
-  "/blog/80mm-injection-pp-cup-size-chart",
-  "/blog/90mm-u-shape-pet-cup-size-chart-300ml-700ml",
-  "/blog/90mm-high-foot-pp-carton-planning-guide",
-  "/blog/95mm-u-shape-pp-cup-size-chart",
-  "/about",
-  "/contact"
-];
-
+const routes = [...(await fs.readFile(path.join(DIST_DIR,'sitemap.xml'),'utf8')).matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]).pathname.replace(/\/$/,'') || '/')
+if(new Set(routes).size!==routes.length) throw new Error('Duplicate sitemap URL')
 async function waitForPreview() {
   const deadline = Date.now() + 20000;
 
@@ -130,10 +55,21 @@ async function renderRoute(page, route, maxRetries = 2) {
     try {
       console.log(`Prerendering ${route} (Attempt ${i + 1})...`);
       await page.goto(`http://127.0.0.1:${PORT}${route}`, { 
-        waitUntil: "networkidle0", 
+        waitUntil: "domcontentloaded", 
         timeout: 45000 
       });
       
+      await page.waitForFunction(route => document.querySelector('main h1') && document.querySelector('link[rel="canonical"]')?.href === 'https://claropack.com' + (route === '/' ? '/' : route + '/') && document.title.length > 8,{timeout:6000},route)
+      await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))))
+      // Preserve text-node boundaries through HTML serialization for React hydration.
+      await page.evaluate(() => {
+        for (const el of document.querySelectorAll('#root *')) {
+          for (const node of [...el.childNodes]) {
+            if (node.nodeType === 3 && node.previousSibling?.nodeType === 3)
+              el.insertBefore(document.createComment(' '), node)
+          }
+        }
+      })
       const html = await page.content();
       
       // Basic sanity check: content should be reasonably long and contain the brand name
@@ -159,7 +95,7 @@ async function run() {
     console.log("Starting preview server...");
     preview = spawn(
       process.execPath,
-      [path.resolve(__dirname, "../node_modules/vite/bin/vite.js"), "preview", "--host", "127.0.0.1", "--port", PORT.toString()],
+      [path.resolve(__dirname, "../node_modules/vite/bin/vite.js"), "preview", "--host", "127.0.0.1", "--port", PORT.toString(), "--strictPort"],
       { stdio: "inherit" }
     );
     await waitForPreview();
@@ -167,13 +103,20 @@ async function run() {
     browser = await puppeteer.launch({
       executablePath: CHROME_PATH,
       headless: true,
-      args: ['--no-sandbox', '--disable-setuid-sandbox']
+      args: ['--disable-background-networking']
     });
     const page = await browser.newPage();
 
+    await page.setRequestInterception(true)
+    page.on('request',req=>req.url().startsWith('http://127.0.0.1:'+PORT+'/') || req.url().startsWith('data:') ? req.continue() : req.respond({status:200, contentType:'image/gif',body:Buffer.from('R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=','base64')}))
+    const pages = []
     for (const route of routes) {
       const html = await renderRoute(page, route);
       const filePath = path.join(DIST_DIR, route === "/" ? "index.html" : `${route}/index.html`);
+      pages.push([filePath,html])
+    }
+    // Keep the SPA shell unchanged until all routes have been rendered.
+    for (const [filePath,html] of pages) {
       await fs.mkdir(path.dirname(filePath), { recursive: true });
       await fs.writeFile(filePath, html);
       console.log(`Saved to ${filePath}`);

@@ -1,0 +1,76 @@
+import puppeteer from 'puppeteer-core'
+import {preview} from 'vite'
+import {existsSync} from 'node:fs'
+import assert from 'node:assert/strict'
+const executablePath=[process.env.CHROME_PATH,'C:/Program Files/Google/Chrome/Application/chrome.exe','C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe','/usr/bin/chromium'].find(p=>p&&existsSync(p))
+const server=await preview({preview:{host:'127.0.0.1',port:4397,strictPort:true}})
+const base='http://127.0.0.1:4397'
+const browser=await puppeteer.launch({executablePath,headless:true})
+try{
+ const page=await browser.newPage()
+ const errors=[]
+ let outcome=503, requests=[]
+ page.on('pageerror',e=>errors.push(new URL(page.url()).pathname+" "+e.message.slice(0,27)))
+ page.on('console',m=>{if(m.type()==='error' && /react|hydration|Minified/i.test(m.text())) errors.push(m.text())})
+ await page.setRequestInterception(true)
+ page.on('request',r=>{
+   if(r.url().startsWith(base+'/api/inquir') || r.url().includes('.supabase.co/rest/v1/inquiries')){
+     if(r.method()==='POST') requests.push(r.postData())
+     return r.respond({status:r.method()==='OPTIONS'?200:outcome,headers:{'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'*','Access-Control-Allow-Methods':'POST,OPTIONS'},contentType:'application/json',body:JSON.stringify({ok:outcome===201})})
+   }
+   if(r.url().startsWith(base+'/')||r.url().startsWith('data:'))return r.continue()
+   return r.respond({status:200,contentType:'image/gif',body:Buffer.from('R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=','base64')})
+ })
+ async function visit(url){
+   await page.goto(base+url,{waitUntil:'domcontentloaded'})
+   await page.waitForSelector('main h1')
+   await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))))
+   const [w,n]=await page.evaluate(()=>[document.documentElement.scrollWidth-innerWidth,document.querySelectorAll('script[type="application/ld+json"]').length])
+   assert.equal(n,1,url+' schema')
+   if(w>1)errors.push('overflow '+url+' '+w)
+ }
+ for (const width of [375,1366]) {
+   await page.setViewport({width,height:840})
+   for (const u of ['/','/products/','/food-packaging/','/blog/cup-lid-compatibility-guide/','/blog/bubble-tea-cup-sizes-guide/','/products/injection-pp-cups/','/products/pet-cold-cups/']){
+     await visit(u)
+     if(u.includes('guide/')) assert.ok(await page.$('.guide-samples a'))
+     if(u==='/products/pet-cold-cups/'){
+       await page.select('.catalog-filters select','95 mm')
+       assert.equal(await page.$$eval('.catalog-table tbody tr',rows=>rows.length),6)
+       await page.click('main a[href*="95-500"]')
+       await page.waitForSelector('.quote-choice',{timeout:3500})
+       assert.match(await page.$eval('.quote-choice',e=>e.innerText),/95-500 PET/)
+     }
+   }
+   await visit('/contact/?from=bubble-tea-cup-sizes-guide&model=95-500%20U%20PP&intent=sample')
+   await page.waitForSelector('.quote-choice')
+   await page.type('[name=message]','Lids & print')
+   await page.type('[name=quantity]','5800')
+   for(const draft of await page.$$eval('.quote-alternatives a',a=>a.map(x=>x.href))){
+     const url=new URL(draft)
+     const text=url.searchParams.get('body')||url.searchParams.get('text')
+     assert.ok(['95-500 U PP','Sample Request','Lids & print','5800','bubble-tea-cup-sizes-guide'].every(k=>text.includes(k)))
+   }
+   if(await page.$('.quote-send')){
+     outcome=503
+     await page.type('[name=name]','Local QA')
+     await page.type('[name=email]','test@example.invalid')
+     await page.click('.quote-send')
+     await page.waitForSelector('form [role="alert"]',{timeout:4000})
+     assert.equal(await page.$eval('[name=quantity]',e=>e.value),'5800')
+     outcome=201
+     await page.click('.quote-send')
+     await page.waitForSelector('.form-success',{timeout:5000})
+     assert.ok(requests.at(-1).includes('95-500 U PP'))
+   }
+   await visit('/contact/?category=food&item=bowls&from=food-packaging')
+   await page.waitForFunction(()=>document.querySelector('.quote-choice')?.textContent.includes('Paper bowls'),{timeout:3000})
+   await visit('/contact/?model=unknown&from=Unknown')
+   assert.equal(await page.$('.quote-choice'),null)
+   console.log('Passed',width,'px')
+ }
+ console.log('Simulated database calls:',requests.length)
+ assert.deepEqual([...new Set(errors)],[])
+}finally{await browser.close();server.httpServer.close()}
+
+

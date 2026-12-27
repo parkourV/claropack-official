@@ -54,123 +54,81 @@ export const posts = {
   },
   'cup-lid-compatibility-guide': {
     title: 'Plastic Cup Sizes Chart: 90mm, 95mm & 98mm Lid Compatibility',
-    description: 'Use this plastic cup sizes chart to compare 90mm, 95mm and 98mm calibers, then match PET and PP cups with the correct flat, dome or sipper lid after sample testing.',
+    description: 'Compare 90mm, 95mm and 98mm plastic cup rims, lid styles and sample checks for PET and PP beverage packaging.',
     date: '2026-07-30',
-    dateModified: '2026-09-05',
+    dateModified: '2026-12-27',
     author: 'Claropack Technical Team',
     img: '/assets/images/prod-lids.webp',
-    excerpt: 'Lid mismatch is a top cause of customer complaints. Our engineering guide explains the caliber system and how to standardize your inventory with 90mm, 95mm, and 98mm universal lids.',
+    excerpt: 'Use nominal rim sizes to shortlist lids, then verify the exact cup, closure and sealing setup before ordering.',
     quickFacts: [
-      { label: 'Calibers', value: '90, 92, 95, 98, 107, 119 mm' },
-      { label: 'PET Lid Types', value: 'Flat, dome, sipper and panda' },
-      { label: 'PP Lid Types', value: 'Injection single-hole and double-hole' },
-      { label: 'Matching Rule', value: 'Match the lid to the cup rim diameter' }
+      { label: 'Rim sizes', value: '90, 95 and 98 mm are size references' },
+      { label: 'Lid styles', value: 'Flat, dome and sipper options vary by model' },
+      { label: 'Fit check', value: 'Confirm rim profile and test physical samples' },
+      { label: 'Sealing film', value: 'Confirm cup material, film and machine settings' }
     ],
     content: [
-      {
-        type: 'text',
-        h2: 'Plastic Cup Sizes: Start With the Rim Diameter',
-        body: 'A plastic cup sizes chart is useful only when it keeps caliber separate from capacity. In the beverage packaging industry, caliber refers to the outer rim diameter, while capacity describes the listed drink volume. The 90mm, 95mm and 98mm rows below are size references; the final lid fit still depends on the exact rim profile and sample check.'
-      },
-      {
-        type: 'comparison',
-        h2: 'Cup Caliber & Lid Matching Chart',
-        body: 'Use this reference chart to find the right lid for your beverage type. All Claropack cups are engineered to these precise tolerances.',
-        table: {
-          head: ['Caliber', 'Typical Volume', 'Compatible Lid Types', 'Material Type'],
+      { type: 'text', h2: 'Plastic Cup Sizes: Start With the Rim Diameter',
+        body: 'Caliber is the nominal outer rim diameter. It is separate from cup capacity. Two cups marked with the same caliber can have different rim profiles and tolerances, so diameter alone cannot establish lid fit.' },
+      { type: 'comparison', h2: 'Cup Caliber and Lid Selection Chart',
+        body: 'Use these size references to start a sample request. A lid must be checked against the exact cup model and material before purchase.',
+        table: { head: ['Nominal rim', 'Selection starting point', 'What to verify'],
           rows: [
-            ['90 mm', '12oz, 16oz, 22oz', 'Flat, Dome, Sipper, Panda', 'PET or Injection PP'],
-            ['92 mm', '650ml, 960ml', 'Square-fit Injection Lids', 'PP (Specialty Square)'],
-            ['95 mm', '16oz, 22oz, 24oz', 'Universal Flat/Dome, U-shape lids', 'PET or PP'],
-            ['98 mm', '16oz, 20oz, 24oz', 'High-clarity PET Flat/Dome', 'PET (US Standard)'],
-            ['107 mm', '30oz, 32oz', 'Jumbo Flat/Dome', 'PET (Super-size)']
-          ]
-        }
-      },
-      {
-        type: 'text',
-        h2: 'Flat vs. Dome vs. Sipper Lids',
-        body: 'Which lid should you choose? Flat lids are cost-effective for standard iced coffees and teas. Dome lids are essential for drinks topped with whipped cream or fruit. Sipper lids (strawless) are becoming the preferred choice in eco-conscious markets to reduce plastic straw usage. At Claropack, our PET lids feature a "Snap-Lock" rim design to prevent accidental pops and leaks during delivery.'
-      }
+            ['90 mm', 'Check model-specific flat or dome options', 'Rim profile and retention'],
+            ['95 mm', 'Compare PET and PP models separately', 'Exact lid fit and material pairing'],
+            ['98 mm', 'Request the corresponding lid drawing or sample', 'Rim dimensions and fit'],
+            ['Other sizes', 'Confirm the exact catalog model', 'Closure availability and fit']
+          ] } },
+      { type: 'text', h2: 'Flat, Dome or Sipper Lid?',
+        body: 'A flat lid can suit drinks without tall toppings. A dome provides extra headroom, while a sipper may allow drinking without a straw. Check opening design, local requirements and the fit of the chosen lid with the actual cup.' },
+      { type: 'text', h2: 'How to Check a Sealing Film and Machine',
+        body: 'Specify the cup model and material, film specification and sealing machine make and model. Ask the supplier to confirm the pairing and recommended settings, then run a sample trial for seal integrity and opening performance. Do not assume PET and PP share a film or that every sealer accepts the same cup.' },
+      { type: 'text', h2: 'What to Send for a Lid Sample',
+        body: 'Share the cup model or drawing, nominal rim diameter, material, preferred lid style and order quantity. If using film, include your machine details and intended drink conditions. Request written confirmation of fit and any temperature limits for the selected combination.' }
     ],
     faqs: [
-      { q: 'What plastic cup sizes are covered in this chart?', a: 'The chart covers 90mm, 92mm, 95mm, 98mm and 107mm catalog caliber rows, with listed capacities and lid types shown where available.' },
-      { q: 'Can a 95mm lid fit a 98mm cup?', a: 'Do not assume it can. A 3mm nominal difference can produce a poor fit; confirm the exact rim profile and test the selected cup-and-lid combination.' },
-      { q: 'Do you offer customized lids?', a: 'Custom lid and sealing-film options depend on the selected model and artwork. Ask the factory to confirm the specific mold, print and fit requirements.' }
+      { q: 'Will any 95mm lid fit a 95mm cup?', a: 'No. The nominal diameter is a starting point. Check the rim profile and test the selected cup and lid together.' },
+      { q: 'Can a 95mm lid fit a 98mm cup?', a: 'Do not assume compatibility. Request the matching lid for the exact cup model and verify it with a sample.' },
+      { q: 'Can PET and PP cups use the same sealing film?', a: 'Film compatibility depends on the cup material, rim and film specification. Confirm the pairing and machine settings with the supplier and test it.' },
+      { q: 'What details help a supplier quote lids?', a: 'Provide the cup model or drawing, material, rim diameter, lid style, quantity and intended use. Include machine details if you need sealing film.' }
     ]
   },
   'bubble-tea-cup-sizes-guide': {
     title: 'Bubble Tea Cup Sizes: 12oz, 16oz & 22oz Chart',
-    description: 'Complete bubble tea cup sizes chart. Compare small/medium/large boba volumes, factory specs for 12/16/22oz, and request free samples. Verified factory-direct data.',
+    description: 'Compare bubble tea cup menu sizes, US fluid ounces and metric catalog capacities. Select PET or U-shape PP samples for your boba menu.',
     date: '2026-07-31',
-    dateModified: '2026-09-05',
+    dateModified: '2026-12-27',
     author: 'Claropack Sourcing Advisor',
     img: 'https://s.alicdn.com/@sc04/kf/Hb3463c6798a948c49607ec5077bef457c/-U-10-12-14-16-18.jpg',
-    excerpt: 'Which cup size is right for your boba menu? This chart breaks down 12oz, 16oz and 22oz boba cups in both oz and ml, shows how major chains name their sizes, and explains why the 95mm U-shape cup is taking over.',
+    excerpt: 'Choose a boba cup by separating menu size, actual drink fill and the listed cup capacity. Compare US volume conversions and sample options below.',
     quickFacts: [
-      { label: 'Small', value: '12 oz / 360 ml' },
-      { label: 'Medium (most popular)', value: '16 oz / 500 ml' },
-      { label: 'Large', value: '22 oz / 700 ml' },
-      { label: 'Jumbo', value: '32 oz / 960 ml' },
-      { label: 'Signature Format', value: '95 mm U-shape fat cup' },
-      { label: 'Standard Caliber', value: '95 mm (fits most sealers)' }
+      { label: '16 US fl oz', value: 'About 473 ml' },
+      { label: '22 US fl oz', value: 'About 651 ml' },
+      { label: 'Catalog options', value: '500 ml and 700 ml are listed sizes' },
+      { label: 'Fit check', value: 'Verify rim, lid or film and machine together' }
     ],
     content: [
-      {
-        type: 'text',
-        h2: 'Standard Boba Cup Sizes and Volumes',
-        body: 'In the international bubble tea market, consistency is key. Most global chains standardize their drink sizes into three categories: Small (12oz/360ml), Medium (16oz/500ml), and Large (22oz/700ml), with an optional Jumbo (32oz/960ml) for promotions. Choosing these standard sizes lets you use universal cup-sealing machines and standard-length straws, and keeps your lid inventory simple.'
-      },
-      {
-        type: 'comparison',
-        h2: 'Bubble Tea Cup Size Chart (oz to ml)',
-        body: 'The core boba cup size chart, with both US ounces and metric millilitres, plus the caliber and best use for each size.',
-        table: {
-          head: ['Size', 'oz', 'ml', 'Caliber', 'Best For'],
+      { type: 'text', h2: 'How Bubble Tea Cup Sizes Are Measured',
+        body: 'Menu names such as small, regular and large vary by shop. US fluid ounces measure volume, and one US fl oz is about 29.57 ml. A catalog capacity is a separate specification. Check usable fill with your recipe, including ice, pearls and headspace.' },
+      { type: 'comparison', h2: 'Bubble Tea Cup Size Chart (US oz and ml)',
+        body: 'Conversions are approximate. Listed 500 ml and 700 ml cups are possible sourcing options, not exact conversions of 16 oz and 22 oz.',
+        table: { head: ['Menu reference', 'US fluid ounces', 'Approx. volume', 'Selection note'],
           rows: [
-            ['Small', '12 oz', '360 ml', '90 / 95 mm', 'Kids drinks, hot milk tea'],
-            ['Medium', '16 oz', '500 ml', '95 mm', 'Standard boba, fruit tea'],
-            ['Large', '22 oz', '700 ml', '95 mm', 'Iced teas, signature drinks'],
-            ['Jumbo', '32 oz', '960 ml', '107 mm', 'Promotional / XL sharing cups']
-          ]
-        }
-      },
-      {
-        type: 'text',
-        h2: 'How Big Chains Name Their Sizes (Gong Cha, CoCo & More)',
-        body: 'Different chains use different names for what are essentially the same volumes. Customers searching "gong cha cup sizes" or "coco milk tea large ml" are really asking about the same 500-700ml range. The table below maps the common naming so you can align your own menu to what buyers already expect.'
-      },
-      {
-        type: 'comparison',
-        h2: 'Chain Size Naming vs Volume',
-        body: 'A rough guide to how popular bubble tea chains label their cup sizes. Names vary by region; volumes are the industry-standard equivalents.',
-        table: {
-          head: ['Common Name', 'Typical Volume', 'Equivalent Size'],
-          rows: [
-            ['Regular / Medium', '500 ml (16 oz)', 'Medium'],
-            ['Large', '700 ml (22 oz)', 'Large'],
-            ['Small / Kids', '360 ml (12 oz)', 'Small'],
-            ['Jumbo / Sharing', '960 ml (32 oz)', 'Jumbo']
-          ]
-        }
-      },
-      {
-        type: 'text',
-        h2: 'The Rise of the 95mm U-Shape Cup',
-        body: 'The "U-Shape" or "Fat Cup" has become the visual signature of premium bubble tea. Unlike traditional tapered cups, the U-shape has a rounded bottom that showcases boba pearls and brown sugar streaks beautifully. Most U-shape cups use a 95mm caliber, which is compatible with most automatic sealing machines and dome lids. See our verified 95mm U-shape specifications on the injection PP cups page.'
-      },
-      {
-        type: 'text',
-        h2: 'Which Material for Which Size?',
-        body: 'For iced, visual drinks (fruit teas, layered lattes) choose crystal-clear PET cold cups. For hot milk tea or a premium in-hand feel, choose injection PP cups, which handle heat up to ~100°C. Both are available in the 95mm caliber, so you can standardize one lid and one sealing film across your whole menu regardless of material. Browse the PET cold cups and injection PP cups pages for full spec tables, then request a quote with your chosen sizes.'
-      }
+            ['Small', '12 fl oz', '355 ml', 'Check the listed cup and fill line'],
+            ['Regular', '16 fl oz', '473 ml', 'Compare with a 500 ml catalog option'],
+            ['Large', '22 fl oz', '651 ml', 'Compare with a 700 ml catalog option'],
+            ['Jumbo', '32 fl oz', '946 ml', 'Confirm the specific catalog capacity']
+          ] } },
+      { type: 'text', h2: 'How to Choose Between PET and U-Shape PP',
+        body: 'For iced drinks where clarity matters, shortlist a PET cold cup. For a rounded U-shape format, consider the listed injection PP options. Confirm the intended beverage temperature in writing for the exact model. The 95 mm label alone does not establish lid, film or machine compatibility.' },
+      { type: 'text', h2: 'Plan the Menu and Request Samples',
+        body: 'Test your recipe with the intended amount of ice, toppings and liquid. Ask for the exact model drawing, usable fill guidance and a matching closure sample. If you seal cups, provide the machine model and film requirements so the supplier can confirm the setup before a trial.' }
     ],
     faqs: [
-      { q: 'What is the most popular size for bubble tea?', a: 'The 16oz (500ml) is the global standard for "Regular" or "Medium", and the 22oz (700ml) is the standard for "Large". Most shops build their core menu around these two.' },
-      { q: 'What are bubble tea cup sizes in ml?', a: 'The standard boba sizes are 360ml (12oz / Small), 500ml (16oz / Medium), 700ml (22oz / Large) and 960ml (32oz / Jumbo).' },
-      { q: 'What size cup do Gong Cha and CoCo use?', a: 'Major chains use the same industry-standard volumes — roughly 500ml for a regular and 700ml for a large — even though the size names differ by brand and region.' },
-      { q: 'Can I use sealing film on U-shape cups?', a: 'Yes. As long as the caliber is 95mm or 98mm, standard cup-sealing machines work perfectly with the rounded U-shape design.' },
-      { q: 'What caliber should I standardize on?', a: 'Most boba shops standardize on the 95mm caliber, which covers 16oz and 22oz cups with a single lid and sealing film, minimizing inventory.' }
+      { q: 'Is a 16 oz bubble tea cup exactly 500 ml?', a: 'No. 16 US fl oz is about 473 ml. A 500 ml catalog cup is a separate listed size. Confirm usable fill with your recipe.' },
+      { q: 'Is 22 oz the same as 700 ml?', a: '22 US fl oz is about 651 ml. A 700 ml catalog cup may be an option after checking the desired fill and headspace.' },
+      { q: 'What sizes do Gong Cha and CoCo use?', a: 'Menu names and serving sizes can vary by market and product. Check the current local menu for the specific drink; the chart here provides US volume conversions.' },
+      { q: 'Can I seal a 95mm U-shape cup on any machine?', a: 'No. Confirm the exact cup, material, film and machine model with the supplier and test the setup.' },
+      { q: 'Can PET and PP cups share a lid?', a: 'A shared nominal diameter does not guarantee fit. Confirm each rim profile and test the selected lid with each cup model.' }
     ]
   },
   'how-to-import-plastic-cups-from-china': {
@@ -181,7 +139,7 @@ export const posts = {
     img: 'https://sc04.alicdn.com/kf/H16d834346eca4364843bf1c5be295cccg/277911013/H16d834346eca4364843bf1c5be295cccg.jpg',
     excerpt: 'Importing packaging can be complex. We simplify the process by explaining factory-direct MOQ, container loading, and how to verify food-grade quality certificates.',
     quickFacts: [
-      { label: 'Custom-print MOQ', value: 'From 1,000 pcs per size' },
+      { label: 'Custom-print MOQ', value: 'Confirm per model and artwork' },
       { label: 'Scope to confirm', value: 'Material, caliber, capacity and lid style' },
       { label: 'Sample stage', value: 'Verify fit and finish before bulk production' },
       { label: 'Shipping planning', value: 'Use carton dimensions and destination to quote freight' }
@@ -210,7 +168,7 @@ export const posts = {
       {
         type: 'text',
         h2: 'Understanding MOQ for Custom Printing',
-        body: 'At Claropack, we have optimized our production lines to offer a low MOQ of 1,000 pieces per size for custom logo printing. This allows small to medium bubble tea brands to have professional, branded packaging without committing to a full container of a single size.'
+        body: 'For custom logo printing, request the minimum quantity for each selected model and artwork. Confirm print method, colors and setup costs in the quotation.'
       }
     ],
     faqs: [
@@ -1012,7 +970,7 @@ export const posts = {
     img: 'https://sc04.alicdn.com/kf/S762fb78064724a9587096e674227c6d2F/277911013/S762fb78064724a9587096e674227c6d2F.jpg',
     excerpt: 'Branded cups turn every drink into a marketing impression. This guide covers the custom-print MOQ, artwork preparation and the decisions to confirm before you place a printing order.',
     quickFacts: [
-      { label: 'Custom-print MOQ', value: 'From 1,000 pcs per size' },
+      { label: 'Custom-print MOQ', value: 'Confirm per model and artwork' },
       { label: 'Printable Lines', value: 'PET, PP and paper cups' },
       { label: 'Also Printable', value: 'Sealing film rolls' },
       { label: 'Confirm Before Order', value: 'Size, caliber, artwork and finish' }
@@ -1034,25 +992,25 @@ export const posts = {
             ['Size & caliber', 'e.g. 95mm 16oz', 'Sets the print area and lid match'],
             ['Artwork', 'Vector logo / full-wrap design', 'Ensures crisp, correctly placed print'],
             ['Colors', 'Number of print colors', 'Affects tooling and cost'],
-            ['Quantity', 'From 1,000 pcs per size', 'Meets the custom-print MOQ']
+            ['Quantity', 'Units per model and artwork', 'Confirm the applicable MOQ']
           ]
         }
       },
       {
         type: 'text',
-        h2: 'Understanding the 1,000 pcs MOQ',
-        body: 'Custom logo printing starts at 1,000 pieces per size. This lets small and medium beverage brands get professionally branded packaging without committing to a full container of a single size. If you run several sizes, each printed size is counted against the MOQ, so plan your menu around a few core calibers to keep the order efficient.'
+        h2: 'Understanding the custom-print MOQ',
+        body: 'A 1,000-piece run per size can be used as a planning example, subject to factory confirmation. The actual minimum depends on the model, artwork and printing setup. Ask how quantities are counted for each size and design.'
       },
       {
         type: 'text',
         h2: 'Print the Film, Not Just the Cup',
-        body: 'Sealing film is prime brand real estate — it is the first thing a customer sees when a sealed drink arrives. Because one film roll covers every cup size, custom-printed film is one of the cheapest ways to brand your entire menu at once. Many brands combine a lightly branded cup with a boldly printed film for maximum impact.'
+        body: 'Sealing film is prime brand real estate — it is the first thing a customer sees when a sealed drink arrives. Confirm film width, material and sealing settings for each cup before choosing printed film. Many brands combine a lightly branded cup with a boldly printed film for maximum impact.'
       }
     ],
     faqs: [
-      { q: 'What is the minimum order for custom printed cups?', a: 'Custom logo printing starts at 1,000 pieces per size. Plain stock cups can often ship in smaller trial quantities — confirm the exact terms for your chosen line.' },
+      { q: 'What is the minimum order for custom printed cups?', a: 'The minimum depends on the selected model, artwork and printing setup. Ask for a quote per size and design; plain stock cups may have different trial terms.' },
       { q: 'What artwork format should I send?', a: 'Send a vector logo or full-wrap design with your color count and placement notes. The team confirms the print area against your chosen cup size and caliber before production.' },
-      { q: 'Can I print cups, lids and film together?', a: 'Yes. PET, PP and paper cups plus PP/PET sealing film can all be custom printed. Printing the film is a cost-efficient way to brand every size at once.' }
+      { q: 'Can I print cups, lids and film together?', a: 'Ask the supplier to confirm printing options for each cup, lid or film. Film must be matched to the cup material, rim and machine.' }
     ]
   },
   'coffee-cup-sizes-guide': {
@@ -1262,13 +1220,13 @@ export const posts = {
   },
   'cup-moq-small-order-guide': {
     title: 'Cup MOQ Explained: How to Start Small With Custom Cups',
-    description: 'Understand minimum order quantity (MOQ) for disposable cups. Learn how the 1,000 pcs custom-print MOQ works and how small brands can start lean before scaling.',
+    description: 'Understand minimum order quantity (MOQ) for disposable cups. Learn how the custom-print MOQ works and how small brands can start lean before scaling.',
     date: '2026-09-05',
     author: 'Claropack Sourcing Advisor',
     img: '/assets/images/prod-pla.webp',
-    excerpt: 'MOQ is the number that decides whether a small brand can get branded cups at all. This guide explains how the 1,000 pcs custom-print MOQ works and how to plan a lean first order.',
+    excerpt: 'MOQ is the number that decides whether a small brand can get branded cups at all. This guide explains how the custom-print MOQ works and how to plan a lean first order.',
     quickFacts: [
-      { label: 'Custom-print MOQ', value: 'From 1,000 pcs per size' },
+      { label: 'Custom-print MOQ', value: 'Confirm per model and artwork' },
       { label: 'Counted by', value: 'Each printed size' },
       { label: 'Stock cups', value: 'Smaller trial quantities possible' },
       { label: 'Lean tactic', value: 'Fewer sizes, shared caliber' }
@@ -1287,8 +1245,8 @@ export const posts = {
           head: ['Tactic', 'How', 'Benefit'],
           rows: [
             ['Limit sizes', 'Launch 1-2 core sizes', 'Fewer MOQ multiples to hit'],
-            ['Share a caliber', 'Pick sizes on one rim (e.g. 95mm)', 'One lid, less inventory'],
-            ['Print the film', 'Brand via sealing film', 'One roll covers all sizes'],
+            ['Share a caliber', 'Pick sizes on one rim (e.g. 95mm)', 'Potentially simpler inventory after fit checks'],
+            ['Print the film', 'Brand via sealing film', 'Confirm film width and material for each cup'],
             ['Start with stock', 'Plain cups + printed film', 'Lower entry volume'],
             ['Scale later', 'Add sizes as demand proves out', 'Cash-flow friendly']
           ]
@@ -1296,19 +1254,19 @@ export const posts = {
       },
       {
         type: 'text',
-        h2: 'The 1,000 pcs Custom-Print MOQ',
-        body: 'Custom logo printing starts at 1,000 pieces per size. If you launch a single 16oz cup, that is one MOQ unit; add a 22oz and you have two. This is why size discipline matters early on — a two-size menu keeps a branded launch at a manageable 2,000 pieces total rather than spreading thin across five sizes.'
+        h2: 'Confirming the Custom-Print MOQ',
+        body: 'For planning only, if the confirmed minimum is 1,000 pieces per size, two sizes would require 2,000 pieces. Ask the factory to confirm the minimum for each model and artwork before placing an order.'
       },
       {
         type: 'text',
         h2: 'A Lean Path for New Brands',
-        body: 'New brands can start with plain stock cups paired with custom-printed sealing film. Because one film roll brands every cup size at once, you get a branded look at a lower entry volume, then move to fully printed cups once your best-selling sizes are proven. This keeps the first order affordable while still looking professional.'
+        body: 'New brands can start with plain stock cups paired with custom-printed sealing film. Confirm film width, material and machine settings for each cup. Printed film may be an option for a smaller launch, subject to its own minimum order. This keeps the first order affordable while still looking professional.'
       }
     ],
     faqs: [
-      { q: 'What is the MOQ for custom printed cups?', a: 'Custom logo printing starts at 1,000 pieces per size. Each printed size counts toward the MOQ, so launching fewer sizes keeps the total order smaller.' },
-      { q: 'Can a small brand order below the MOQ?', a: 'For fully custom-printed cups the 1,000 pcs-per-size minimum applies. A lean alternative is plain stock cups with custom-printed film, which can start at a lower volume.' },
-      { q: 'How do I keep my first order affordable?', a: 'Limit yourself to one or two core sizes on a shared caliber, and consider branding through printed sealing film so one roll covers every size.' }
+      { q: 'What is the MOQ for custom printed cups?', a: 'Confirm the minimum for each printed size and artwork with the factory. Launching fewer sizes can reduce the total quantity.' },
+      { q: 'Can a small brand order below the MOQ?', a: 'Ask whether a smaller run is available for the selected model and design. Plain stock cups and printed film have separate minimums and compatibility requirements.' },
+      { q: 'How do I keep my first order affordable?', a: 'Limit yourself to one or two core sizes on a shared caliber, and consider branding through printed sealing film after confirming film and lid fit for each size.' }
     ]
   },
   'smoothie-and-slush-cup-sizes-guide': {
@@ -1949,7 +1907,7 @@ export const posts = {
       {
         type: 'text',
         h2: 'What to Confirm Before Ordering',
-        body: 'Include the model code, capacity, 78mm caliber, height, base diameter and carton quantity in the inquiry. Printing requirements, artwork tolerances, lid matching and any destination-specific documentation are not specified in the catalog excerpt used for this guide and remain待工厂确认.'
+        body: 'Include the model code, capacity, 78mm caliber, height, base diameter and carton quantity in the inquiry. Printing requirements, artwork tolerances, lid matching and any destination-specific documentation are not specified in the catalog excerpt used for this guide and remainpending factory confirmation.'
       }
     ],
     faqs: [
@@ -2002,7 +1960,7 @@ export const posts = {
       {
         type: 'text',
         h2: 'Create a Complete 93mm Inquiry',
-        body: 'Include the model code, 93mm caliber, capacity, height, base, weight and carton quantity in the sourcing request. Printing specifications, artwork tolerances, exact lid model and destination documentation are not included in the category table and remain待工厂确认.'
+        body: 'Include the model code, 93mm caliber, capacity, height, base, weight and carton quantity in the sourcing request. Printing specifications, artwork tolerances, exact lid model and destination documentation are not included in the category table and remainpending factory confirmation.'
       }
     ],
     faqs: [
@@ -2057,7 +2015,7 @@ export const posts = {
       {
         type: 'text',
         h2: 'What to Put in the Supplier Request',
-        body: 'State the model code first, then caliber, capacity, height, base, weight and carton quantity. Printing details, final drawings, exact lid fit, production tolerance and destination documentation are not contained in this catalog table and remain待工厂确认.'
+        body: 'State the model code first, then caliber, capacity, height, base, weight and carton quantity. Printing details, final drawings, exact lid fit, production tolerance and destination documentation are not contained in this catalog table and remainpending factory confirmation.'
       }
     ],
     faqs: [
@@ -2110,7 +2068,7 @@ export const posts = {
       {
         type: 'text',
         h2: 'What to Confirm Before Ordering',
-        body: 'Include the model code, 95mm caliber, capacity, height, base, weight and carton quantity in the inquiry. Exact lid model, printing specifications, artwork tolerances, production tolerance and destination documentation are not included in the category table and remain待工厂确认.'
+        body: 'Include the model code, 95mm caliber, capacity, height, base, weight and carton quantity in the inquiry. Exact lid model, printing specifications, artwork tolerances, production tolerance and destination documentation are not included in the category table and remainpending factory confirmation.'
       }
     ],
     faqs: [
@@ -2165,7 +2123,7 @@ export const posts = {
       {
         type: 'text',
         h2: 'What to Confirm Before a Mixed-Material Order',
-        body: 'State the material, model code, caliber, capacity, height, base and weight for every line item. Exact lid compatibility, sealing-film material, beverage temperature, artwork, production tolerance and destination documentation are not fully specified in the category tables and remain待工厂确认.'
+        body: 'State the material, model code, caliber, capacity, height, base and weight for every line item. Exact lid compatibility, sealing-film material, beverage temperature, artwork, production tolerance and destination documentation are not fully specified in the category tables and remainpending factory confirmation.'
       }
     ],
     faqs: [
@@ -2212,7 +2170,7 @@ export const posts = {
       {
         type: 'text',
         h2: 'What to Put in the Supplier Request',
-        body: 'State the model code 74-7401 first, then the 74mm caliber, 3oz capacity, 39mm height, 52mm base and 3.8g weight. Precise lid compatibility, custom printing specifications, artwork tolerances and destination documentation remain待工厂确认.'
+        body: 'State the model code 74-7401 first, then the 74mm caliber, 3oz capacity, 39mm height, 52mm base and 3.8g weight. Precise lid compatibility, custom printing specifications, artwork tolerances and destination documentation remainpending factory confirmation.'
       }
     ],
     faqs: [
@@ -2260,7 +2218,7 @@ export const posts = {
       {
         type: 'text',
         h2: 'What to Put in the Supplier Request',
-        body: 'State the model code "PP-92 Square" first, then the caliber, capacity, height, base, and weight for the selected sizes. Custom square-fit sealing film, printing specifications, artwork tolerances, and destination documentation remain待工厂确认.'
+        body: 'State the model code "PP-92 Square" first, then the caliber, capacity, height, base, and weight for the selected sizes. Custom square-fit sealing film, printing specifications, artwork tolerances, and destination documentation remainpending factory confirmation.'
       }
     ],
     faqs: [
@@ -2308,7 +2266,7 @@ export const posts = {
       {
         type: 'text',
         h2: 'What to Put in the Supplier Request',
-        body: 'State the model codes 107-10703 or 107-10701 first, then the 107mm caliber, capacity, height, base, weight and 600-count carton quantity. Precise 107mm lid model compatibility, printing specifications, artwork tolerances and destination documentation remain待工厂确认.'
+        body: 'State the model codes 107-10703 or 107-10701 first, then the 107mm caliber, capacity, height, base, weight and 600-count carton quantity. Precise 107mm lid model compatibility, printing specifications, artwork tolerances and destination documentation remainpending factory confirmation.'
       }
     ],
     faqs: [
@@ -2352,18 +2310,18 @@ export const posts = {
       {
         type: 'text',
         h2: 'Compare Height and Base Alongside Capacity',
-        body: 'The listed 500ml model is 120mm high with a 58mm base, the 650ml model is 151mm high with a 60mm base, and the 750ml model is 161mm high with a 64mm base. Use these fields when checking cup holders, carriers, shelf clearance and filling equipment. Final fit remains待工厂确认.'
+        body: 'The listed 500ml model is 120mm high with a 58mm base, the 650ml model is 151mm high with a 60mm base, and the 750ml model is 161mm high with a 64mm base. Use these fields when checking cup holders, carriers, shelf clearance and filling equipment. Final fit remainspending factory confirmation.'
       },
       {
         type: 'text',
         h2: 'What to Put in the Supplier Request',
-        body: 'State PP-95 and the selected capacity first, then copy the caliber, height, base and weight from the matching row. Confirm finish, lid or sealing-film compatibility, carton quantity, printing specifications, artwork tolerances and destination documentation with the factory; missing fields remain待工厂确认.'
+        body: 'State PP-95 and the selected capacity first, then copy the caliber, height, base and weight from the matching row. Confirm finish, lid or sealing-film compatibility, carton quantity, printing specifications, artwork tolerances and destination documentation with the factory; missing fields remainpending factory confirmation.'
       }
     ],
     faqs: [
       { q: 'Do all three listed round models use a 95mm caliber?', a: 'Yes. The three PP-95 rows are listed at 95mm, but their capacity, height, base and weight differ. Confirm the exact matching lid and sealing setup for the selected model.' },
       { q: 'Which listed round PP model has the smallest base?', a: 'The 500ml PP-95 row lists a 58mm base. Confirm production tolerance and final drawing dimensions with the factory.' },
-      { q: 'Is carton quantity listed for these three PP models?', a: 'Carton quantity is not included in the visible specification rows for these PP models. Mark the carton configuration as待工厂确认 for the exact order.' }
+      { q: 'Is carton quantity listed for these three PP models?', a: 'Carton quantity is not included in the visible specification rows for these PP models. Mark the carton configuration aspending factory confirmation for the exact order.' }
     ]
   },
   '117mm-pet-cup-sizes-330ml-1000ml': {
@@ -2514,14 +2472,14 @@ export const posts = {
       {
         type: 'text',
         h2: 'What to Confirm Before Ordering',
-        body: 'Copy the exact model name, format, capacity, dimensions, weight and carton quantity into the supplier inquiry. Request a final drawing and a physical cup-and-lid sample. Rim-profile fit, sealing-film and machine compatibility, temperature rating, food-contact documents, printing, MOQ, price and lead time are 待工厂确认 for the selected model.'
+        body: 'Copy the exact model name, format, capacity, dimensions, weight and carton quantity into the supplier inquiry. Request a final drawing and a physical cup-and-lid sample. Rim-profile fit, sealing-film and machine compatibility, temperature rating, food-contact documents, printing, MOQ, price and lead time require confirmation for the selected model.'
       }
     ],
     faqs: [
       { q: 'Which 119mm PP capacities are listed in the catalog?', a: 'The four listed 119mm rows cover one 700ml Fruit Bucket model and three 1,000ml models: one standard PP row and two Fruit Bucket rows.' },
       { q: 'Do the three 1,000ml 119mm rows have the same dimensions?', a: 'No. The standard row lists 119 × 163 × 72mm, while the two Fruit Bucket rows list 119 × 140 × 86mm and 119 × 147 × 86mm. Confirm the final drawing for the selected model.' },
       { q: 'Do all four 119mm models use the same carton quantity?', a: 'No. The standard 119-1000 PP row lists 500 pieces per carton; the three Fruit Bucket rows list 300 pieces per carton.' },
-      { q: 'Can one 119mm lid fit all four models?', a: 'A shared nominal caliber does not prove a shared rim profile. Exact lid and sealing setup compatibility is 待工厂确认; test the selected cup and lid together.' }
+      { q: 'Can one 119mm lid fit all four models?', a: 'A shared nominal caliber does not prove a shared rim profile. Exact lid and sealing setup compatibility is pending factory confirmation; test the selected cup and lid together.' }
     ]
   },
   '109mm-pp-fruit-bucket-torch-cup-size-chart': {
@@ -2565,14 +2523,14 @@ export const posts = {
       {
         type: 'text',
         h2: 'What to Confirm Before Ordering',
-        body: 'Copy the exact model name, format, capacity, catalog dimensions, weight and carton quantity into the supplier inquiry. Ask the factory to reconcile the Torch model label and its 107mm-leading dimension in a final drawing. Rim-profile fit, lid and sealing-film compatibility, temperature rating, food-contact documents, printing, MOQ, price and lead time are 待工厂确认 for the selected model.'
+        body: 'Copy the exact model name, format, capacity, catalog dimensions, weight and carton quantity into the supplier inquiry. Ask the factory to reconcile the Torch model label and its 107mm-leading dimension in a final drawing. Rim-profile fit, lid and sealing-film compatibility, temperature rating, food-contact documents, printing, MOQ, price and lead time require confirmation for the selected model.'
       }
     ],
     faqs: [
       { q: 'Which capacities are listed for the 109mm Fruit Bucket models?', a: 'The three listed Fruit Bucket rows cover 380ml, 500ml and 750ml. Each row shows 240 pieces per carton.' },
       { q: 'What capacity is listed for the 109mm Torch PP row?', a: 'The 109-1000 Torch PP row is listed at 1,000ml, 35g and 300 pieces per carton.' },
       { q: 'Why does the Torch row show 107mm in its dimensions?', a: 'The catalog names the row 109-1000 Torch PP but shows dimensions beginning 107 × 182 × 66mm. Treat this as a source-data discrepancy and request the final factory drawing.' },
-      { q: 'Can one lid fit all four models?', a: 'A shared or similar nominal caliber does not prove a shared rim profile. Exact lid and sealing setup compatibility is 待工厂确认; test the selected cup and lid together.' }
+      { q: 'Can one lid fit all four models?', a: 'A shared or similar nominal caliber does not prove a shared rim profile. Exact lid and sealing setup compatibility is pending factory confirmation; test the selected cup and lid together.' }
     ]
   },
   '85mm-anti-scald-screw-lid-pp-cup-chart': {
@@ -2615,7 +2573,7 @@ export const posts = {
       {
         type: 'text',
         h2: 'What to Confirm Before Ordering',
-        body: 'State the exact model name, format, capacity, catalog dimensions, weight and carton quantity in the supplier inquiry. Ask for the final drawing, lid or closure details and written use documentation. Temperature rating, anti-scald performance, screw-lid fit, food-contact documents, printing, MOQ, price and lead time are 待工厂确认 for the selected model.'
+        body: 'State the exact model name, format, capacity, catalog dimensions, weight and carton quantity in the supplier inquiry. Ask for the final drawing, lid or closure details and written use documentation. Temperature rating, anti-scald performance, screw-lid fit, food-contact documents, printing, MOQ, price and lead time require confirmation for the selected model.'
       }
     ],
     faqs: [
@@ -2663,7 +2621,7 @@ export const posts = {
       {
         type: 'text',
         h2: 'What to Confirm Before Ordering',
-        body: 'Request the final drawing, rim profile, lid or sealing-film match and a physical cup-and-closure sample. Usable fill level, temperature rating, food-contact documents, printing, MOQ, price, lead time and carrier or machine compatibility are 待工厂确认 for the selected model.'
+        body: 'Request the final drawing, rim profile, lid or sealing-film match and a physical cup-and-closure sample. Usable fill level, temperature rating, food-contact documents, printing, MOQ, price, lead time and carrier or machine compatibility require confirmation for the selected model.'
       }
     ],
     faqs: [
@@ -2713,7 +2671,7 @@ export const posts = {
       {
         type: 'text',
         h2: 'What to Confirm Before Ordering',
-        body: 'Copy the exact model, capacity, catalog dimensions, weight and 400-piece carton quantity into the supplier request. Ask for a final drawing and physical cup-and-closure sample. Rim-profile fit, lid or sealing-film compatibility, temperature rating, food-contact documents, printing, MOQ, price and lead time are 待工厂确认 for the selected model.'
+        body: 'Copy the exact model, capacity, catalog dimensions, weight and 400-piece carton quantity into the supplier request. Ask for a final drawing and physical cup-and-closure sample. Rim-profile fit, lid or sealing-film compatibility, temperature rating, food-contact documents, printing, MOQ, price and lead time require confirmation for the selected model.'
       }
     ],
     faqs: [
@@ -2762,7 +2720,7 @@ export const posts = {
       {
         type: 'text',
         h2: 'What to Confirm Before Ordering',
-        body: 'Include the exact model code, capacity, catalog dimensions, weight and carton quantity in the supplier request. Ask for the final drawing and a physical cup-and-closure sample. Rim-profile fit, lid or sealing-film compatibility, temperature rating, food-contact documents, printing, MOQ, price and lead time are 待工厂确认 for the selected model.'
+        body: 'Include the exact model code, capacity, catalog dimensions, weight and carton quantity in the supplier request. Ask for the final drawing and a physical cup-and-closure sample. Rim-profile fit, lid or sealing-film compatibility, temperature rating, food-contact documents, printing, MOQ, price and lead time require confirmation for the selected model.'
       }
     ],
     faqs: [
@@ -2811,7 +2769,7 @@ export const posts = {
       {
         type: 'text',
         h2: 'What to Confirm Before Ordering',
-        body: 'Include the exact model code, capacity, catalog dimensions, weight and carton quantity in the supplier request. Ask for the final drawing and a physical cup-and-closure sample. Rim-profile fit, lid or sealing-film compatibility, temperature rating, food-contact documents, printing, MOQ, price and lead time are 待工厂确认 for the selected model.'
+        body: 'Include the exact model code, capacity, catalog dimensions, weight and carton quantity in the supplier request. Ask for the final drawing and a physical cup-and-closure sample. Rim-profile fit, lid or sealing-film compatibility, temperature rating, food-contact documents, printing, MOQ, price and lead time require confirmation for the selected model.'
       }
     ],
     faqs: [
@@ -2864,7 +2822,7 @@ export const posts = {
       {
         type: 'text',
         h2: 'What to Confirm Before Ordering',
-        body: 'Include the exact model code, capacity, catalog dimensions, weight and carton quantity in the supplier request. Ask for the final drawing and a physical cup-and-closure sample. Foot geometry, rim-profile fit, lid or sealing-film compatibility, temperature rating, food-contact documents, printing, MOQ, price and lead time are 待工厂确认 for the selected model.'
+        body: 'Include the exact model code, capacity, catalog dimensions, weight and carton quantity in the supplier request. Ask for the final drawing and a physical cup-and-closure sample. Foot geometry, rim-profile fit, lid or sealing-film compatibility, temperature rating, food-contact documents, printing, MOQ, price and lead time require confirmation for the selected model.'
       }
     ],
     faqs: [
@@ -2914,7 +2872,7 @@ export const posts = {
       {
         type: 'text',
         h2: 'What to Confirm Before Ordering',
-        body: 'Include the exact model code, capacity, catalog dimensions, weight and carton quantity in the supplier request. Ask for the final drawing and a physical cup-and-closure sample. Foot geometry, rim-profile fit, lid or sealing-film compatibility, temperature rating, food-contact documents, printing, MOQ, price and lead time are 待工厂确认 for the selected model.'
+        body: 'Include the exact model code, capacity, catalog dimensions, weight and carton quantity in the supplier request. Ask for the final drawing and a physical cup-and-closure sample. Foot geometry, rim-profile fit, lid or sealing-film compatibility, temperature rating, food-contact documents, printing, MOQ, price and lead time require confirmation for the selected model.'
       }
     ],
     faqs: [
@@ -2968,14 +2926,14 @@ export const posts = {
       {
         type: 'text',
         h2: 'What to Include in a Supplier Inquiry',
-        body: 'Quote the exact catalog model, its listed capacity, dimension string, weight and 1,000-piece carton quantity. Ask the factory to confirm the dimension order and tolerance, actual rim profile, matched lid or sealing film, usable fill level, temperature rating, food-contact documents, printing, MOQ, price and lead time. Those details are 待工厂确认; carton quantity is not an MOQ. See the current PET catalog for other sizes and compare the 90mm and 95mm series separately.'
+        body: 'Quote the exact catalog model, its listed capacity, dimension string, weight and 1,000-piece carton quantity. Ask the factory to confirm the dimension order and tolerance, actual rim profile, matched lid or sealing film, usable fill level, temperature rating, food-contact documents, printing, MOQ, price and lead time. Those details require confirmation; carton quantity is not an MOQ. See the current PET catalog for other sizes and compare the 90mm and 95mm series separately.'
       }
     ],
     faqs: [
       { q: 'Which 92mm PET capacities are listed?', a: 'The current catalog lists 200ml, 260ml, 340ml, 350ml, 400ml, 420ml and 500ml models in this series.' },
-      { q: 'Why do the dimension strings start with 93mm?', a: 'The catalog labels this series 92mm but lists dimension strings starting with 93mm. The reason and exact rim specification are 待工厂确认; request a final drawing and sample.' },
-      { q: 'Do all seven models have the same carton quantity?', a: 'Each of the seven supplied rows lists 1,000 pcs per carton. MOQ and final packing configuration are 待工厂确认.' },
-      { q: 'Can a lid be selected from the 92mm label alone?', a: 'No. Rim profile and lid or sealing-film fit are 待工厂确认 for the exact cup model; test a physical cup-and-closure sample.' }
+      { q: 'Why do the dimension strings start with 93mm?', a: 'The catalog labels this series 92mm but lists dimension strings starting with 93mm. The reason and exact rim specification require confirmation; request a final drawing and sample.' },
+      { q: 'Do all seven models have the same carton quantity?', a: 'Each of the seven supplied rows lists 1,000 pcs per carton. MOQ and final packing configuration require confirmation.' },
+      { q: 'Can a lid be selected from the 92mm label alone?', a: 'No. Rim profile and lid or sealing-film fit require confirmation for the exact cup model; test a physical cup-and-closure sample.' }
     ]
   },
   '90mm-u-shape-pp-cup-size-chart': {
@@ -3021,7 +2979,7 @@ export const posts = {
       {
         type: 'text',
         h2: 'What to Confirm Before Ordering',
-        body: 'Include the exact model code, capacity, catalog dimensions, weight and carton quantity in the supplier request. Ask the factory to confirm dimension order and tolerance, rim profile, matched lid or sealing film, usable fill level, temperature rating, food-contact documents, printing, MOQ, price and lead time. These details are 待工厂确认; the listed 500-piece carton quantity is not a verified MOQ.'
+        body: 'Include the exact model code, capacity, catalog dimensions, weight and carton quantity in the supplier request. Ask the factory to confirm dimension order and tolerance, rim profile, matched lid or sealing film, usable fill level, temperature rating, food-contact documents, printing, MOQ, price and lead time. These details require confirmation; the listed 500-piece carton quantity is not a verified MOQ.'
       }
     ],
     faqs: [
@@ -3129,7 +3087,7 @@ export const posts = {
       {
         type: 'text',
         h2: 'What to Confirm Before Ordering',
-        body: 'Include the exact model code, capacity, catalog dimensions, weight and carton quantity in the supplier request. Ask for the final drawing and a physical cup-and-closure sample. Rim-profile fit, lid or sealing-film compatibility, temperature rating, food-contact documents, printing, MOQ, price and lead time are 待工厂确认 for the selected model.'
+        body: 'Include the exact model code, capacity, catalog dimensions, weight and carton quantity in the supplier request. Ask for the final drawing and a physical cup-and-closure sample. Rim-profile fit, lid or sealing-film compatibility, temperature rating, food-contact documents, printing, MOQ, price and lead time require confirmation for the selected model.'
       }
     ],
     faqs: [
@@ -3258,16 +3216,16 @@ export const posts = {
     ]
   },
   '95mm-u-shape-pp-cup-size-chart': {
-    title: '95mm U-Shape PP Cups: 500ml and 700ml Size Chart',
+    title: '95mm U-Shape PP Cups: Model Dimensions and Weights',
     description: 'Compare the two listed 95mm U-shape injection PP cup models by capacity, catalog dimensions, weight and carton quantity before requesting a matched sample.',
     date: '2026-12-27',
     dateModified: '2026-12-27',
     author: 'Claropack Sourcing Advisor',
     img: '/assets/images/prod-pp-hard.webp',
-    excerpt: 'The injection PP catalog lists two 95mm U-shape models at 500ml and 700ml. Compare their complete rows before confirming the final cup and closure setup.',
+    excerpt: 'Compare the 500 ml model with the taller 95-700 U PP, whose capacity needs confirmation. Compare their complete rows before confirming the final cup and closure setup.',
     quickFacts: [
       { label: 'Catalog format', value: '95mm U-Shape PP' },
-      { label: 'Listed capacities', value: '500 / 700ml' },
+      { label: '95-500 U PP capacity', value: '500 ml' },
       { label: 'Listed weights', value: '15 / 22g' },
       { label: 'Carton quantity', value: '500 pcs per listed model' }
     ],
@@ -3297,7 +3255,7 @@ export const posts = {
       {
         type: 'text',
         h2: 'What to Confirm Before Ordering',
-        body: 'Include the exact model code, nominal caliber, listed capacity or the missing capacity confirmation, catalog dimensions, listed weight and carton quantity in the supplier request. Ask for the final drawing and a physical cup-and-closure sample. Rim-profile fit, lid or sealing-film compatibility, temperature rating, food-contact documents, printing, MOQ, price and lead time are 待工厂确认 for the selected model.'
+        body: 'Include the exact model code, nominal caliber, listed capacity or the missing capacity confirmation, catalog dimensions, listed weight and carton quantity in the supplier request. Ask for the final drawing and a physical cup-and-closure sample. Rim-profile fit, lid or sealing-film compatibility, temperature rating, food-contact documents, printing, MOQ, price and lead time require confirmation for the selected model.'
       }
     ],
     faqs: [

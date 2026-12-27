@@ -1,7 +1,7 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import { FactoryArt, PrintArt } from '../art.jsx'
-import { useSEO } from '../seo.jsx'
+import { useSEO, useJsonLd } from '../seo.jsx'
 import { fallbackImages, getImage } from '../data/verifiedImages.js'
 
 const steps = [
@@ -12,6 +12,7 @@ const steps = [
 ]
 
 export default function About() {
+  useJsonLd({'@context':'https://schema.org','@type':'AboutPage',name:'Claropack production and quality control',url:'https://claropack.com/about/'})
   useSEO({
     title: 'PET & PP Cup Production Support | Quality Control — Claropack',
     description: 'Review Claropack partner-factory workflows in Guangdong, including material traceability, finished-product inspection and custom PET/PP cup projects.'
@@ -84,7 +85,7 @@ export default function About() {
               <li>Matching lids, films, straws and carriers</li>
               <li>Private-label export packaging</li>
             </ul>
-            <Link to="/contact" className="btn btn-primary" style={{ marginTop: 8 }}>Discuss Your Project</Link>
+            <Link to="/contact/" className="btn btn-primary" style={{ marginTop: 8 }}>Discuss Your Project</Link>
           </div>
         </div>
       </section>

@@ -1,0 +1,22 @@
+.quote-area {padding:36px 0 86px}
+.quote-area .contact-grid {grid-template-columns:minmax(0,.83fr) minmax(0,1.35fr);gap:clamp(24px,5vw,74px)}
+.quote-intro h1{font-size:clamp(2rem,4vw,3rem);color:var(--primary-deep);line-height:1.12;letter-spacing:-.03em;margin:16px 0}
+.quote-intro p{color:#405970;max-width:42ch}
+.quote-direct{display:grid;gap:6px;margin:28px 0;padding:18px 0;border-block:1px solid #c4dbe9}
+.quote-direct a,.quote-area button[type=button]{color:#075e88;font:inherit;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.quote-area button[type=button]{background:none;border:none;cursor:pointer}
+.quote-area fieldset,.quote-area .form-field,.quote-area .form-row{border:0;min-width:0}
+.quote-area .form-field{font-size:.91rem;gap:5px;color:#173e55;font-weight:600}
+.quote-area .form-field :is(select,textarea,input){width:100%;min-width:0;font-size:1rem;font-weight:400}
+.quote-area .inquiry-form {min-width:0;box-shadow:0 10px 28px #0a486610}
+.quote-choice,.quote-alternatives>div{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.quote-choice{background:#e6f5fe;color:#094565;justify-content:space-between;padding:16px;border-radius:8px;margin-bottom:18px}
+.quote-send,.quote-alternatives textarea{width:100%}
+.quote-alternatives{margin-top:14px;color:#445b70;font-size:.91rem}
+.quote-alternatives>div{margin:12px 0}
+.quote-alternatives .btn{flex:1;padding:12px 8px;text-align:center;min-width:155px}
+.quote-alternatives .quote-whatsapp {background:#146949;color:#fff}
+.quote-alternatives span{display:block;margin-top:5px}
+.quote-area [role=alert]{margin-top:14px;color:#862d0e;background:#fff4e5;padding:12px}
+@media(max-width:850px){.quote-area .contact-grid{grid-template-columns:minmax(0,1fr);gap:12px}.quote-area{padding-top:18px}.quote-hint{display:none}.quote-direct{margin:10px 0;padding:10px 0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.88rem}.quote-direct strong{display:none}.quote-area .inquiry-form{padding:16px}.quote-intro h1{margin:8px 0}.quote-area .form-row{gap:0 14px}}
+

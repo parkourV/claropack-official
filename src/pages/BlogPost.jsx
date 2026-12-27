@@ -3,6 +3,40 @@ import { Link, useParams, Navigate } from 'react-router-dom'
 import { useSEO, useJsonLd } from '../seo.jsx'
 import { posts } from '../data/posts.jsx'
 import { getBlogImage } from '../data/verifiedImages.js'
+import './guide-quote.css'
+
+const sampleOptions = {
+  'bubble-tea-cup-sizes-guide': [
+    { label: '95-500 PET', model: '95-500 PET' },
+    { label: '95-700 PET', model: '95-700 PET' },
+    { label: '95-500 U PP', model: '95-500 U PP' }
+  ],
+  'cup-lid-compatibility-guide': [{ label: 'Request lid samples', category: 'lids' }]
+}
+
+function sampleLink(slug, option = {}) {
+  const params = new URLSearchParams()
+  if (option.model) params.set('model', option.model)
+  if (option.category) params.set('category', option.category)
+  params.set('from', slug)
+  params.set('intent', 'sample')
+  return `/contact/?${params.toString().replaceAll('+', '%20')}`
+}
+
+function GuideSamples({ slug }) {
+  const options = sampleOptions[slug] || [{ label: 'Request samples' }]
+  return (
+    <aside className="guide-samples" aria-label="Request samples">
+      <div className="guide-samples__copy">
+        <strong>Request a matched sample</strong>
+        <p>Share your cup, closure and intended use so we can confirm the specification.</p>
+      </div>
+      <div className="guide-samples__links">
+        {options.map(option => <Link key={option.label} to={sampleLink(slug, option)} className="btn btn-outline">{option.label}</Link>)}
+      </div>
+    </aside>
+  )
+}
 
 const relatedGuides = {
   'bubble-tea-cup-sizes-guide': ['cup-lid-compatibility-guide', 'pet-cup-size-comparison-78mm-93mm', '95mm-round-injection-pp-cups-selection-guide'],
@@ -74,14 +108,14 @@ export default function BlogPost() {
     }
   )
 
-  if (!post) return <Navigate to="/blog" replace />
+  if (!post) return <Navigate to="/blog/" replace />
 
   return (
     <>
       <section className="page-hero">
         <div className="container">
           <nav className="breadcrumb" aria-label="Breadcrumb">
-            <Link to="/">Home</Link> <span aria-hidden="true">/</span> <Link to="/blog">Blog</Link> <span aria-hidden="true">/</span> <span aria-current="page">{post.title}</span>
+            <Link to="/">Home</Link> <span aria-hidden="true">/</span> <Link to="/blog/">Blog</Link> <span aria-hidden="true">/</span> <span aria-current="page">{post.title}</span>
           </nav>
           <div style={{ fontSize: '0.9rem', color: '#64748B', marginBottom: 12 }}>{`${post.date} • By ${post.author}`}</div>
           <h1 style={{ maxWidth: 800 }}>{post.title}</h1>
@@ -126,6 +160,7 @@ export default function BlogPost() {
                     </table>
                   </div>
                 )}
+                {block.table && sampleOptions[slug] && i === post.content.findIndex(item => item.table) && <GuideSamples slug={slug} />}
               </div>
             ))}
           </div>
@@ -140,13 +175,16 @@ export default function BlogPost() {
             ))}
           </div>
 
+          {!sampleOptions[slug] && <GuideSamples slug={slug} />}
+
           <aside style={{ marginTop: 40, padding: '28px', background: '#F8FAFC', borderRadius: '12px', border: '1px solid #E2E8F0' }}>
             <h3 style={{ marginBottom: 14 }}>Related product specifications</h3>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
-              <Link to="/products/pet-cold-cups" className="btn btn-outline">PET Cold Cups</Link>
-              <Link to="/products/injection-pp-cups" className="btn btn-outline">Injection PP Cups</Link>
-              <Link to="/products/lids-sealing-films" className="btn btn-outline">Lids &amp; Films</Link>
-              <Link to="/products/paper-pla-cups" className="btn btn-outline">Paper &amp; PLA Cups</Link>
+              <Link to="/products/pet-cold-cups/" className="btn btn-outline">PET Cold Cups</Link>
+              <Link to="/products/injection-pp-cups/" className="btn btn-outline">Injection PP Cups</Link>
+              <Link to="/products/lids-sealing-films/" className="btn btn-outline">Lids &amp; Films</Link>
+              <Link to="/products/paper-pla-cups/" className="btn btn-outline">Paper &amp; PLA Cups</Link>
+              <Link to="/food-packaging/" className="btn btn-outline">Food Packaging</Link>
             </div>
           </aside>
 
@@ -157,7 +195,7 @@ export default function BlogPost() {
                 .filter((relatedSlug) => relatedSlug !== slug && posts[relatedSlug])
                 .slice(0, 3)
                 .map((relatedSlug) => (
-                  <li key={relatedSlug}><Link to={`/blog/${relatedSlug}`}>{posts[relatedSlug].title}</Link></li>
+                  <li key={relatedSlug}><Link to={`/blog/${relatedSlug}/`}>{posts[relatedSlug].title}</Link></li>
                 ))}
             </ul>
           </aside>
@@ -171,9 +209,9 @@ export default function BlogPost() {
           </div>
 
           <div style={{ marginTop: 60, display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid #E2E8F0', paddingTop: 30 }}>
-            <Link to="/blog" className="text-link">← Back to all guides</Link>
+            <Link to="/blog/" className="text-link">← Back to all guides</Link>
             <div style={{ display: 'flex', gap: 12 }}>
-               <Link to="/contact" className="btn btn-primary">Get Sample Set</Link>
+               <Link to={sampleLink(slug)} className="btn btn-primary">Request samples</Link>
             </div>
           </div>
         </div>
@@ -181,9 +219,9 @@ export default function BlogPost() {
 
       <section className="cta-band">
         <div className="container">
-          <h2>Standardize your drink menu with Claropack</h2>
-          <p>We provide the full caliber system to help you scale your beverage business.</p>
-          <Link to="/contact" className="btn btn-primary">Request a Custom Quote</Link>
+          <h2>Planning a packaging order?</h2>
+          <p>Send your target quantity and destination for a model-specific quote.</p>
+          <Link to={'/contact/?from='+slug} className="btn btn-primary">Request a Custom Quote</Link>
         </div>
       </section>
     </>

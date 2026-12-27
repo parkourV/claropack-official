@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { Routes, Route, NavLink, Link } from 'react-router-dom'
 import { Menu, MessageCircle } from 'lucide-react'
+import FoodPackaging from './pages/FoodPackaging.jsx'
 import Home from './pages/Home.jsx'
 import Products from './pages/Products.jsx'
 import Category from './pages/Category.jsx'
@@ -25,14 +26,16 @@ function Header() {
           Claropack
         </Link>
         <nav className={`main-nav${open ? ' open' : ''}`}>
-          <NavLink to="/" end onClick={close}>Home</NavLink>
-          <NavLink to="/products" end onClick={close}>Products</NavLink>
-          <NavLink to="/blog" onClick={close}>Blog</NavLink>
-          <NavLink to="/about" onClick={close}>Factory</NavLink>
-          <NavLink to="/contact" onClick={close}>Contact</NavLink>
-          <Link to="/contact" className="btn btn-primary" onClick={close}>Get a Quote</Link>
+          
+          <NavLink to="/products/" end onClick={close}>Plastic Cups</NavLink>
+          <NavLink to="/products/lids-sealing-films/" onClick={close}>Lids &amp; Films</NavLink>
+          <NavLink to="/food-packaging/" onClick={close}>Food Packaging</NavLink>
+          <NavLink to="/blog/" onClick={close}>Guides</NavLink>
+          <NavLink to="/about/" onClick={close}>Factory</NavLink>
+          
+          <Link to="/contact/" className="btn btn-primary" onClick={close}>Get a Quote</Link>
         </nav>
-        <button className="nav-toggle" aria-label="Toggle menu" onClick={() => setOpen(!open)}>
+        <button className="nav-toggle" aria-expanded={open} aria-label="Toggle menu" onClick={() => setOpen(!open)}>
           <Menu size={26} />
         </button>
       </div>
@@ -55,38 +58,39 @@ function Footer() {
           <div>
             <h4>Products</h4>
             <ul>
-              <li><Link to="/products/pet-cold-cups">PET Cold Cups</Link></li>
-              <li><Link to="/products/injection-pp-cups">Injection PP Cups</Link></li>
-              <li><Link to="/products/lids-sealing-films">Lids &amp; Sealing Films</Link></li>
-              <li><Link to="/products/paper-pla-cups">Paper &amp; PLA Cups</Link></li>
+              <li><Link to="/products/pet-cold-cups/">PET Cold Cups</Link></li>
+              <li><Link to="/products/injection-pp-cups/">Injection PP Cups</Link></li>
+              <li><Link to="/products/lids-sealing-films/">Lids &amp; Sealing Films</Link></li>
+              <li><Link to="/food-packaging/">Food Packaging</Link></li>
+              <li><Link to="/products/paper-pla-cups/">Paper &amp; PLA Cups</Link></li>
             </ul>
           </div>
           <div>
             <h4>Packaging Guides</h4>
             <ul>
-              <li><Link to="/blog/pet-vs-pp-cups">PET vs PP Comparison</Link></li>
-              <li><Link to="/blog/cup-lid-compatibility-guide">Cup Lid Size Chart</Link></li>
-              <li><Link to="/blog/bubble-tea-cup-sizes-guide">Boba Cup Sizes</Link></li>
-              <li><Link to="/blog/cup-caliber-standardization-guide">Caliber Standardization</Link></li>
+              <li><Link to="/blog/pet-vs-pp-cups/">PET vs PP Comparison</Link></li>
+              <li><Link to="/blog/cup-lid-compatibility-guide/">Cup Lid Size Chart</Link></li>
+              <li><Link to="/blog/bubble-tea-cup-sizes-guide/">Boba Cup Sizes</Link></li>
+              <li><Link to="/blog/cup-caliber-standardization-guide/">Caliber Standardization</Link></li>
             </ul>
           </div>
           <div>
             <h4>Sourcing Advice</h4>
             <ul>
-              <li><Link to="/blog/how-to-import-plastic-cups-from-china">How to Import Guide</Link></li>
-              <li><Link to="/blog/pet-cup-weight-cost-guide">Weight &amp; Cost Guide</Link></li>
-              <li><Link to="/blog/cup-sealing-film-machine-guide">Sealing Film Guide</Link></li>
-              <li><Link to="/blog/paper-vs-pla-cups-guide">Paper vs PLA Guide</Link></li>
-              <li><Link to="/blog/pet-cup-capacity-carton-planning-guide">PET Carton Planning</Link></li>
-              <li><Link to="/blog/injection-pp-cup-model-weight-guide">PP Model &amp; Weight Guide</Link></li>
-              <li><Link to="/blog/cup-lid-weight-caliber-guide">Lid Weight &amp; Caliber Guide</Link></li>
-              <li><Link to="/blog/paper-cup-wall-types-guide">Paper Cup Wall Types</Link></li>
-              <li><Link to="/blog/u-shape-fat-cup-guide">U-Shape Fat Cup Guide</Link></li>
-              <li><Link to="/blog/strawless-sipper-lids-guide">Strawless &amp; Sipper Lids</Link></li>
-              <li><Link to="/blog/us-standard-98mm-pet-cups-guide">98mm US Standard</Link></li>
-              <li><Link to="/blog/pet-cups-cold-chain-performance">PET Cold-Chain Guide</Link></li>
-              <li><Link to="/blog/hot-drink-cup-selection-guide">Hot Drink Cup Guide</Link></li>
-              <li><Link to="/blog/cup-custom-printing-methods-guide">Custom Printing Guide</Link></li>
+              <li><Link to="/blog/how-to-import-plastic-cups-from-china/">How to Import Guide</Link></li>
+              <li><Link to="/blog/pet-cup-weight-cost-guide/">Weight &amp; Cost Guide</Link></li>
+              <li><Link to="/blog/cup-sealing-film-machine-guide/">Sealing Film Guide</Link></li>
+              <li><Link to="/blog/paper-vs-pla-cups-guide/">Paper vs PLA Guide</Link></li>
+              <li><Link to="/blog/pet-cup-capacity-carton-planning-guide/">PET Carton Planning</Link></li>
+              <li><Link to="/blog/injection-pp-cup-model-weight-guide/">PP Model &amp; Weight Guide</Link></li>
+              <li><Link to="/blog/cup-lid-weight-caliber-guide/">Lid Weight &amp; Caliber Guide</Link></li>
+              <li><Link to="/blog/paper-cup-wall-types-guide/">Paper Cup Wall Types</Link></li>
+              <li><Link to="/blog/u-shape-fat-cup-guide/">U-Shape Fat Cup Guide</Link></li>
+              <li><Link to="/blog/strawless-sipper-lids-guide/">Strawless &amp; Sipper Lids</Link></li>
+              <li><Link to="/blog/us-standard-98mm-pet-cups-guide/">98mm US Standard</Link></li>
+              <li><Link to="/blog/pet-cups-cold-chain-performance/">PET Cold-Chain Guide</Link></li>
+              <li><Link to="/blog/hot-drink-cup-selection-guide/">Hot Drink Cup Guide</Link></li>
+              <li><Link to="/blog/cup-custom-printing-methods-guide/">Custom Printing Guide</Link></li>
             </ul>
           </div>
           <div>
@@ -103,8 +107,8 @@ function Footer() {
         </div>
         <div className="footer-bottom">
           <div style={{ marginBottom: 8, display: 'flex', gap: 16, justifyContent: 'center', fontSize: '0.8rem', color: '#94A3B8' }}>
-            <Link to="/contact">Privacy Policy</Link>
-            <Link to="/contact">Terms of Service</Link>
+            <Link to="/contact/">Contact sales</Link>
+            <Link to="/food-packaging/">Food packaging</Link>
           </div>
           {`© ${new Date().getFullYear()} Claropack. All rights reserved.`}
         </div>
@@ -135,6 +139,7 @@ export default function App() {
         <ErrorBoundary>
           <Routes>
             <Route path="/" element={<Home />} />
+            <Route path="/food-packaging" element={<FoodPackaging />} />
             <Route path="/products" element={<Products />} />
             <Route path="/products/:slug" element={<Category />} />
             <Route path="/blog" element={<BlogList />} />

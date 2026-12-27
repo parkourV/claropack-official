@@ -16,7 +16,7 @@ async function checkFile(filePath, route) {
 
         // 2. 检查关键标志：React 是否渲染出了内容
         // 如果页面只含有一个空的 #root 且没有包含品牌关键词，说明预渲染没生效
-        if (content.includes('id="root"></div>') && !content.includes('Claropack')) {
+        if (content.includes('id="root"></div>') || !content.includes('<h1') || content.includes('\"@type\":\"Product\"')) {
             throw new Error(`Empty #root detected. Prerender did not capture React output.`);
         }
 
@@ -36,7 +36,7 @@ async function checkFile(filePath, route) {
             console.warn(`⚠️ ${route}: description length is ${description.length}; target 70-165.`);
         }
 
-        const jsonLdBlocks = [...content.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)];
+        const jsonLdBlocks = [...content.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)];
         if (!jsonLdBlocks.length) {
             console.warn(`⚠️ ${route}: JSON-LD is not present.`);
         }
@@ -79,6 +79,7 @@ async function run() {
 
     const sitemap = await fs.readFile(path.join(DIST_DIR, 'sitemap.xml'), 'utf-8');
     const requiredSitemapUrls = [
+        'https://claropack.com/food-packaging',
         'https://claropack.com/blog/80mm-injection-pp-cup-size-chart',
         'https://claropack.com/blog/pet-vs-pp-cups',
         'https://claropack.com/blog/cup-lid-compatibility-guide',
@@ -153,6 +154,7 @@ async function run() {
     }
     
     const checks = [
+        { path: 'food-packaging/index.html', route: '/food-packaging' },
         { path: 'index.html', route: '/' },
         { path: 'products/index.html', route: '/products' },
         { path: 'products/pet-cold-cups/index.html', route: '/products/pet-cold-cups' },

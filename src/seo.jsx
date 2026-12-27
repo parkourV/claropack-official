@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 
 const SITE = 'https://claropack.com'
-const DEFAULT_OG_IMAGE = '/assets/images/hero-banner.webp'
+const DEFAULT_OG_IMAGE = '/assets/images/prod-pet.webp'
 
 // Sets per-route title, description, canonical and social metadata.
 export function useSEO({ title, description, type = 'website', image, imageAlt, noindex = false }) {
@@ -62,6 +62,7 @@ export function useJsonLd(data) {
     if (!data) return
     const el = document.createElement('script')
     el.type = 'application/ld+json'
+    el.dataset.claropack = 'schema'
     el.textContent = JSON.stringify(data)
     document.head.appendChild(el)
     return () => document.head.removeChild(el)

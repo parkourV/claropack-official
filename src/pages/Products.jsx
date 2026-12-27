@@ -1,122 +1,80 @@
 import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { useSEO } from '../seo.jsx'
-import { fallbackImages, verifiedImages, getImage } from '../data/verifiedImages.js'
+import { useSEO, useJsonLd } from '../seo.jsx'
+import { fallbackImages, getImage } from '../data/verifiedImages.js'
 import { categories } from '../data/categories.jsx'
+import './catalog.css'
 
-const categoryKeys = [
-  ['PET Cold Cups', 'pet-cold-cups'],
-  ['Injection PP Cups', 'injection-pp-cups'],
-  ['Lids & Films', 'lids-sealing-films'],
-  ['Paper & PLA Cups', 'paper-pla-cups'],
+const lines = [
+  ['PET Cold Cups', 'pet-cold-cups', 'pet', fallbackImages.pet],
+  ['Injection PP Cups', 'injection-pp-cups', 'pp', fallbackImages.pp],
+  ['Lids & Films', 'lids-sealing-films', 'lids', fallbackImages.lids],
+  ['Paper & PLA Cups', 'paper-pla-cups', 'paper', fallbackImages.paper],
 ]
-const CATS = categoryKeys.map(([label]) => label)
-
-const imageStyle = { width: '100%', height: '100%', objectFit: 'contain' }
-
-function productArt(src, fallback, alt) {
-  return <img src={getImage(src, fallback)} alt={alt} width="800" height="800" style={imageStyle} loading="lazy" />
-}
-
-function fallbackFor(slug) {
-  if (slug === 'injection-pp-cups') return fallbackImages.pp
-  if (slug === 'lids-sealing-films') return fallbackImages.lids
-  if (slug === 'paper-pla-cups') return fallbackImages.paper
-  return fallbackImages.pet
-}
-
-const products = Object.fromEntries(categoryKeys.map(([label, slug]) => {
-  const category = categories[slug]
-  const imgIndex = category.specs.head.indexOf('Img')
-  return [label, category.specs.rows.slice(0, 12).map((row) => ({
-    name: `${row[0]} ${category.name}`,
-    specs: [row[1], row[2], row[4]],
-    art: productArt(imgIndex >= 0 ? row[imgIndex] : category.img, fallbackFor(slug), `${row[0]} ${category.name} catalog product`),
-  }))]
-}))
-
-const petSpecs = categories['pet-cold-cups'].specs.rows.slice(0, 12).map((row) => [row[0], row[2], row[1], row[3], row[4]])
 
 export default function Products() {
-  const [cat, setCat] = useState(CATS[0])
+  const [active, setActive] = useState(0)
+  const [label, slug, category, fallback] = lines[active]
+  const data = categories[slug]
+  const isCup = category === 'pet' || category === 'pp'
+  const inquiry = model => '/contact/?' + new URLSearchParams({
+    ...(isCup && model ? { model } : { category }), from: 'products',
+  }).toString()
+  const imgIdx = data.specs.head.indexOf('Img')
+  useJsonLd({'@context':'https://schema.org','@type':'CollectionPage',name:'Plastic cups, lids and food packaging',url:'https://claropack.com/products/'})
   useSEO({
-    title: 'PET & Injection PP Cups: Latest Catalog Size Charts | Claropack',
-    description: 'Browse the latest PET and injection PP cup catalog rows by caliber, capacity, dimensions, weight and carton quantity. Confirm final fit and documents per model.',
+    title: 'Wholesale Plastic Cups, Lids & Food Packaging | Claropack',
+    description: 'Compare PET cold cups, injection PP cups, lids and sealing films by model and specifications. Explore paper and PLA options and request a B2B quote.',
   })
-  return (
-    <>
-      <section className="page-hero">
-        <div className="container">
-          <nav className="breadcrumb" aria-label="Breadcrumb">
-            <Link to="/">Home</Link> <span aria-hidden="true">/</span> <span aria-current="page">Products</span>
-          </nav>
-          <h1>Products</h1>
-          <p>Browse the latest PET and injection PP catalog rows. Printing, MOQ, documents and final fit are confirmed per model.</p>
+  return <>
+    <section className="page-hero">
+      <div className="container">
+        <nav className="breadcrumb" aria-label="Breadcrumb"><Link to="/">Home</Link> <span>/</span> <span aria-current="page">Products</span></nav>
+        <h1>Wholesale Cups & Food Packaging</h1>
+        <p>Browse catalog models, compare dimensions and carton quantities, and request a quote for your sourcing requirements.</p>
+        <Link to={inquiry()} className="btn btn-primary">Request a quote</Link>
+      </div>
+    </section>
+    <section className="section">
+      <div className="container">
+        <h2>Explore product categories</h2>
+        <nav className="catalog-category-links" aria-label="Product categories">
+          {lines.map(([name, key]) => <Link key={key} to={`/products/${key}/`}>{name}</Link>)}
+          <Link to="/food-packaging/">Food packaging</Link>
+        </nav>
+        <div className="cat-tabs" aria-label="Catalog selection">
+          {lines.map(([name, key], index) => <button key={key} type="button" aria-pressed={active === index}
+            className={`cat-tab${active === index ? ' active' : ''}`} onClick={() => setActive(index)}>{name}</button>)}
         </div>
-      </section>
-
-      <section className="section" style={{ paddingTop: 8 }}>
-        <div className="container">
-          <div className="cat-tabs">
-            {CATS.map((c) => (
-              <button
-                key={c}
-                className={`cat-tab${cat === c ? ' active' : ''}`}
-                onClick={() => setCat(c)}
-              >
-                {c}
-              </button>
-            ))}
-          </div>
-
-          <div className="prod-grid">
-            {products[cat].map((p) => (
-              <div className="prod-card" data-component="product-item" key={p.name}>
-                <div className="prod-art">{p.art}</div>
-                <div className="prod-body">
-                  <h3>{p.name}</h3>
-                  <div className="spec-tags">
-                    {p.specs.map((s) => <span className="spec-tag" key={s}>{s}</span>)}
-                  </div>
-                  <p className="prod-moq">MOQ, printing and documents: confirm for this model</p>
-                  <Link to="/contact" className="btn btn-primary" style={{ textAlign: 'center' }}>Request Quote</Link>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {cat === 'PET Cold Cups' && (
-            <>
-              <div className="section-head" style={{ marginBottom: 20 }}>
-                <h2 style={{ fontSize: '1.3rem' }}>PET Cold Cup Size Reference</h2>
-                <p>Indicative sizes — contact us for the full spec sheet and samples.</p>
-              </div>
-              <div className="spec-table-wrap">
-                <table className="spec-table">
-                  <thead>
-                      <tr>
-                        <th>Model</th><th>Capacity</th><th>Caliber</th><th>Height</th><th>Weight</th>
-                      </tr>
-                  </thead>
-                  <tbody>
-                    {petSpecs.map((row, i) => (
-                      <tr key={i}>{row.map((cell, j) => <td key={j}>{cell}</td>)}</tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </>
-          )}
+        <div className="section-head">
+          <h2>{label} catalog</h2>
+          <p>{data.intro}</p>
+          <Link to={`/products/${slug}/`}>View {label} specifications and filters</Link>
         </div>
-      </section>
-
-      <section className="cta-band">
-        <div className="container">
-          <h2>Need a size you don't see here?</h2>
-          <p>We support custom molds, calibers and capacities. Tell us what you need.</p>
-          <Link to="/contact" className="btn btn-primary">Ask Our Team</Link>
+        <div className="prod-grid">
+          {data.specs.rows.map(row => <div className="prod-card" data-component="product-item" key={row[0]}>
+            <div className="prod-art"><img src={getImage(imgIdx >= 0 ? row[imgIdx] : data.img, fallback)} alt={`${row[0]} catalog product`} width="800" height="800" loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'contain' }} /></div>
+            <div className="prod-body">
+              <h3>{row[0]}</h3>
+              <div className="spec-tags">{data.specs.head.slice(1, 3).map((h, i) => <span className="spec-tag" key={h}>{h}: {row[i + 1]}</span>)}</div>
+              <p className="prod-moq">Series image. Confirm MOQ and print options for this item.</p>
+              <Link to={inquiry(row[0])} className="btn btn-primary">Request Quote</Link>
+            </div>
+          </div>)}
         </div>
-      </section>
-    </>
-  )
+        <h2>{label} specification table</h2>
+        <div className="spec-table-wrap catalog-table">
+          <table className="spec-table">
+            <thead><tr>{data.specs.head.filter(h => h !== 'Img').map(h => <th key={h} scope="col">{h}</th>)}</tr></thead>
+            <tbody>{data.specs.rows.map(row => <tr key={row[0]}>{row.filter((_, i) => data.specs.head[i] !== 'Img').map((cell, i) => <td key={i}>{cell}</td>)}</tr>)}</tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+    <section className="cta-band"><div className="container">
+      <h2>Need a size you don't see here?</h2>
+      <p>Share your desired format, quantity and destination to discuss availability.</p>
+      <Link to={inquiry()} className="btn btn-primary">Ask Our Team</Link>
+    </div></section>
+  </>
 }

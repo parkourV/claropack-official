@@ -3,3 +3,4 @@ node_modules
 vite-preview.log
 vite-preview-err.log
 .accio/
+.worktrees/

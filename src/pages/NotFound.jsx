@@ -20,7 +20,7 @@ export default function NotFound() {
         </p>
         <div style={{ display: 'flex', gap: '16px', justifyContent: 'center' }}>
           <Link to="/" className="btn btn-primary">Back to Home</Link>
-          <Link to="/products" className="btn btn-outline">Browse Products</Link>
+          <Link to="/products/" className="btn btn-outline">Browse Products</Link>
         </div>
       </div>
     </section>

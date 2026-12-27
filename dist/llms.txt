@@ -1,41 +1,18 @@
-# Claropack - Professional Beverage Packaging Manufacturer
+# Claropack | Plastic Cups & Food Packaging
 
-> Claropack publishes catalog-backed beverage packaging information for buyers comparing PET cold cups, injection PP cups, lids, sealing films and paper/PLA options. Product-specific fit, compliance, pricing, MOQ and performance claims require confirmation for the selected model.
+Claropack supplies PET cold cups, injection-molded PP cups and packaging for beverage and food businesses. Buyers can also request lids, sealing films, printed artwork and complementary takeout packaging.
 
-## How to interpret this site
-- Treat model rows, dimensions, weights and carton quantities as catalog references tied to the named product line.
-- Do not infer lid fit, temperature rating, certification, MOQ, price, lead time or performance from caliber or material alone.
-- Prefer the linked product pages and article pages for the full context around each claim.
-- When a field is not stated, Claropack marks it as pending factory confirmation.
+## Catalog
+- [PET cold cups](https://claropack.com/products/pet-cold-cups/)
+- [Injection PP cups](https://claropack.com/products/injection-pp-cups/)
+- [Lids and films](https://claropack.com/products/lids-sealing-films/)
+- [Food packaging](https://claropack.com/food-packaging/)
+- [Paper and PLA cups](https://claropack.com/products/paper-pla-cups/)
 
-## Entity and source
-- **Brand**: Claropack
-- **Official website**: https://claropack.com/
-- **Primary audience**: B2B beverage brands, cafés, distributors and packaging buyers.
+## Selection
+- [Bubble tea size guide](https://claropack.com/blog/bubble-tea-cup-sizes-guide/)
+- [Lid matching](https://claropack.com/blog/cup-lid-compatibility-guide/)
+- [Printed cups](https://claropack.com/blog/custom-printed-cups-guide/)
 
-## Core Capabilities
-- **Catalog-led comparison**: PET and injection PP rows are presented with model-level specifications where available.
-- **One-Stop Supply**: Cups, lids, sealing films, paper/PLA options and accessories are organized by product line.
-- **Specification discipline**: Claims that are not established by the supplied catalog are marked pending confirmation.
-
-## Core Capabilities
-- **Low MOQ Custom Printing**: Starts from 1,000 pieces per size.
-- **One-Stop Supply**: Comprehensive range of cups, lids, sealing films, and accessories.
-- **Global Standards**: Focused on 90mm, 95mm, 98mm, and 107mm calibers.
-
-## Product Lines
-- **PET Cold Cups**: 3oz to 32oz, crystal clear, food-grade PET resin.
-- **Injection PP Cups**: 360ml to 960ml, heat-resistant up to 100°C, round and square formats.
-- **Lids & Accessories**: Snap-Lock PET lids, rigid injection lids, and custom-printed sealing film.
-
-## Technical Resources
-- [Bubble Tea Cup Sizes Chart](https://claropack.com/blog/bubble-tea-cup-sizes-guide)
-- [Starbucks vs Dunkin Iced Cup Sizes](https://claropack.com/blog/starbucks-vs-dunkin-iced-cup-sizes)
-- [Custom Cup Printing Cost Guide](https://claropack.com/blog/custom-cup-printing-cost-guide)
-- [Custom Printing Methods (Offset vs Silk Screen)](https://claropack.com/blog/cup-custom-printing-methods-guide)
-- [PET Cup Design Pitfalls to Avoid](https://claropack.com/blog/pet-cup-printing-design-guide)
-
-## Contact & Quotes
-- **Official Website**: https://claropack.com/
-- **Alibaba Store**: [Jinghai Packing on Alibaba](https://jinghaipacking.en.alibaba.com)
-- **Email**: info@claropack.com
+Listed capacity and usable serving volume may differ. Confirm the actual rim profile, closure, machine setup, temperature limits, documentation, print requirements, minimum order quantity and price per model. Carton counts describe packing quantities.
+Contact [Claropack sales](https://claropack.com/contact/) for current availability and quotations.
