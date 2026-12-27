@@ -113,6 +113,21 @@ export default function Category() {
             <h2 id="models">{cat.name} Size Reference</h2>
             <p>Listed catalog specifications — request a final drawing and sample for your selected model.</p>
           </div>
+          {isCup && <p style={{marginBottom:20}}><Link className="text-link" to="/bubble-tea-cups/">Compare 95 mm bubble tea cups</Link> · <Link className="text-link" to="/custom-printed-cups/">Plan a logo print run</Link></p>}
+          {slug==='pet-cold-cups' && (!caliber || caliber==='98 mm') && (!capacity || capacity==='500 ml') &&
+            <aside id="98mm" style={{padding:20,background:'#f0f9ff',borderRadius:12,marginBottom:20}}>
+              <h3>98 mm PET cups with a listed capacity of 500 ml</h3>
+              <p>Both 500 ml models have a nominal 98 mm rim and a 62 mm base. The <Link className="text-link" to={inquiry('98-500 A PET')}>98-500 A PET</Link> stands 126 mm tall. The <Link className="text-link" to={inquiry('98-500 B PET')}>98-500 B PET</Link> is 121 mm tall. Check the 5 mm difference against your dispenser or cup holder. Test your lid on the selected rim before ordering.</p>
+            </aside>}
+          {slug==='injection-pp-cups' && (!caliber || caliber==='109 mm') && (!capacity || capacity==='1,000 ml') &&
+            <aside id="torch" style={{padding:20,background:'#f0f9ff',borderRadius:12,marginBottom:20}}>
+              <h3>1,000 ml PP torch cup for bulk orders</h3>
+              <p>The <Link className="text-link" to={inquiry('109-1000 Torch PP')}>109-1000 Torch PP</Link> is listed at 35 g and 300 pieces per carton. The catalog groups it under 109 mm but lists dimensions of 107 × 182 × 66 mm. Request a drawing and a matched lid sample before choosing a closure.</p>
+            </aside>}
+          {slug==='lids-sealing-films' && <aside id="strawless" style={{padding:20,background:'#f0f9ff',borderRadius:12,marginBottom:20}}>
+            <h3>Which cup fits a 90 mm strawless lid?</h3>
+            <p>The catalog lists a 90 mm PET sip lid at 3.2 g. Match the rim profile and test the snap fit on your exact cup. <Link to="/contact/?category=lids&from=lids-sealing-films&intent=sample" className="text-link">Request a lid sample</Link> and include your cup code or dimensions.</p>
+          </aside>}
           {isCup && <div className="catalog-filters" aria-label="Filter catalog">
             <label>Rim diameter<select value={caliber} onChange={e => setCaliber(e.target.value)}>
               <option value="">All diameters</option>{options(caliberIdx).map(v => <option key={v}>{v}</option>)}

@@ -104,6 +104,17 @@ export default function FoodPackaging() {
           </div>
         </div>
       </section>
+      <section className="section alt" id="paper-bowls">
+        <div className="container food-guide">
+          <div><p className="food-kicker">Paper bowl sourcing</p><h2>PE vs PLA lined paper bowls</h2></div>
+          <div className="food-guide-items">
+            <div><h3>Which lining should I request?</h3><p>PE means polyethylene. PLA means polylactic acid. Specify the lining your buyer requires, or request a comparison for the same bowl volume, paper weight and lid. Confirm availability for each combination.</p></div>
+            <div><h3>What should I compare?</h3><p>For a soup order, share the filling temperature and delivery time. For a salad, describe the dressing and chilled storage time. Request documentation for that use and test the lid and seam with your recipe.</p></div>
+            <div><h3>What about disposal?</h3><p>Ask for supporting documents for the finished bowl and check local collection options before printing disposal instructions. Check the lid material separately.</p>
+              <Link className="food-select" to="/contact/?from=food-packaging&item=bowls">Request a paper bowl comparison →</Link></div>
+          </div>
+        </div>
+      </section>
       <section className="cta-band">
         <div className="container">
           <h2>Have a food packaging brief?</h2>

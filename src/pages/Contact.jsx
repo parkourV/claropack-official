@@ -10,7 +10,8 @@ const chat = 'https://wa.me/8618102511685'
 const types = ['Bulk Order', 'Sample Request', 'Customization / OEM']
 const lines = {pet:'PET Cold Cups',pp:'Injection PP Cups',lids:'Lids & Sealing Films',paper:'Paper & PLA Cups',food:'Food Packaging',mixed:'Multiple / One-stop sourcing'}
 const foods = {takeout:'Takeout containers', bowls:'Paper bowls', deli:'Salad and deli packaging', portion:'Sauce and portion cups', bakery:'Bakery packaging', bags:'Packaging bags'}
-const sources = new Set(['home','products','food-packaging','custom-printed-cups',...Object.keys(categories),...Object.keys(posts)])
+const prints = {'one-color':'One-color logo','full-color':'Full-color design',unsure:'Help me choose'}
+const sources = new Set(['bubble-tea-cups','home','products','food-packaging','custom-printed-cups',...Object.keys(categories),...Object.keys(posts)])
 const models = new Map()
 for (const [slug, code] of [['pet-cold-cups','pet'],['injection-pp-cups','pp']]) {
   for (const [name,rim,capacity] of categories[slug].specs.rows) {
@@ -24,7 +25,8 @@ function defaults(search) {
   const code = model?.code || (item ? 'food' : Object.hasOwn(lines,params.get('category')) ? params.get('category') : 'mixed')
   const from = sources.has(params.get('from')) ? params.get('from') : 'contact'
   const kind = types[params.get('intent')==='sample' ? 1 : params.get('intent')==='print' ? 2 : 0]
-  return {model,code,item,from,kind}
+  const print = Object.hasOwn(prints,params.get('print')) ? params.get('print') : 'unsure'
+  return {model,code,item,from,kind,print}
 }
 
 export default function Contact() {
@@ -41,6 +43,9 @@ function QuoteForm({preset}) {
   const [code,setCode]=useState(preset.code)
   const [model,setModel]=useState(preset.model)
   const [kind,setKind]=useState(preset.kind)
+  const [print,setPrint]=useState(preset.print)
+  const printLine=kind===types[2] ? 'Printing: '+prints[print] : ''
+  const lastRequest=useRef(null)
   const [values,setValues]=useState({name:'',email:'',country:'',company:'',quantity:'',message:''})
   const [status,setStatus]=useState('')
   const [note,setNote]=useState('')
@@ -54,11 +59,11 @@ function QuoteForm({preset}) {
   }
   const item=code==='food' && preset.item
   const subject=kind+' • '+(model?.name||item||lines[code])
-  const message=[model?.details||item||lines[code],values.message.trim(), 'Source: '+preset.from].filter(Boolean).join('\n')
-  const draft=['Hello Claropack,',subject,model?.details,values.message.trim(),values.quantity && 'Quantity: '+values.quantity,values.country && 'Destination: '+values.country,values.name,values.company,values.email,'Source: '+preset.from].filter(Boolean).join('\n')
+  const message=[model?.details||item||lines[code],printLine,values.message.trim(), 'Source: '+preset.from].filter(Boolean).join('\n')
+  const draft=['Hello Claropack,',subject,model?.details,printLine,values.message.trim(),values.quantity && 'Quantity: '+values.quantity,values.country && 'Destination: '+values.country,values.name,values.company,values.email,'Source: '+preset.from].filter(Boolean).join('\n')
   const mail='mailto:'+address+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(draft)
   const wa=chat+'?text='+encodeURIComponent(draft)
-  const directOnly=import.meta.env.VITE_QUOTE_BACKEND !== 'supabase'
+  const directOnly=import.meta.env.VITE_QUOTE_BACKEND === 'direct'
   async function submit(e){
     e.preventDefault()
     if (busy.current || directOnly || status==='sent') return
@@ -66,10 +71,23 @@ function QuoteForm({preset}) {
     busy.current=true
     setStatus('sending')
     try {
-      const row={...values, name:values.name.trim(),email:values.email.trim(),message,inquiry_type:kind,category:code==='food'?lines.mixed:lines[code]}
-      const {supabase}=await import('../supabaseClient')
-      const result=await supabase.from('inquiries').insert([row]).abortSignal(AbortSignal.timeout(10000))
-      if (result.error || result.status<200 || result.status>=300) throw new Error('Unconfirmed')
+      const payload={...values, name:values.name.trim(), email:values.email.trim(), message,
+        inquiry_type:kind, category:lines[code], model:model?.name || '', source:preset.from,
+        website:e.currentTarget.elements.website.value}
+      const signature=JSON.stringify(payload)
+      if (lastRequest.current?.signature!==signature) {
+        lastRequest.current={signature,id:crypto.randomUUID()}
+      }
+      const request_id=lastRequest.current.id
+      const controller=new AbortController()
+      const timer=setTimeout(()=>controller.abort(),15000)
+      try {
+        const res=await fetch('/api/inquiries',{method:'POST',headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({...payload,request_id}),signal:controller.signal})
+        const data=await res.json()
+        if (res.status===400 && data.error==='invalid_input') {setStatus('invalid');return}
+        if (![200,201].includes(res.status) || !data.ok || data.request_id!==request_id) throw new Error('Unconfirmed')
+      } finally {clearTimeout(timer)}
       setStatus('sent')
       track('generate_lead')
     } catch {
@@ -100,14 +118,16 @@ function QuoteForm({preset}) {
           <Link to="/products/" className="text-link">Back to the catalog →</Link>
         </div> :
         <form className="inquiry-form" method="post" data-component="b2b-form" onSubmit={submit}>
-          {model && <div className="quote-choice"><div><strong>{model.name}</strong><p>{model.details.split(' · ').slice(1).join(' · ')}</p></div><button type="button" onClick={()=>setModel(null)}>Remove</button></div>}
+          {model && <div className="quote-choice"><div><strong>{model.name}</strong><p>{model.details.split(' · ').slice(1).join(' · ')}</p></div><button type="button" disabled={status==='sending'} onClick={()=>setModel(null)}>Remove</button></div>}
           {item && <div className="quote-choice"><strong>{item}</strong></div>}
+          <input type="text" hidden name="website" aria-hidden="true" tabIndex={-1} autoComplete="off"/>
           <fieldset disabled={status==='sending'}>
           <div className="form-row">
             <label className="form-field">Product line<select name="category" value={code} onChange={e=>{setCode(e.target.value);setModel(null);setNote('')}}>
               {Object.entries(lines).map(([k,n])=><option key={k} value={k}>{n}</option>)}</select></label>
             <label className="form-field">I need<select name="inquiry_type" value={kind} onChange={e=>setKind(e.target.value)}>{types.map(t=><option key={t}>{t}</option>)}</select></label>
           </div>
+          {kind===types[2] && <label className="form-field">Printing preference<select value={print} name="print" onChange={e=>{setPrint(e.target.value);setNote('')}}>{Object.entries(prints).map(([key,label])=><option key={key} value={key}>{label}</option>)}</select></label>}
           <label className="form-field">What should we quote?{!model && !item && !directOnly ? ' *' : ''}
             <textarea name="message" rows="3" maxLength="1000" required={!model && !item && !directOnly} value={values.message} onChange={change} placeholder={code==='food'?'Food type, portion size, closure and other items…':'Size, lid or film, logo printing and any other packaging…'}/></label>
           <div className="form-row">
@@ -121,6 +141,7 @@ function QuoteForm({preset}) {
           <label className="form-field">Company (optional)<input name="company" autoComplete="organization" maxLength="120" value={values.company} onChange={change}/></label>
           <button type="submit" className="btn btn-primary quote-send">{status==='sending' ? 'Sending…' : status==='failed'?'Try again':'Send inquiry'}</button></>}
           </fieldset>
+          {status==='invalid' && <p role="alert">Please check the email address and your request details, or send the draft below.</p>}
           {status==='missing' && <p role="alert">Please enter your name and a product or project description.</p>}
           {status==='failed' && <p role="alert">We couldn’t confirm delivery. Your details are still here. Please send your request by email or WhatsApp below.</p>}
           <div className="quote-alternatives">

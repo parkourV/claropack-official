@@ -80,6 +80,8 @@ async function run() {
     const sitemap = await fs.readFile(path.join(DIST_DIR, 'sitemap.xml'), 'utf-8');
     const requiredSitemapUrls = [
         'https://claropack.com/food-packaging',
+        'https://claropack.com/bubble-tea-cups',
+        'https://claropack.com/custom-printed-cups',
         'https://claropack.com/blog/80mm-injection-pp-cup-size-chart',
         'https://claropack.com/blog/pet-vs-pp-cups',
         'https://claropack.com/blog/cup-lid-compatibility-guide',
@@ -155,6 +157,8 @@ async function run() {
     
     const checks = [
         { path: 'food-packaging/index.html', route: '/food-packaging' },
+        { path: 'bubble-tea-cups/index.html', route: '/bubble-tea-cups' },
+        { path: 'custom-printed-cups/index.html', route: '/custom-printed-cups' },
         { path: 'index.html', route: '/' },
         { path: 'products/index.html', route: '/products' },
         { path: 'products/pet-cold-cups/index.html', route: '/products/pet-cold-cups' },

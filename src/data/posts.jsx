@@ -1,53 +1,53 @@
 export const posts = {
   'pet-vs-pp-cups': {
     title: 'PET Cup vs Regular Cup: PET vs PP Comparison Guide',
-    description: 'What is a PET cup, and how does it compare with a regular PP cup? Compare clarity, temperature boundaries, sealing film and recycling codes for beverage packaging buyers.',
+    description: 'Compare PET and PP cups for cold drinks. Check the 95 mm, 500 ml examples side by side for height, weight, carton quantity and lid fit.',
     date: '2026-07-29',
     author: 'Claropack Experts',
     img: '/assets/images/prod-pet.webp',
-    excerpt: 'Choosing between PET and PP cups can significantly impact your beverage brand\'s presentation and bottom line. We compare the key differences in transparency, heat resistance, and cost.',
+    excerpt: 'A regular plastic cup can be made of PET, PP or another resin. If you want to replace an existing cup, check its material and rim first. Even two 500 ml cups with a 95 mm rim can differ in height by 14 mm.',
     quickFacts: [
-      { label: 'Appearance', value: 'PET: crystal clear; PP: clear or frosted' },
-      { label: 'Heat Limit', value: 'PET: up to about 60°C; PP: up to 100°C' },
-      { label: 'Available PET Sizes', value: '74–107 mm / 3–32 oz' },
-      { label: 'Available PP Sizes', value: '90 / 92 / 95 mm / 360–960 ml' }
+      { label: 'Listed capacity', value: '500 ml each' },
+      { label: 'Nominal rim', value: '95 mm each' },
+      { label: 'PET range', value: '90–117 mm' },
+      { label: 'PP range', value: '80–119 mm' }
     ],
     content: [
       {
         type: 'text',
         h2: 'What Is a PET Cup vs a Regular PP Cup?',
-        body: 'A PET cup is a clear cold-drink cup made from polyethylene terephthalate. In beverage packaging, a regular plastic cup may refer to several formats; this comparison uses injection PP cups as the reference point. The material, caliber and exact model determine which drink, lid and sealing setup should be evaluated.'
+        body: 'PET stands for polyethylene terephthalate. A clear PET cold cup is one kind of regular plastic cup. PP stands for polypropylene. Here we compare two Claropack models for the same listed volume so you can check what would change on your counter.'
       },
       {
         type: 'comparison',
         h2: 'PET vs PP: Key Differences at a Glance',
-        body: 'To help you make the right choice, we have compiled this direct comparison table based on our factory production standards.',
+        body: 'The 95-500 PET stands 126 mm tall. The 95-500 U PP stands 112 mm tall. Measure the clearance under your dispenser, then try a filled sample in your carrier.',
         table: {
-          head: ['Feature', 'PET Cold Cups', 'Injection PP Cups'],
+          head: ['Catalog specification', '95-500 PET', '95-500 U PP'],
           rows: [
-            ['Transparency', 'Crystal clear (Glass-like)', 'Translucent to high-clarity'],
-            ['Heat Resistance', 'Up to 60°C (Cold only)', 'Up to 100°C (Hot & Cold)'],
-            ['Wall Rigidity', 'Flexible (Thermoformed)', 'Hard & Rigid (Injection molded)'],
-            ['Sealing Machine', 'Compatible (PET film)', 'Compatible (PP film)'],
-            ['Sustainability', 'Highly recyclable (Code 1)', 'Recyclable (Code 5)'],
-            ['Typical Weight', '3.8g - 20g (Lightweight)', '14g - 35g (Heavy duty)']
+            ['Height', '126 mm', '112 mm'],
+            ['Base diameter', '60 mm', '70 mm'],
+            ['Listed weight', '13.5 g', '15 g'],
+            ['Carton quantity', '1,000 pcs', '500 pcs'],
+            ['Cartons for 10,000 cups', '10', '20'],
+            ['Closure check', 'Trial with PET sample', 'Trial with PP sample']
           ]
         }
       },
       {
         type: 'text',
         h2: 'When to Choose PET Cold Cups',
-        body: 'PET cups are the gold standard for iced beverages. If you serve iced coffee, fresh juices, or layered smoothies where visual appeal is paramount, PET is the winner. Its crystal-clear finish makes colors pop. However, it cannot withstand heat—pouring a hot liquid into a PET cup will cause it to deform immediately. View our full range of PET cold cups for technical specs.'
+        body: 'For iced coffee, fruit tea or a layered drink, start with the 95-500 PET if you want the contents to show clearly. Test the appearance with condensation and your printed artwork. Ask for the exact lid code or film specification for that rim.'
       },
       {
         type: 'text',
         h2: 'When to Choose Injection PP Cups',
-        body: 'PP cups are preferred by premium bubble tea brands. Because they are injection-molded, they have a thick, rigid wall that feels more high-end in the hand. Crucially, they are heat-resistant, making them the only choice for hot tea or coffee service. They also work perfectly with standard cup-sealing machines commonly used in boba shops.'
+        body: 'Try the 95-500 U PP when a shorter cup or rounded base suits your menu. Check the printable area around the curve. Ask for the approved use conditions in writing and trial the cup with the intended film and machine.'
       }
     ],
     faqs: [
       { q: 'What is a PET cup?', a: 'A PET cup is a clear cup for cold beverages made from polyethylene terephthalate. Confirm the exact model specification and intended use before ordering.' },
-      { q: 'Is a PET cup the same as a regular plastic cup?', a: 'No. “Regular plastic cup” is a broad phrase. PET and injection PP are different materials with different clarity, temperature boundaries and model-level compatibility requirements.' },
+      { q: 'Is a PET cup the same as a regular plastic cup?', a: 'A regular cup may itself be PET. Look for the resin name on the packaging or ask for the technical sheet before comparing alternatives.' },
       { q: 'Can I use the same lids for PET and PP cups?', a: 'Only if the caliber and rim profile match. Nominal diameter alone does not prove compatibility; confirm the selected cup and lid or sealing setup with a sample.' },
       { q: 'Is PET more environmentally friendly than PP?', a: 'PET and PP have different recycling streams. Local recycling access and the exact product specification should be checked for the destination market.' }
     ]
@@ -107,6 +107,8 @@ export const posts = {
       { label: 'Fit check', value: 'Verify rim, lid or film and machine together' }
     ],
     content: [
+      { type: 'text', h2: '16 oz vs 22 oz milk tea cups',
+        body: 'A 16 US fl oz serving is about 473 ml. A 22 US fl oz serving is about 651 ml. That is 6 US fl oz more per drink, or 37.5% more volume. Measure the finished drink with toppings before picking a cup.' },
       { type: 'text', h2: 'How Bubble Tea Cup Sizes Are Measured',
         body: 'Menu names such as small, regular and large vary by shop. US fluid ounces measure volume, and one US fl oz is about 29.57 ml. A catalog capacity is a separate specification. Check usable fill with your recipe, including ice, pearls and headspace.' },
       { type: 'comparison', h2: 'Bubble Tea Cup Size Chart (US oz and ml)',
@@ -775,7 +777,7 @@ export const posts = {
     faqs: [
       { q: 'Why is an injection PP cup heavier than a PET cup?', a: 'Injection molding produces a thicker wall for rigidity and heat resistance. A 95mm injection cup can weigh 14-22g, while a similar caliber PET cup is typically 14-16g.' },
       { q: 'Can I use the same lids for both processes?', a: 'Yes, if the rim caliber (caliber) is identical, e.g. 95mm. Lid fit depends on the rim diameter, not the manufacturing process.' },
-      { q: 'Which is better for hot beverages?', a: 'Injection-molded PP is the choice for hot drinks (tolerating up to 100°C). Thermoformed PET is cold-only and should not be used for drinks above 60°C.' }
+      { q: 'Which is better for hot beverages?', a: 'Ask for a model documented for your filling temperature, contact time and lid. Keep PET cold cups for cold drinks.' }
     ]
   },
   'large-format-30-32oz-cups-guide': {
@@ -888,7 +890,7 @@ export const posts = {
     excerpt: 'Cold drinks and chilled transport put specific demands on a cup. This guide explains why PET suits iced-drink service and cold-chain handling.',
     quickFacts: [
       { label: 'Material', value: 'PET (Food-grade)' },
-      { label: 'Temp Limit', value: 'Up to 60°C (Cold-only)' },
+      { label: 'Temp Limit', value: 'Cold use only' },
       { label: 'Transparency', value: 'High clarity condensation' },
       { label: 'Carton Quantities', value: '2000, 1000, 600 pcs' }
     ],
@@ -909,7 +911,7 @@ export const posts = {
       }
     ],
     faqs: [
-      { q: 'Can PET handle cold/frozen drinks?', a: 'PET is designed for cold and ambient beverages up to 60°C. Chilled service is its ideal application.' }
+      { q: 'Can PET handle cold/frozen drinks?', a: 'For chilled drinks, request a PET cold cup sample. Freezing is a separate condition of use. Ask for written confirmation before freezing a filled cup.' }
     ]
   },
   'hot-drink-cup-selection-guide': {
@@ -918,10 +920,10 @@ export const posts = {
     date: '2026-08-31',
     author: 'Claropack Technical Team',
     img: '/assets/images/prod-pp-hard.webp',
-    excerpt: 'Not every cup survives a hot drink. PET cracks above 60°C, so hot service needs injection PP or insulated paper. This guide matches the right hot-drink cup to your menu.',
+    excerpt: 'Choose a hot drink cup by documented filling temperature, holding time and lid fit. Compare injection PP and insulated paper options for your menu.',
     quickFacts: [
-      { label: 'PP Temp Range', value: 'Up to 100°C' },
-      { label: 'PET Limit', value: 'Cold only (~60°C)' },
+      { label: 'PP Temp Range', value: 'Confirm per model' },
+      { label: 'PET Limit', value: 'Cold use only' },
       { label: 'Insulated Options', value: 'Double / ripple wall' },
       { label: 'Calibers', value: '90 / 92 / 95 mm PP' }
     ],
@@ -929,18 +931,18 @@ export const posts = {
       {
         type: 'text',
         h2: 'Why PET Is Not an Option for Hot Drinks',
-        body: 'PET cold cups are designed for beverages up to about 60°C and will deform or crack with hot liquids. For any hot service — hot milk tea, americano, hot chocolate — you need either injection-molded PP cups (heat tolerant up to about 100°C) or insulated paper cups. Choosing the wrong material is the single most common hot-drink packaging mistake.'
+        body: 'Use the PET cold cup range for cold drinks. For hot milk tea, coffee or cocoa, ask for a PP or insulated paper model with written confirmation covering the intended fill temperature and holding time. Check the lid separately.'
       },
       {
         type: 'comparison',
         h2: 'Hot-Drink Cup Options Compared',
-        body: 'Verified options for hot beverage service from our PP and paper lines.',
+        body: 'Ask which PP or paper models have documented ratings for your drink and lid.',
         table: {
           head: ['Cup Type', 'Caliber / Size', 'Heat Tolerance', 'Best For'],
           rows: [
-            ['Injection PP round', '90 / 95 mm', 'Up to ~100°C', 'Hot milk tea, premium hot drinks'],
-            ['Injection PP square', '92 mm', 'Up to ~100°C', 'Branded hot specialty drinks'],
-            ['Double-wall paper', '8-20 oz', 'Hot, insulated', 'Coffee to-go, no sleeve needed'],
+            ['Injection PP round', '90 / 95 mm', 'Confirm model rating', 'Hot milk tea, premium hot drinks'],
+            ['Injection PP square', '92 mm', 'Confirm model rating', 'Branded hot specialty drinks'],
+            ['Double-wall paper', '8-20 oz', 'Hot, insulated', 'Takeaway coffee, check grip'],
             ['Ripple-wall paper', '4-20 oz', 'Hot, premium grip', 'Specialty coffee, artisan feel']
           ]
         }
@@ -957,7 +959,7 @@ export const posts = {
       }
     ],
     faqs: [
-      { q: 'Can I use one cup for both hot and cold drinks?', a: 'Injection PP cups handle both hot (up to ~100°C) and cold service, making them a flexible single-format choice. PET remains cold-only.' },
+      { q: 'Can I use one cup for both hot and cold drinks?', a: 'Only if the exact cup and lid have documented ratings for both uses. Share your coldest and hottest filling conditions before requesting samples.' },
       { q: 'Do double-wall cups need a sleeve?', a: 'No. The double-wall construction adds an insulating air gap, so a separate cardboard sleeve is usually unnecessary.' },
       { q: 'Which is better for hot drinks, PP or paper?', a: 'PP gives a rigid, reusable feel and works with sealing machines; insulated paper offers a classic coffee-to-go format and eco-coating options. The best choice depends on your brand and market.' }
     ]
@@ -1042,7 +1044,7 @@ export const posts = {
             ['8 oz', 'Espresso, flat white, cortado', 'Paper (hot)', 'Small, often double-wall'],
             ['12 oz', 'Regular latte, cappuccino', 'Paper (hot)', 'Most common hot size'],
             ['16 oz', 'Large latte, filter coffee', 'Paper (hot)', 'Double or ripple wall for grip'],
-            ['16 oz', 'Iced coffee, cold brew', 'PET (cold)', 'Clear, cold-only up to ~60°C'],
+            ['16 oz', 'Iced coffee, cold brew', 'PET (cold)', 'Clear, cold service'],
             ['24-32 oz', 'Large iced / cold brew', 'PET (cold)', '98mm or 107mm caliber']
           ]
         }
@@ -1075,8 +1077,8 @@ export const posts = {
     quickFacts: [
       { label: 'PET Material', value: 'Food-grade, recycling code 1' },
       { label: 'PP Material', value: 'Food-grade, recycling code 5' },
-      { label: 'PET Temp Limit', value: 'Cold only, up to ~60°C' },
-      { label: 'PP Temp Limit', value: 'Hot & cold, up to ~100°C' }
+      { label: 'PET Temp Limit', value: 'Cold use only' },
+      { label: 'PP Temp Limit', value: 'Confirm per model' }
     ],
     content: [
       {
@@ -1093,7 +1095,7 @@ export const posts = {
           rows: [
             ['Recycling code', '1 (PETE)', '5 (PP)'],
             ['Food contact', 'Food-grade resin', 'Food-grade resin'],
-            ['Temperature use', 'Cold only (~60°C max)', 'Hot & cold (~100°C max)'],
+            ['Temperature use', 'Cold service', 'Confirm model rating'],
             ['Typical drinks', 'Iced coffee, juice, boba', 'Hot tea, hot coffee, hot & cold'],
             ['Clarity', 'Crystal clear', 'Clear to frosted']
           ]
@@ -1102,7 +1104,7 @@ export const posts = {
       {
         type: 'text',
         h2: 'Temperature Is a Safety Boundary',
-        body: 'The single most important safety rule is temperature. PET is engineered for cold and ambient drinks up to about 60°C and will deform if filled with hot liquid — so it should never be used for hot beverages. PP tolerates up to about 100°C, making it the correct choice for hot tea and coffee. Insulated paper cups are the other hot-drink option.'
+        body: 'Give the supplier your recipe, filling temperature and expected holding time. Ask for documentation covering the exact cup and closure in the destination market. Keep PET cold cups for cold service.'
       },
       {
         type: 'text',
@@ -1111,9 +1113,9 @@ export const posts = {
       }
     ],
     faqs: [
-      { q: 'Are PET and PP cups food safe?', a: 'Yes, when produced from food-grade resin and used within their temperature range. PET is for cold drinks up to ~60°C; PP handles hot and cold up to ~100°C.' },
+      { q: 'Are PET and PP cups food safe?', a: 'Request the food-contact documents for the selected model, intended food, time and temperature. The resin name alone cannot establish suitability.' },
       { q: 'What do the recycling numbers mean?', a: 'PET cups are code 1 (the most widely recycled plastic) and PP cups are code 5. Both are food-contact plastics; recyclability depends on local facilities.' },
-      { q: 'Why can\'t I put hot coffee in a PET cup?', a: 'PET softens above about 60°C and will deform. For hot drinks use PP cups or insulated paper cups, both of which tolerate higher temperatures.' }
+      { q: 'Why can\'t I put hot coffee in a PET cup?', a: 'Claropack lists PET cold cups for cold beverages. Ask for a cup and lid rated for your hot coffee service.' }
     ]
   },
   'cup-accessories-sleeves-carriers-guide': {
@@ -1178,7 +1180,7 @@ export const posts = {
       { label: 'Material', value: 'Injection-molded PP' },
       { label: 'Finishes', value: 'High-clarity or frosted' },
       { label: 'Calibers', value: '90 / 92 square / 95 mm' },
-      { label: 'Temperature', value: 'Hot & cold, up to ~100°C' }
+      { label: 'Temperature', value: 'Check the model rating' }
     ],
     content: [
       {
@@ -1213,7 +1215,7 @@ export const posts = {
       }
     ],
     faqs: [
-      { q: 'Is there any performance difference between clear and frosted PP?', a: 'No. Both use the same rigid injection-molded PP wall and are hot- and cold-compatible up to ~100°C. The difference is purely visual.' },
+      { q: 'Is there any performance difference between clear and frosted PP?', a: 'Compare the model drawings, weight, finish and documented service conditions. Check how each sample looks with your actual beverage and artwork.' },
       { q: 'Which finish makes a logo stand out more?', a: 'Frosted PP gives higher logo contrast because the matte surface makes printed artwork pop. Clear PP shows the drink more vividly.' },
       { q: 'Can I order both finishes?', a: 'Yes. Our 90/92/95mm injection PP series is available in both clear and frosted finishes, so you can split by drink type within one caliber system.' }
     ]
@@ -1522,7 +1524,7 @@ export const posts = {
     faqs: [
       { q: 'Can 74mm dessert cups be custom printed?', a: 'Yes. We offer custom logo printing on the 74mm series starting from 1,000 pieces. Vector artwork is required for the best print quality.' },
       { q: 'Which lids fit the 3oz dessert cup?', a: 'Match the 74mm caliber with either a flat PET lid for stacking or a dome lid for toppings like whipped cream or granola. Confirm the specific lid model before ordering.' },
-      { q: 'Are these cups suitable for warm desserts?', a: 'No. As PET material, these cups are cold-only and should not be used for food or liquids above 60°C. For warm desserts, consider our PP injection options.' }
+      { q: 'Are these cups suitable for warm desserts?', a: 'These PET models are listed for cold use. For warm desserts, request a model documented for your filling temperature and holding time.' }
     ]
   },
   'u-shape-pet-vs-pp-cups-comparison': {

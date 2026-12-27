@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { Routes, Route, NavLink, Link } from 'react-router-dom'
 import { Menu, MessageCircle } from 'lucide-react'
+import { PrintedCups, BobaCups } from './pages/Buying.jsx'
 import FoodPackaging from './pages/FoodPackaging.jsx'
 import Home from './pages/Home.jsx'
 import Products from './pages/Products.jsx'
@@ -61,6 +62,8 @@ function Footer() {
               <li><Link to="/products/pet-cold-cups/">PET Cold Cups</Link></li>
               <li><Link to="/products/injection-pp-cups/">Injection PP Cups</Link></li>
               <li><Link to="/products/lids-sealing-films/">Lids &amp; Sealing Films</Link></li>
+              <li><Link to="/bubble-tea-cups/">Bubble Tea Cups</Link></li>
+              <li><Link to="/custom-printed-cups/">Custom Printed Cups</Link></li>
               <li><Link to="/food-packaging/">Food Packaging</Link></li>
               <li><Link to="/products/paper-pla-cups/">Paper &amp; PLA Cups</Link></li>
             </ul>
@@ -139,6 +142,8 @@ export default function App() {
         <ErrorBoundary>
           <Routes>
             <Route path="/" element={<Home />} />
+            <Route path="/custom-printed-cups" element={<PrintedCups />} />
+            <Route path="/bubble-tea-cups" element={<BobaCups />} />
             <Route path="/food-packaging" element={<FoodPackaging />} />
             <Route path="/products" element={<Products />} />
             <Route path="/products/:slug" element={<Category />} />

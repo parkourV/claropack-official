@@ -6,7 +6,7 @@ const DEFAULT_OG_IMAGE = '/assets/images/prod-pet.webp'
 
 // Sets per-route title, description, canonical and social metadata.
 export function useSEO({ title, description, type = 'website', image, imageAlt, noindex = false }) {
-  const { pathname } = useLocation()
+  const { pathname, hash } = useLocation()
   useEffect(() => {
     const selectedImage = image || DEFAULT_OG_IMAGE
     const ogImage = selectedImage.startsWith('http') ? selectedImage : SITE + selectedImage
@@ -30,8 +30,10 @@ export function useSEO({ title, description, type = 'website', image, imageAlt, 
     setLink('canonical', canonicalUrl)
     setLink('alternate', canonicalUrl, 'en')
     setLink('alternate', canonicalUrl, 'x-default')
-    window.scrollTo(0, 0)
-  }, [title, description, type, image, imageAlt, noindex, pathname])
+    const target = hash && document.getElementById(hash.slice(1))
+    if (target) target.scrollIntoView()
+    else window.scrollTo(0, 0)
+  }, [title, description, type, image, imageAlt, noindex, pathname, hash])
 }
 
 function setMeta(attr, key, content) {

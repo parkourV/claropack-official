@@ -16,7 +16,7 @@ try{
  page.on('request',r=>{
    if(r.url().startsWith(base+'/api/inquir') || r.url().includes('.supabase.co/rest/v1/inquiries')){
      if(r.method()==='POST') requests.push(r.postData())
-     return r.respond({status:r.method()==='OPTIONS'?200:outcome,headers:{'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'*','Access-Control-Allow-Methods':'POST,OPTIONS'},contentType:'application/json',body:JSON.stringify({ok:outcome===201})})
+     return r.respond({status:r.method()==='OPTIONS'?200:outcome,headers:{'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'*','Access-Control-Allow-Methods':'POST,OPTIONS'},contentType:'application/json',body:JSON.stringify({ok:outcome===201,request_id:JSON.parse(r.postData()||'{}').request_id})})
    }
    if(r.url().startsWith(base+'/')||r.url().startsWith('data:'))return r.continue()
    return r.respond({status:200,contentType:'image/gif',body:Buffer.from('R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=','base64')})
@@ -31,8 +31,16 @@ try{
  }
  for (const width of [375,1366]) {
    await page.setViewport({width,height:840})
-   for (const u of ['/','/products/','/food-packaging/','/blog/cup-lid-compatibility-guide/','/blog/bubble-tea-cup-sizes-guide/','/products/injection-pp-cups/','/products/pet-cold-cups/']){
+   for (const u of ['/','/custom-printed-cups/','/bubble-tea-cups/','/products/','/food-packaging/','/blog/cup-lid-compatibility-guide/','/blog/bubble-tea-cup-sizes-guide/','/products/injection-pp-cups/','/products/pet-cold-cups/']){
      await visit(u)
+     if(u==='/custom-printed-cups/'){
+       await page.select('#print-model','95-500 PET')
+       await page.$eval('[name=print-type][value=full-color]',e=>e.click())
+       await page.click('main a[href*="print=full-color"]')
+       await page.waitForSelector('.quote-choice')
+       assert.equal(await page.$eval('select[name=print]',e=>e.value),'full-color')
+       assert.match(await page.$eval('.quote-alternatives a',e=>decodeURIComponent(e.href)),/Full-color design/)
+     }
      if(u.includes('guide/')) assert.ok(await page.$('.guide-samples a'))
      if(u==='/products/pet-cold-cups/'){
        await page.select('.catalog-filters select','95 mm')
@@ -61,6 +69,8 @@ try{
      outcome=201
      await page.click('.quote-send')
      await page.waitForSelector('.form-success',{timeout:5000})
+     assert.equal(requests.at(-1),requests.at(-2))
+     assert.equal(JSON.parse(requests.at(-1)).source,'bubble-tea-cup-sizes-guide')
      assert.ok(requests.at(-1).includes('95-500 U PP'))
    }
    await visit('/contact/?category=food&item=bowls&from=food-packaging')

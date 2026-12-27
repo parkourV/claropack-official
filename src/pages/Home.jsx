@@ -95,7 +95,8 @@ export default function Home() {
             </div>
             <div className="hero-badges">
               <Link to="/food-packaging/">Food packaging →</Link>
-              <Link to="/contact/?from=home&intent=print">Custom printing →</Link>
+              <Link to="/bubble-tea-cups/">Bubble tea cups →</Link>
+              <Link to="/custom-printed-cups/">Custom printing →</Link>
               
             </div>
           </div>

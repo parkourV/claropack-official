@@ -29,6 +29,10 @@ function GuideSamples({ slug }) {
     <aside className="guide-samples" aria-label="Request samples">
       <div className="guide-samples__copy">
         <strong>Request a matched sample</strong>
+        {['bubble-tea-cup-sizes-guide','cup-lid-compatibility-guide','cup-sealing-film-machine-guide','pet-vs-pp-cups'].includes(slug) &&
+          <Link className="text-link" to="/bubble-tea-cups/">Compare 95 mm PET and PP cups for bubble tea →</Link>}
+        {slug.includes('print') && <Link className="text-link" to="/custom-printed-cups/">Choose a cup and logo print option →</Link>}
+        {slug==='us-standard-98mm-pet-cups-guide' && <Link className="text-link" to="/products/pet-cold-cups/#98mm">Compare two 98 mm PET cup heights →</Link>}
         <p>Share your cup, closure and intended use so we can confirm the specification.</p>
       </div>
       <div className="guide-samples__links">
