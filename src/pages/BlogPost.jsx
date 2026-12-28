@@ -2,6 +2,8 @@ import React from 'react'
 import { Link, useParams, Navigate } from 'react-router-dom'
 import { useSEO, useJsonLd } from '../seo.jsx'
 import { posts } from '../data/posts.jsx'
+import {catalogLink,modelView} from '../data/modelViews.js'
+import {DetailWindow} from './ModelView.jsx'
 import { categories } from '../data/categories.jsx'
 import { charts, chartData, sceneNotes } from '../data/guideVisuals.js'
 import { getBlogImage, getBlogAlt, guideTopic, inquiryCategory } from '../data/verifiedImages.js'
@@ -173,6 +175,16 @@ export default function BlogPost() {
               {chart?.note || scene?.[1]}
             </figcaption>
           </figure>
+          {chart && chart.rows.some(r=>modelView(r.code)) && <aside className="photo-links">
+            <h2>Check the cup dimensions</h2>
+            <p>Choose a model to see the catalog measurements and request a sample.</p>
+            <div>{chart.rows.filter(r=>modelView(r.code)).map(({code})=>
+              <Link key={code} to={catalogLink(code)}>
+                <span className="sku-inset"><DetailWindow name={code} alt={code+' size detail'}/></span>
+                <span>{code} →</span>
+              </Link>
+            )}</div>
+          </aside>}
           {post.quickFacts && (
             <div className="quick-facts" style={{ marginBottom: 40, padding: '24px', background: '#F0F9FF', borderRadius: '12px', border: '1px solid #BAE6FD' }}>
               <h3 style={{ fontSize: '1.1rem', color: '#0C4A6E', marginBottom: 16 }}>Article Quick Facts</h3>

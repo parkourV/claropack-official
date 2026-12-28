@@ -60,7 +60,7 @@ export default function Products() {
         <div className="prod-grid">
           {data.specs.rows.map(row => <div className="prod-card" data-component="product-item" key={row[0]}>
             <div className="prod-body">
-              <ModelSummary row={row} headings={data.specs.head} isCup={isCup}/>
+              <ModelSummary row={row} headings={data.specs.head} source="products" isCup={isCup}/>
               {isCup && reviewRim(row) && <p className="rim-note">{reviewRim(row)}</p>}
               <Link to={inquiry(row[0])} className="btn btn-primary">Request Quote</Link>
             </div>

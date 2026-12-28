@@ -72,7 +72,7 @@ export default function FoodPackaging() {
               </div>
             </div>
             <aside className="food-hero-note">
-              <img src="/assets/scenes/fruit-desserts.webp" alt="Fruit, pearls and toppings served in clear dessert cups" width="1024" height="1024" />
+              <img src="/assets/scenes/layered-dessert-cups.webp" alt="Mango and strawberry desserts layered in clear cups" width="1024" height="1024" />
               <strong>Serving fruit or desserts?</strong>
               <p>Measure a finished portion with toppings and leave room for the lid.</p>
               <Link to="/blog/pet-dessert-cups-sourcing-guide/">Check portion size →</Link>

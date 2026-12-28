@@ -3,6 +3,8 @@ import { Link, useLocation } from 'react-router-dom'
 import { useSEO, useJsonLd } from '../seo.jsx'
 import { categories } from '../data/categories.jsx'
 import { closureChoices } from '../data/buyerGuides.js'
+import {modelView} from '../data/modelViews.js'
+import {DetailWindow} from './ModelView.jsx'
 import { posts } from '../data/posts.jsx'
 import { reviewRim, orderSize, cartonPlan } from '../data/cartons.js'
 import './quote.css'
@@ -166,7 +168,7 @@ function QuoteForm({preset}) {
           <Link to="/products/" className="text-link">Back to the catalog →</Link>
         </div> :
         <form className="inquiry-form" method="post" data-component="b2b-form" onSubmit={submit}>
-          {model && <div className="quote-choice"><div><strong>{model.name}</strong><p>{model.details.split(' · ').slice(1).join(' · ')}</p>{model.warning && <p className="rim-note">{model.warning}</p>}</div><button type="button" disabled={status==='sending'} onClick={()=>setModel(null)}>Remove</button></div>}
+          {model && <div className="quote-choice">{modelView(model.name) && <span className="sku-inset"><DetailWindow name={model.name} alt={model.name+' reference'} /></span>}<div><strong>{model.name}</strong><p>{model.details.split(' · ').slice(1).join(' · ')}</p>{model.warning && <p className="rim-note">{model.warning}</p>}</div><button type="button" disabled={status==='sending'} onClick={()=>setModel(null)}>Remove</button></div>}
           {item && <div className="quote-choice"><strong>{item}</strong></div>}
           <input type="text" hidden name="website" aria-hidden="true" tabIndex={-1} autoComplete="off"/>
           <fieldset disabled={status==='sending'}>

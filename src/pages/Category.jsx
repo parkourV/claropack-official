@@ -2,8 +2,9 @@ import React, { useState, useEffect } from 'react'
 import { mlPerOz } from '../data/buyerGuides.js'
 import { reviewRim } from '../data/cartons.js'
 import './catalog.css'
+import {anchorFor, modelView, seriesImages} from '../data/modelViews.js'
 import ModelSummary from './ModelSummary.jsx'
-import { Link, useParams, Navigate } from 'react-router-dom'
+import { Link, useParams, useLocation, Navigate } from 'react-router-dom'
 import { useSEO, useJsonLd } from '../seo.jsx'
 import { categories, lidClosure } from '../data/categories.jsx'
 import { fallbackImages, imageAltFor, getImage } from '../data/verifiedImages.js'
@@ -11,16 +12,18 @@ import { fallbackImages, imageAltFor, getImage } from '../data/verifiedImages.js
 export default function Category() {
   const { slug } = useParams()
   const cat = categories[slug]
+  const {hash}=useLocation()
+  const [illustrated, setIllustrated] = useState(false)
   const [caliber, setCaliber] = useState('')
   const [capacity, setCapacity] = useState('')
-  useEffect(() => { setCaliber(''); setCapacity('') }, [slug])
+  useEffect(() => { setCaliber(''); setCapacity(''); setIllustrated(false) }, [slug])
   const categoryFallback = slug === 'injection-pp-cups' ? fallbackImages.pp : slug === 'lids-sealing-films' ? fallbackImages.lids : slug === 'paper-pla-cups' ? fallbackImages.paper : fallbackImages.pet
 
   useSEO({
     title: cat ? cat.title : 'Products — Claropack',
     description: cat ? cat.description : '',
-    image: getImage(cat?.img, categoryFallback),
-    imageAlt: imageAltFor(categoryFallback),
+    image: slug==='lids-sealing-films' ? fallbackImages.sip : getImage(cat?.img, categoryFallback),
+    imageAlt: imageAltFor(slug==='lids-sealing-films' ? fallbackImages.sip : categoryFallback),
   })
   useJsonLd(
     cat && {
@@ -34,6 +37,22 @@ export default function Category() {
             { '@type': 'ListItem', position: 2, name: 'Products', item: 'https://claropack.com/products/' },
             { '@type': 'ListItem', position: 3, name: cat.name, item: `https://claropack.com/products/${slug}/` },
           ],
+        },
+        {
+          '@type':'CollectionPage',
+          name:cat.h1,
+          url:'https://claropack.com/products/'+slug+'/',
+          description:cat.description,
+          image:[getImage(cat.img,categoryFallback),...(slug==='lids-sealing-films'?[fallbackImages.sip]:[]),...seriesImages(cat.specs.rows)].map(path=>'https://claropack.com'+path),
+          mainEntity:{
+            '@type':'ItemList',
+            numberOfItems:cat.specs.rows.length,
+            itemListElement:cat.specs.rows.map((row,index)=>({
+              '@type':'ListItem',position:index+1,name:row[0],
+              url:'https://claropack.com/products/'+slug+'/#'+anchorFor(row[0]),
+              description:cat.specs.head.slice(1).map((h,i)=>h+' '+row[i+1]).join(' · ')
+            }))
+          }
         },
         {
           '@type': 'FAQPage',
@@ -56,7 +75,7 @@ export default function Category() {
   const caliberIdx = cat?.specs.head.indexOf('Caliber') ?? -1
   const capacityIdx = cat?.specs.head.indexOf('Capacity') ?? -1
   const options = idx => idx < 0 ? [] : [...new Set(rows.map(row => row[idx]).filter(v=>/^\d/.test(v)))].sort((a, b) => (parseFloat(a.replace(/,/g, '')) || 0) - (parseFloat(b.replace(/,/g, '')) || 0))
-  const visibleRows = rows.filter(row => (!caliber || row[caliberIdx] === caliber) && (!capacity || row[capacityIdx] === capacity))
+  const visibleRows = rows.filter(row => (!illustrated || modelView(row[0])) && (!caliber || row[caliberIdx] === caliber) && (!capacity || row[capacityIdx] === capacity))
 
   if (!cat) return <Navigate to="/products/" replace />
 
@@ -137,7 +156,7 @@ export default function Category() {
         <div className="container">
           <div className="section-head">
             <h2 id="models">{cat.name} Size Reference</h2>
-            <p>Listed catalog specifications — request a final drawing and sample for your selected model.</p>
+            <p>{isCup ? 'Open a size photo to read the measurements or request a sample. Dimensions are listed in millimeters. Confirm the drawing and closure for the selected model.' : 'Request the final specification and a physical sample before ordering.'}</p>
           </div>
           {['pet-cold-cups','paper-pla-cups'].includes(slug) && <p style={{marginBottom:12}}><Link className="text-link" to="/blog/pet-vs-pla-cold-cups/">Compare clear PET and PLA cold cups</Link></p>}
           {isCup && <p style={{marginBottom:20}}><Link className="text-link" to="/bubble-tea-cups/">Compare 95 mm bubble tea cups</Link> · <Link className="text-link" to="/custom-printed-cups/">Plan a logo print run</Link> · <Link className="text-link" to="/products/#carton-planner">Calculate cartons</Link></p>}
@@ -152,8 +171,9 @@ export default function Category() {
               <p>The <Link className="text-link" to={inquiry('109-1000 Torch PP')}>109-1000 Torch PP</Link> is listed at 35 g and 300 pieces per carton. The catalog groups it under 109 mm but lists dimensions of 107 × 182 × 66 mm. Request a drawing and a matched lid sample before choosing a closure.</p>
             </aside>}
           {slug==='lids-sealing-films' && <aside id="strawless" style={{padding:20,background:'#f0f9ff',borderRadius:12,marginBottom:20}}>
+            <img src={fallbackImages.sip} width="100" height="100" style={{float:'right',borderRadius:10,margin:'0 0 12px 14px'}} alt={imageAltFor(fallbackImages.sip)} />
             <h3>Which cup fits a 90 mm strawless lid?</h3>
-            <p>The catalog lists a 90 mm PET sip lid at 3.2 g. Match the rim profile and test the snap fit on your exact cup. <Link to="/contact/?category=lids&from=lids-sealing-films&intent=sample" className="text-link">Request a lid sample</Link> and include your cup code or dimensions.</p>
+            <p>The photo illustrates the drinking opening. The catalog lists a 90 mm PET sip lid at 3.2 g. Match the rim profile and test the snap fit on your exact cup. <Link to="/contact/?category=lids&from=lids-sealing-films&intent=sample" className="text-link">Request a lid sample</Link> and include your cup code or dimensions.</p>
           </aside>}
           {isCup && <div className="catalog-filters" aria-label="Filter catalog">
             <label>Rim diameter<select value={caliber} onChange={e => setCaliber(e.target.value)}>
@@ -162,15 +182,16 @@ export default function Category() {
             <label>Capacity<select value={capacity} onChange={e => setCapacity(e.target.value)}>
               <option value="">All capacities</option>{options(capacityIdx).map(v => <option key={v}>{v}</option>)}
             </select></label>
-            <button type="button" className="btn btn-outline" onClick={() => { setCaliber(''); setCapacity('') }}>Clear filters</button>
+            <label className="with-photos"><input type="checkbox" checked={illustrated} onChange={e=>setIllustrated(e.target.checked)}/> With size photos</label>
+            <button type="button" className="btn btn-outline" onClick={() => { setCaliber(''); setCapacity(''); setIllustrated(false) }}>Clear filters</button>
             <span role="status">{visibleRows.length} of {rows.length} models</span><a className="text-link" href="#specifications">View table ↓</a>
           </div>}
-          {visibleRows.length === 0 && <p role="status">No models match these filters. <button type="button" onClick={() => { setCaliber(''); setCapacity('') }}>Clear filters</button></p>}
+          {visibleRows.length === 0 && <p role="status">No models match these filters. <button type="button" onClick={() => { setCaliber(''); setCapacity(''); setIllustrated(false) }}>Clear filters</button></p>}
           <div className="product-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '24px', marginBottom: '48px' }}>
             {visibleRows.map((row, i) => (
-              <div key={row[0]} className="product-card" style={{ background: '#fff', border: '1px solid #e2e8f0', borderRadius: '12px', overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
+              <div key={row[0]} id={anchorFor(row[0])} data-selected={hash==='#'+anchorFor(row[0]) || undefined} className="product-card" style={{ background: '#fff', border: '1px solid #e2e8f0', borderRadius: '12px', overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
                 <div className="catalog-model-body">
-                  <ModelSummary row={row} headings={cat.specs.head} isCup={isCup}/>
+                  <ModelSummary row={row} headings={cat.specs.head} source={slug} isCup={isCup}/>
                   {isCup && reviewRim(row) && <p className="rim-note">{reviewRim(row)}</p>}
                   <Link to={inquiry(row[0])} className="btn btn-primary" style={{ marginTop: 'auto', textAlign: 'center' }}>Request Quote</Link>
                 </div>

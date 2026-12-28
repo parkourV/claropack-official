@@ -137,6 +137,21 @@ async function run() {
     const exportRows=[['Claropack model','Listed rim','Listed capacity','Catalog dimensions','Unit weight','Pieces per carton','Before ordering','Quote URL'],...specs]
     const csv=exportRows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n')
     await fs.writeFile(path.join(DIST_DIR,'claropack-cup-specs.csv'),'\uFEFF'+csv+'\r\n')
+    // Only index local images visible in the static route. A series sheet is shared by multiple model cards.
+    const imageUrls = []
+    for (const [,markup] of pages) {
+      const loc = markup.match(/<link rel="canonical" href="([^"]+)"/)?.[1]
+      const paths = new Set([...markup.matchAll(/<img [^>]*?src="(\/assets\/(?:sku|scenes|guides)\/[a-z0-9-]+\.webp)"/g)].map(m=>m[1]))
+      if (!paths.size) continue
+      if (!loc) throw new Error('Missing canonical for image sitemap')
+      const entries = []
+      for (const src of paths) {
+        await fs.access(path.join(DIST_DIR,src))
+        entries.push('<image:image><image:loc>https://claropack.com'+src+'</image:loc></image:image>')
+      }
+      imageUrls.push('<url><loc>'+loc+'</loc>'+entries.join('')+'</url>')
+    }
+    await fs.writeFile(path.join(DIST_DIR,'sitemap-images.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'+imageUrls.join('\n')+'\n</urlset>\n')
     // Keep the SPA shell unchanged until all routes have been rendered.
     for (const [filePath,html] of pages) {
       await fs.mkdir(path.dirname(filePath), { recursive: true });

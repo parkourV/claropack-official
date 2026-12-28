@@ -32,7 +32,7 @@ const solutions = [
   {
     title: 'PET Cold Cup Solutions',
     desc: 'Clear PET cups for cold beverages, with matched lids available across the core caliber range.',
-    art: verifiedArt(fallbackImages.coffee, fallbackImages.pet, 'Iced coffee served in clear cups'),
+    art: verifiedArt(fallbackImages.citrus, fallbackImages.pet, 'Iced citrus tea in a clear cup'),
     points: ['90 / 92 / 95 / 98 / 107 / 117 mm options', '200 to 1,000 ml listed capacities', 'Straight-wall, U-shape and dessert formats', 'Matching flat, dome and sipper lids'],
     apps: 'Bubble tea · Iced coffee · Smoothies · Desserts',
   },
@@ -47,7 +47,7 @@ const solutions = [
   {
     title: 'Lids, Films & Accessories',
     desc: 'Match lid type and sealing film to the selected cup rim before ordering.',
-    art: verifiedArt(fallbackImages.lids, fallbackImages.lids, 'Flat and dome lids beside a clear cup'),
+    art: verifiedArt(fallbackImages.sip, fallbackImages.lids, 'Raised sip lid on a strawberry drink'),
     points: ['Flat, dome, sipper and specialty lid types', 'PET and PP sealing film options', 'Straws, carriers and sleeves available', '90 / 92 / 95 / 98 / 119 mm matching options'],
     apps: 'Takeaway · Delivery platforms · Sealing machines',
   },

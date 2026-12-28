@@ -2,6 +2,8 @@ import { charts, sceneNotes } from './guideVisuals.js'
 // Reviewed, locally hosted assets. Serving scenes never identify individual SKUs.
 const scene = name => '/assets/scenes/' + name + '.webp'
 export const fallbackImages = {
+  citrus: scene('clear-citrus-drink-cup'), stack: scene('clear-cup-stack'), sip: scene('clear-sip-lid-iced-drink'),
+  layers: scene('layered-dessert-cups'), dome: scene('fresh-fruit-dome-cups'),
   seal: scene('seal-trial'), carry: scene('carry-trial'), smoothie: scene('smoothie-trial'),
   pet: scene('pet-range'), pp: scene('pp-range'), lids: scene('lid-range'),
   paper: scene('paper-plain'), coffee: scene('iced-lattes-plain'), boba: scene('boba-drinks-plain'),
@@ -11,6 +13,11 @@ export const blogCovers = {
   printing: scene('print-study'), sustainability: scene('sustainability'), logistics: scene('logistics'),
 }
 const captions = {
+  citrus: 'Clear takeaway cup filled with iced citrus tea',
+  stack: 'Clear cups stacked beside an iced fruit drink',
+  sip: 'Clear raised sip lid on a takeaway strawberry drink',
+  layers: 'Layered berry and mango desserts served in clear cups',
+  dome: 'Fresh fruit and layered desserts in clear cups with dome lids',
   seal: 'A milk tea cup with clear film sealed around the rim',
   carry: 'Two iced coffees with flat lids in a molded drink carrier',
   smoothie: 'Berry and mango smoothies with domed lids',

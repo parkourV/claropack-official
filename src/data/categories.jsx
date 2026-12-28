@@ -128,6 +128,8 @@ export const categories = {
     features: ['90 / 92 / 95 / 98 / 107 / 117mm catalog series', '200ml to 1,000ml listed capacities', 'Model-level dimensions and gram weights', 'Carton quantities listed where shown in the catalog', 'Confirm exact lid and sealing-film fit by sample', 'Confirm printing, MOQ and food-contact documents per model', 'Use final drawings for production decisions'],
     specs: { head: commonSpecHead, rows: petRows },
     faqs: [
+      { q:'Why does a 92 mm PET cup photo show 93 mm?', a:'The catalog uses 92 mm as the series name. The size sheets show 93 mm across the top for these models. Send the exact model and the lid drawing for a fit check before ordering.' },
+      { q:'Which 98 mm PET cup is shorter at 500 mL?', a:'The 98-500 B PET is 121 mm tall. The 98-500 A PET is 126 mm tall. Both have a listed 62 mm base. Check the height of the fitted lid separately.' },
       { q: 'Which PET cups should I shortlist for iced coffee?', a: 'For 16, 20 and 24 US fl oz with 20 ml headspace, start at about 494, 612 and 730 ml respectively. Consider 95-500 PET, 95-700 PET and 117-750 PET. Test usable capacity with your ice and drink recipe, especially for the wide 117 mm rim.' },
       { q: 'Which PET calibers appear in the latest catalog?', a: 'The latest PET catalog shows 90, 92, 95, 98, 107 and 117mm series. The visible listed capacities range from 200ml to 1,000ml. Confirm the exact model, drawing and lid before ordering.' },
       { q: 'Are the catalog PET cups suitable for hot drinks?', a: 'The supplied PET catalog does not state a verified temperature rating. Treat the cups as cold-beverage products unless the factory provides a written temperature specification for the selected model.' },
@@ -143,11 +145,13 @@ export const categories = {
     description: 'Browse the latest injection PP cup catalog by format, caliber, capacity, dimensions, weight and carton quantity. Confirm finish, lid and machine fit for each model.',
     img: fallbackImages.pp,
     intro: 'Injection PP models across flat-bottom, U-shape, high-foot, square, dessert-bucket and large-format styles. Exact finish, temperature use and fit require model confirmation.',
-    whyTitle: 'Compare Format, Not Just Rim Diameter',
+    whyTitle: 'How cup shape changes the fit',
     why: 'The latest PP catalog contains multiple shapes at similar calibers: flat-bottom, U-shape, high-foot, wide-foot, square and specialty formats. Use the complete row to compare capacity, dimensions, weight and carton quantity. Temperature use, lid fit, sealing-machine compatibility, printing and destination documents are pending factory confirmation unless stated in the final product documents.',
     features: ['80 / 82 / 85 / 90 / 92 / 95 / 105 / 108 / 109 / 119mm formats', '260ml to 1,000ml listed capacities', 'Round, U-shape, high-foot, square and specialty formats', 'Anti-scald, screw-lid, torch and bucket formats listed', 'Weights and carton quantities transcribed by model', 'Confirm material documents and temperature rating per model', 'Confirm lid, film and machine fit with samples'],
     specs: { head: commonSpecHead, rows: ppRows },
     faqs: [
+      { q:'How do the 95 mm flat-bottom and U-shaped 500 mL PP cups differ?', a:'The flat-bottom cup is 120 mm tall with a 60 mm base. The U-shaped cup is 112 mm tall with a 70 mm base. Compare both against your cup holder and check lid fit with samples.' },
+      { q:'Which handled PP fruit buckets share an 88 mm base?', a:'The 109-380, 109-500 and 109-750 Fruit Bucket PP models have an 88 mm base. Their listed heights are 70, 88 and 125 mm. Check additional clearance for the handle and lid.' },
       { q: 'What PP cup calibers are shown in the latest catalog?', a: 'The catalog shows 80, 82, 85, 90, 92, 95, 105, 108, 109 and 119mm formats. The exact shape and dimensions vary by model.' },
       { q: 'Are all PP cups suitable for hot drinks?', a: 'The supplied catalog does not provide one verified temperature rating for every PP row. Confirm hot-service suitability and food-contact documents for the exact model before production.' },
       { q: 'Which PP models are square cups?', a: 'The catalog includes 82mm square rows and 92mm square rows. Some image text requires factory confirmation, so request the final drawing for the selected model.' },
@@ -175,6 +179,7 @@ export const categories = {
       ['Sealing film roll', 'Confirm by cup model', 'PP / PET', pending, pending],
     ] },
     faqs: [
+      { q:'Should I choose a flat lid, dome lid or sip lid?', a:'For an iced drink below the rim, start with a flat lid. For fruit or cream above the rim, measure the topping height and request a dome sample. For strawless service, check the sip opening and vent. Confirm the cup and lid codes together.' },
       { q: 'When should I choose a dome or strawless lid?', a: 'A dome lid leaves room above the rim for toppings. A strawless lid offers a drinking opening. Check the available profile and test it on your exact cup.' },
       { q: 'How do I confirm which lid fits my cup?', a: 'Send the exact cup model or drawing, confirm the nominal rim, and test the cup and lid together. Final fit should not be inferred from the nominal diameter alone.' },
       { q: 'Are exact film specifications available in the latest cup catalogs?', a: 'The supplied cup catalogs do not provide a complete film specification sheet. Confirm film material, thickness, printing, sealing temperature and machine setup with the factory.' },
