@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react'
+import { reviewRim } from '../data/cartons.js'
 import './catalog.css'
 import { Link, useParams, Navigate } from 'react-router-dom'
 import { useSEO, useJsonLd } from '../seo.jsx'
@@ -113,7 +114,7 @@ export default function Category() {
             <h2 id="models">{cat.name} Size Reference</h2>
             <p>Listed catalog specifications — request a final drawing and sample for your selected model.</p>
           </div>
-          {isCup && <p style={{marginBottom:20}}><Link className="text-link" to="/bubble-tea-cups/">Compare 95 mm bubble tea cups</Link> · <Link className="text-link" to="/custom-printed-cups/">Plan a logo print run</Link></p>}
+          {isCup && <p style={{marginBottom:20}}><Link className="text-link" to="/bubble-tea-cups/">Compare 95 mm bubble tea cups</Link> · <Link className="text-link" to="/custom-printed-cups/">Plan a logo print run</Link> · <Link className="text-link" to="/products/#carton-planner">Calculate cartons</Link></p>}
           {slug==='pet-cold-cups' && (!caliber || caliber==='98 mm') && (!capacity || capacity==='500 ml') &&
             <aside id="98mm" style={{padding:20,background:'#f0f9ff',borderRadius:12,marginBottom:20}}>
               <h3>98 mm PET cups with a listed capacity of 500 ml</h3>
@@ -157,6 +158,7 @@ export default function Category() {
                     {cat.specs.head.slice(1, 3).map((heading, j) => <span key={heading} style={{ fontSize: '0.8rem', padding: '4px 10px', background: '#f1f5f9', borderRadius: '4px', color: '#475569' }}>{heading}: {row[j + 1]}</span>)}
                     {cat.specs.head.includes('Weight') && <span style={{ fontSize: '0.8rem', padding: '4px 10px', background: '#f1f5f9', borderRadius: '4px', color: '#475569' }}>Weight: {row[cat.specs.head.indexOf('Weight')]}</span>}
                   </div>
+                  {isCup && reviewRim(row) && <p className="rim-note">{reviewRim(row)}</p>}
                   <p style={{ fontSize: '0.85rem', color: '#64748b', marginBottom: '20px' }}>Series image. Confirm dimensions and print options for this model.</p>
                   <Link to={inquiry(row[0])} className="btn btn-primary" style={{ marginTop: 'auto', textAlign: 'center' }}>Request Quote</Link>
                 </div>
@@ -172,7 +174,7 @@ export default function Category() {
               </thead>
               <tbody>
                 {visibleRows.map((row, i) => (
-                  <tr key={i}>{row.filter((_, j) => cat.specs.head[j] !== 'Img').map((cell, j) => <td key={j}>{cell}</td>)}<td><Link className="text-link" to={inquiry(row[0])}>Select →</Link></td></tr>
+                  <tr key={i}>{row.filter((_, j) => cat.specs.head[j] !== 'Img').map((cell, j) => <td key={j}>{cell}{isCup && j===1 && reviewRim(row) && <small className="rim-note">Confirm drawing</small>}</td>)}<td><Link className="text-link" to={inquiry(row[0])}>Select →</Link></td></tr>
                 ))}
               </tbody>
             </table>

@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { useSEO, useJsonLd } from '../seo.jsx'
 import { categories } from '../data/categories.jsx'
 import { posts } from '../data/posts.jsx'
+import { reviewRim, orderSize, cartonPlan } from '../data/cartons.js'
 import './quote.css'
 
 const address = 'jackygary6666@gmail.com'
@@ -14,8 +15,9 @@ const prints = {'one-color':'One-color logo','full-color':'Full-color design',un
 const sources = new Set(['bubble-tea-cups','home','products','food-packaging','custom-printed-cups',...Object.keys(categories),...Object.keys(posts)])
 const models = new Map()
 for (const [slug, code] of [['pet-cold-cups','pet'],['injection-pp-cups','pp']]) {
-  for (const [name,rim,capacity] of categories[slug].specs.rows) {
-    models.set(name,{ name, code, details: [name,rim,/^\d/.test(capacity) ? capacity : 'capacity to confirm'].join(' · ') })
+  for (const row of categories[slug].specs.rows) {
+    const [name,rim,capacity,,,pack]=row
+    models.set(name,{ name, code, pack, warning:reviewRim(row), details: [name,rim,/^\d/.test(capacity) ? capacity : 'capacity to confirm'].join(' · ') })
   }
 }
 function defaults(search) {
@@ -26,7 +28,9 @@ function defaults(search) {
   const from = sources.has(params.get('from')) ? params.get('from') : 'contact'
   const kind = types[params.get('intent')==='sample' ? 1 : params.get('intent')==='print' ? 2 : 0]
   const print = Object.hasOwn(prints,params.get('print')) ? params.get('print') : 'unsure'
-  return {model,code,item,from,kind,print}
+  const planner=Boolean(model && params.get('via')==='carton')
+  const qty=planner && orderSize(params.get('qty'))
+  return {model,code,item,from,kind,print,planner,quantity:qty ? String(qty) : ''}
 }
 
 export default function Contact() {
@@ -46,7 +50,7 @@ function QuoteForm({preset}) {
   const [print,setPrint]=useState(preset.print)
   const printLine=kind===types[2] ? 'Printing: '+prints[print] : ''
   const lastRequest=useRef(null)
-  const [values,setValues]=useState({name:'',email:'',country:'',company:'',quantity:'',message:''})
+  const [values,setValues]=useState({name:'',email:'',country:'',company:'',quantity:preset.quantity,message:''})
   const [status,setStatus]=useState('')
   const [note,setNote]=useState('')
   const started=useRef(false)
@@ -58,9 +62,14 @@ function QuoteForm({preset}) {
     setNote('')
   }
   const item=code==='food' && preset.item
+  const plan=model && cartonPlan(values.quantity,model.pack)
+  const packing=plan ? 'Full-carton estimate: '+plan.cartons.toLocaleString('en-US')+' × '+model.pack+' ('+plan.extra.toLocaleString('en-US')+' extra). Confirm before ordering.' : ''
+  const via=preset.planner ? 'Via cup carton calculator' : ''
+  const [closure,setClosure]=useState('')
+  const closureLine=['pet','pp','lids'].includes(code) && closure ? 'Closure: '+closure : ''
   const subject=kind+' • '+(model?.name||item||lines[code])
-  const message=[model?.details||item||lines[code],printLine,values.message.trim(), 'Source: '+preset.from].filter(Boolean).join('\n')
-  const draft=['Hello Claropack,',subject,model?.details,printLine,values.message.trim(),values.quantity && 'Quantity: '+values.quantity,values.country && 'Destination: '+values.country,values.name,values.company,values.email,'Source: '+preset.from].filter(Boolean).join('\n')
+  const message=[model?.details||item||lines[code],via,packing,closureLine,printLine,values.message.trim(), 'Source: '+preset.from].filter(Boolean).join('\n')
+  const draft=['Hello Claropack,',subject,model?.details,via,packing,closureLine,printLine,values.message.trim(),values.quantity && 'Quantity: '+values.quantity,values.country && 'Destination: '+values.country,values.name,values.company,values.email,'Source: '+preset.from].filter(Boolean).join('\n')
   const mail='mailto:'+address+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(draft)
   const wa=chat+'?text='+encodeURIComponent(draft)
   const directOnly=import.meta.env.VITE_QUOTE_BACKEND === 'direct'
@@ -118,22 +127,28 @@ function QuoteForm({preset}) {
           <Link to="/products/" className="text-link">Back to the catalog →</Link>
         </div> :
         <form className="inquiry-form" method="post" data-component="b2b-form" onSubmit={submit}>
-          {model && <div className="quote-choice"><div><strong>{model.name}</strong><p>{model.details.split(' · ').slice(1).join(' · ')}</p></div><button type="button" disabled={status==='sending'} onClick={()=>setModel(null)}>Remove</button></div>}
+          {model && <div className="quote-choice"><div><strong>{model.name}</strong><p>{model.details.split(' · ').slice(1).join(' · ')}</p>{model.warning && <p className="rim-note">{model.warning}</p>}</div><button type="button" disabled={status==='sending'} onClick={()=>setModel(null)}>Remove</button></div>}
           {item && <div className="quote-choice"><strong>{item}</strong></div>}
           <input type="text" hidden name="website" aria-hidden="true" tabIndex={-1} autoComplete="off"/>
           <fieldset disabled={status==='sending'}>
           <div className="form-row">
-            <label className="form-field">Product line<select name="category" value={code} onChange={e=>{setCode(e.target.value);setModel(null);setNote('')}}>
+            <label className="form-field">Product line<select name="category" value={code} onChange={e=>{setCode(e.target.value);setClosure('');setModel(null);setNote('')}}>
               {Object.entries(lines).map(([k,n])=><option key={k} value={k}>{n}</option>)}</select></label>
             <label className="form-field">I need<select name="inquiry_type" value={kind} onChange={e=>setKind(e.target.value)}>{types.map(t=><option key={t}>{t}</option>)}</select></label>
           </div>
           {kind===types[2] && <label className="form-field">Printing preference<select value={print} name="print" onChange={e=>{setPrint(e.target.value);setNote('')}}>{Object.entries(prints).map(([key,label])=><option key={key} value={key}>{label}</option>)}</select></label>}
+          {['pet','pp','lids'].includes(code) && <label className="form-field">Lid or sealing film (optional)
+            <select name="closure" value={closure} onChange={e=>{setClosure(e.target.value);setNote('')}}>
+              <option value="">Select if needed</option>
+              {['Flat lid','Dome lid','Strawless lid','Sealing film','Help me match a closure'].map(c=><option key={c}>{c}</option>)}
+            </select></label>}
           <label className="form-field">What should we quote?{!model && !item && !directOnly ? ' *' : ''}
             <textarea name="message" rows="3" maxLength="1000" required={!model && !item && !directOnly} value={values.message} onChange={change} placeholder={code==='food'?'Food type, portion size, closure and other items…':'Size, lid or film, logo printing and any other packaging…'}/></label>
           <div className="form-row">
             <label className="form-field">Order quantity<input name="quantity" maxLength="60" placeholder="e.g. 20,000 pcs" value={values.quantity} onChange={change}/></label>
             <label className="form-field">Ship to<input name="country" autoComplete="country-name" maxLength="90" placeholder="Country or port" value={values.country} onChange={change}/></label>
           </div>
+          {packing && <p className="packing-note" role="status">{packing}</p>}
           {!directOnly && <><div className="form-row">
             <label className="form-field">Name *<input required name="name" autoComplete="name" maxLength="100" value={values.name} onChange={change}/></label>
             <label className="form-field">Email *<input required name="email" autoComplete="email" type="email" maxLength="160" value={values.email} onChange={change}/></label>

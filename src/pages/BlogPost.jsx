@@ -3,8 +3,10 @@ import { Link, useParams, Navigate } from 'react-router-dom'
 import { useSEO, useJsonLd } from '../seo.jsx'
 import { posts } from '../data/posts.jsx'
 import { getBlogImage } from '../data/verifiedImages.js'
+import { CupPlanner } from './CupPlanner.jsx'
 import './guide-quote.css'
 
+const plannerGuides = new Set(['bubble-tea-cup-sizes-guide','pet-vs-pp-cups','pet-cup-capacity-carton-planning-guide','us-standard-98mm-pet-cups-guide','cup-moq-small-order-guide'])
 const sampleOptions = {
   'bubble-tea-cup-sizes-guide': [
     { label: '95-500 PET', model: '95-500 PET' },
@@ -28,7 +30,8 @@ function GuideSamples({ slug }) {
   return (
     <aside className="guide-samples" aria-label="Request samples">
       <div className="guide-samples__copy">
-        <strong>Request a matched sample</strong>
+        <strong style={{display:'block'}}>Request a matched sample</strong>
+        {slug==='cup-lid-compatibility-guide' && <Link className="text-link" style={{display:'block'}} to="/products/lids-sealing-films/#strawless">Check the 90 mm strawless lid listing →</Link>}
         {['bubble-tea-cup-sizes-guide','cup-lid-compatibility-guide','cup-sealing-film-machine-guide','pet-vs-pp-cups'].includes(slug) &&
           <Link className="text-link" to="/bubble-tea-cups/">Compare 95 mm PET and PP cups for bubble tea →</Link>}
         {slug.includes('print') && <Link className="text-link" to="/custom-printed-cups/">Choose a cup and logo print option →</Link>}
@@ -123,6 +126,7 @@ export default function BlogPost() {
           </nav>
           <div style={{ fontSize: '0.9rem', color: '#64748B', marginBottom: 12 }}>{`${post.date} • By ${post.author}`}</div>
           <h1 style={{ maxWidth: 800 }}>{post.title}</h1>
+          {plannerGuides.has(slug) && <a href="#carton-planner" className="text-link">Compare cup models and calculate cartons ↓</a>}
         </div>
       </section>
 
@@ -169,6 +173,7 @@ export default function BlogPost() {
             ))}
           </div>
 
+          {plannerGuides.has(slug) && <CupPlanner key={slug} source={slug} />}
           <div style={{ marginTop: 60, padding: 40, background: '#F8FAFC', borderRadius: '12px', border: '1px solid #E2E8F0' }}>
             <h3 style={{ marginBottom: 20 }}>Article FAQs</h3>
             {post.faqs.map((f, i) => (

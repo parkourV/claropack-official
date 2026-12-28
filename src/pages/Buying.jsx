@@ -325,6 +325,7 @@ export function BobaCups() {
 
       <div className="container">
         <ResourceLinks title="Bubble tea cup and closure guides" links={[
+          ['/products/#carton-planner', 'Calculate cartons for a cup order'],
           ['/blog/bubble-tea-cup-sizes-guide/', 'Bubble tea cup size guide'],
           ['/blog/cup-sealing-film-machine-guide/', 'Cup sealing film and machine guide'],
           ['/products/lids-sealing-films/', 'Lids and sealing film catalog'],

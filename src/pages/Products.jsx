@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom'
 import { useSEO, useJsonLd } from '../seo.jsx'
 import { fallbackImages, getImage } from '../data/verifiedImages.js'
 import { categories } from '../data/categories.jsx'
+import { CupPlanner } from './CupPlanner.jsx'
+import { reviewRim } from '../data/cartons.js'
 import './catalog.css'
 
 const lines = [
@@ -24,7 +26,7 @@ export default function Products() {
   useJsonLd({'@context':'https://schema.org','@type':'CollectionPage',name:'Plastic cups, lids and food packaging',url:'https://claropack.com/products/'})
   useSEO({
     title: 'Wholesale Plastic Cups, Lids & Food Packaging | Claropack',
-    description: 'Compare PET cold cups, injection PP cups, lids and sealing films by model and specifications. Explore paper and PLA options and request a B2B quote.',
+    description: 'Compare 96 PET and PP cup models, calculate cartons for a bulk order and download the cup size chart. Request lids, sealing films and food packaging.',
   })
   return <>
     <section className="page-hero">
@@ -44,6 +46,7 @@ export default function Products() {
           <Link to="/custom-printed-cups/">Custom printed cups</Link>
           <Link to="/food-packaging/">Food packaging</Link>
         </nav>
+        <CupPlanner source="products" />
         <div className="cat-tabs" aria-label="Catalog selection">
           {lines.map(([name, key], index) => <button key={key} type="button" aria-pressed={active === index}
             className={`cat-tab${active === index ? ' active' : ''}`} onClick={() => setActive(index)}>{name}</button>)}
@@ -59,6 +62,7 @@ export default function Products() {
             <div className="prod-body">
               <h3>{row[0]}</h3>
               <div className="spec-tags">{data.specs.head.slice(1, 3).map((h, i) => <span className="spec-tag" key={h}>{h}: {row[i + 1]}</span>)}</div>
+              {isCup && reviewRim(row) && <p className="rim-note">{reviewRim(row)}</p>}
               <p className="prod-moq">Series image. Confirm MOQ and print options for this item.</p>
               <Link to={inquiry(row[0])} className="btn btn-primary">Request Quote</Link>
             </div>

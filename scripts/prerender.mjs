@@ -1,3 +1,4 @@
+import { reviewRim, orderSize } from '../src/data/cartons.js'
 import puppeteer from "puppeteer-core";
 import fs from "fs/promises";
 import path from "path";
@@ -63,6 +64,11 @@ async function renderRoute(page, route, maxRetries = 2) {
       await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))))
       // Preserve text-node boundaries through HTML serialization for React hydration.
       await page.evaluate(() => {
+        // HTML serialization otherwise loses option selection on hydration.
+        for (const select of document.querySelectorAll('#root select')) {
+          const selected = select.selectedIndex
+          for (const option of select.options) option.toggleAttribute('selected', option.index === selected)
+        }
         for (const el of document.querySelectorAll('#root *')) {
           for (const node of [...el.childNodes]) {
             if (node.nodeType === 3 && node.previousSibling?.nodeType === 3)
@@ -109,12 +115,28 @@ async function run() {
 
     await page.setRequestInterception(true)
     page.on('request',req=>req.url().startsWith('http://127.0.0.1:'+PORT+'/') || req.url().startsWith('data:') ? req.continue() : req.respond({status:200, contentType:'image/gif',body:Buffer.from('R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=','base64')}))
+    const specs = []
     const pages = []
     for (const route of routes) {
       const html = await renderRoute(page, route);
       const filePath = path.join(DIST_DIR, route === "/" ? "index.html" : `${route}/index.html`);
+      if (['/products/pet-cold-cups','/products/injection-pp-cups'].includes(route)) {
+        const models=await page.$$eval('.catalog-table tbody tr',rows=>rows.map(row=>
+          [...row.cells].slice(0,6).map(cell=>cell.firstChild.textContent.trim())))
+        for (const row of models) {
+          const [model,rim,capacity,dimensions,weight,pack]=row
+          const count=orderSize(pack.replace(/ pcs$/,''))
+          if (!count || !model || !rim.endsWith(' mm')) throw new Error('Unexpected specification for '+model)
+          specs.push([...row.slice(0,5),count,reviewRim(row) || (capacity.startsWith('Pending') ? 'Confirm capacity with factory' : 'Test closure fit with sample'),
+            'https://claropack.com/contact/?from=products&model='+encodeURIComponent(model)])
+        }
+      }
       pages.push([filePath,html])
     }
+    if (!specs.length || new Set(specs.map(r=>r[0])).size!==specs.length) throw new Error('Invalid cup export')
+    const exportRows=[['Claropack model','Listed rim','Listed capacity','Catalog dimensions','Unit weight','Pieces per carton','Before ordering','Quote URL'],...specs]
+    const csv=exportRows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n')
+    await fs.writeFile(path.join(DIST_DIR,'claropack-cup-specs.csv'),'\uFEFF'+csv+'\r\n')
     // Keep the SPA shell unchanged until all routes have been rendered.
     for (const [filePath,html] of pages) {
       await fs.mkdir(path.dirname(filePath), { recursive: true });

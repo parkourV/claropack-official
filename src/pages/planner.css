@@ -1,0 +1,29 @@
+.cp-plan {scroll-margin-top:82px;margin:26px auto 34px;padding:clamp(16px,3vw,32px);border:1px solid #c8dfe9;background:#f2f8fa;border-radius:16px;color:#143a50;font-size:.95rem;line-height:1.5;max-width:960px}
+.cp-heading {display:grid;grid-template-columns:1fr 165px;align-items:start;gap:18px;margin-bottom:18px}
+.cp-plan .cp-heading h2 {font-size:clamp(1.3rem,2.25vw,1.65rem);line-height:1.15;letter-spacing:-.025em;margin:0 0 8px;color:#103d55}
+.cp-plan p {font-size:.94rem;color:#355368;margin:0;line-height:1.5}
+.cp-plan label {display:grid;gap:5px;min-width:0;font-size:.87rem;font-weight:650}
+.cp-plan :is(select,input) {font:inherit;font-size:1rem;background:white;color:#103d55;width:100%;border:1px solid #8faebb;border-radius:7px;min-height:46px;padding:8px;min-width:0}
+.cp-plan :focus-visible {outline:3px solid #027397;outline-offset:3px}
+.cp-plan [role=alert] {color:#963713;margin-bottom:14px}
+.cp-compare {display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,3vw,30px);border-block:1px solid #c2dae3;padding:18px 0;margin-bottom:16px}
+.cp-column {min-width:0;display:flex;flex-direction:column;gap:12px;overflow-wrap:anywhere}
+.cp-spec {font-size:.92rem}
+.cp-spec small {display:block;color:#893b12;margin-top:6px;font-size:.86rem}
+.cp-math {display:grid;font-size:.94rem;font-variant-numeric:tabular-nums;margin-top:auto}
+.cp-math strong {font-size:clamp(1.35rem,3vw,2rem);letter-spacing:-.035em;color:#07566c;line-height:1.25;margin:4px 0}
+.cp-plan .cp-action {display:block;border-radius:7px;background:#07566c;text-decoration:none;color:white;font-size:.96rem;font-weight:600;text-align:center;padding:12px 6px}
+.cp-plan .cp-action:hover {background:#063b52}
+.cp-plan .cp-export {display:inline-block;color:#07566c;text-decoration:underline;text-underline-offset:4px;padding:10px 0 3px;font-weight:600}
+@media(max-width:640px) {
+  .cp-heading {grid-template-columns:1fr;gap:10px}
+  .cp-heading label {grid-template-columns:1fr 48%;align-items:center}
+  .cp-plan {margin-inline:-6px}
+  .cp-plan .cp-action,.cp-math,.cp-spec {font-size:.85rem}
+  .cp-plan select {font-size:.875rem;padding-inline:4px}
+  .cp-compare {gap:10px}
+}
+@media(max-width:360px) {
+  .cp-compare {grid-template-columns:1fr;gap:20px}
+  .cp-plan {margin-inline:0}
+}

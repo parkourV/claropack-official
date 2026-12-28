@@ -298,3 +298,7 @@ main:has(.quote-area)~.wa-float{display:none}
 @media(max-width:960px){.hero{padding:32px 0}.hero-inner{gap:24px}.hero-art img{aspect-ratio:1.8}.food-invite{display:block}.food-invite a{margin-top:16px}}
 @media(max-width:560px){.hero-ctas{gap:10px}.hero-ctas .btn{padding:10px 12px;font-size:.88rem}.hero-badges{font-size:.85rem;gap:12px}.section{padding:38px 0}.author-bio{flex-wrap:wrap}.wa-float{padding:10px 14px;font-size:.8rem;bottom:12px;right:12px}.main-nav.open{overflow:auto;max-height:85vh}.breadcrumb{overflow-wrap:anywhere}.prod-grid,.cat-grid{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+[id] {scroll-margin-top:80px}
+.rim-note {display:block;color:#883615;font-size:.9rem;margin:6px 0 12px;white-space:normal}
+.packing-note {font-size:.92rem;margin-bottom:16px;color:#07566c}

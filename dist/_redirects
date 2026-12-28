@@ -1,1 +1,1 @@
-/* /index.html 200
+# Pages serves pre-rendered routes and uses 404.html for unmatched paths.

@@ -71,6 +71,7 @@ function Footer() {
           <div>
             <h4>Packaging Guides</h4>
             <ul>
+              <li><Link to="/products/#carton-planner">Cup carton calculator</Link></li>
               <li><Link to="/blog/pet-vs-pp-cups/">PET vs PP Comparison</Link></li>
               <li><Link to="/blog/cup-lid-compatibility-guide/">Cup Lid Size Chart</Link></li>
               <li><Link to="/blog/bubble-tea-cup-sizes-guide/">Boba Cup Sizes</Link></li>
