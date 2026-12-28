@@ -109,12 +109,18 @@ const ppRows = [
 
 const commonSpecHead = ['Model', 'Caliber', 'Capacity', 'Dimensions', 'Weight', 'Carton', 'Img']
 
+export const lidClosure = type => ({
+  'Flat lid': 'Flat lid', 'Dome / half-round': 'Dome lid',
+  'Sip / strawless lid': 'Strawless lid', 'Sealing film roll': 'Sealing film',
+  'Panda lid': 'Panda lid', 'Phone-holder lid': 'Phone-holder lid', 'Single-hole lid': 'Single-hole lid',
+}[type])
+
 export const categories = {
   'pet-cold-cups': {
     name: 'PET Cold Cups',
-    h1: 'Wholesale PET Cold Cups for Iced Drinks',
-    title: 'Clear PET Cold Cups Wholesale | 90–117 mm | Claropack',
-    description: 'Compare the latest PET cup catalog by caliber, capacity, dimensions, weight and carton quantity, from 90mm drink cups to 117mm large formats.',
+    h1: 'Wholesale PET Cold Cups for Iced Coffee & Cold Drinks',
+    title: 'Wholesale PET Iced Coffee Cups with Lids | Claropack',
+    description: 'Compare clear PET iced coffee cups with lids by size and rim diameter. Shortlist 16, 20 and 24 oz options and request cup and lid samples.',
     img: productImages.pet93,
     intro: 'Clear PET cup models for cold beverages and desserts. The latest catalog lists 90, 92, 95, 98, 107 and 117mm series with model-level dimensions, weights and carton quantities.',
     whyTitle: 'Use the Complete Catalog Row for Sourcing',
@@ -122,6 +128,7 @@ export const categories = {
     features: ['90 / 92 / 95 / 98 / 107 / 117mm catalog series', '200ml to 1,000ml listed capacities', 'Model-level dimensions and gram weights', 'Carton quantities listed where shown in the catalog', 'Confirm exact lid and sealing-film fit by sample', 'Confirm printing, MOQ and food-contact documents per model', 'Use final drawings for production decisions'],
     specs: { head: commonSpecHead, rows: petRows },
     faqs: [
+      { q: 'Which PET cups should I shortlist for iced coffee?', a: 'For 16, 20 and 24 US fl oz with 20 ml headspace, start at about 494, 612 and 730 ml respectively. Consider 95-500 PET, 95-700 PET and 117-750 PET. Test usable capacity with your ice and drink recipe, especially for the wide 117 mm rim.' },
       { q: 'Which PET calibers appear in the latest catalog?', a: 'The latest PET catalog shows 90, 92, 95, 98, 107 and 117mm series. The visible listed capacities range from 200ml to 1,000ml. Confirm the exact model, drawing and lid before ordering.' },
       { q: 'Are the catalog PET cups suitable for hot drinks?', a: 'The supplied PET catalog does not state a verified temperature rating. Treat the cups as cold-beverage products unless the factory provides a written temperature specification for the selected model.' },
       { q: 'Is the MOQ the same for every PET model?', a: 'No single MOQ is stated across all rows in the supplied PET catalog. Confirm MOQ, printing method and carton configuration for the exact model.' },
@@ -150,9 +157,9 @@ export const categories = {
   },
   'lids-sealing-films': {
     name: 'Lids & Sealing Films',
-    h1: 'Cup Lids & Sealing Films — Match by Model and Rim Profile',
-    title: 'Plastic Cup Lids & Sealing Films by Cup Model | Claropack',
-    description: 'Review listed lid and film formats, then confirm the exact cup rim, lid profile, material and sealing-machine setup with a matched sample.',
+    h1: 'Plastic Cup Lids & Sealing Film Rolls',
+    title: 'Dome Lids, Strawless Lids & Cup Sealing Film | Claropack',
+    description: 'Compare flat lids, dome lids, strawless lids and cup sealing film. Request samples to check the cup rim, lid fit or sealing-machine setup.',
     img: verifiedImages.ppFlatLid,
     intro: 'Lids and sealing films should be selected alongside the exact cup model. Use the fit information as a planning reference, not as a universal compatibility guarantee.',
     whyTitle: 'Nominal Caliber Is Only the Starting Point',
@@ -168,6 +175,7 @@ export const categories = {
       ['Sealing film roll', 'Confirm by cup model', 'PP / PET', pending, pending],
     ] },
     faqs: [
+      { q: 'When should I choose a dome or strawless lid?', a: 'A dome lid leaves room above the rim for toppings. A strawless lid offers a drinking opening. Check the available profile and test it on your exact cup.' },
       { q: 'How do I confirm which lid fits my cup?', a: 'Send the exact cup model or drawing, confirm the nominal rim, and test the cup and lid together. Final fit should not be inferred from the nominal diameter alone.' },
       { q: 'Are exact film specifications available in the latest cup catalogs?', a: 'The supplied cup catalogs do not provide a complete film specification sheet. Confirm film material, thickness, printing, sealing temperature and machine setup with the factory.' },
       { q: 'Can sealing film be custom printed?', a: 'Printing availability, MOQ and artwork requirements are pending factory confirmation for the selected film and cup combination.' },

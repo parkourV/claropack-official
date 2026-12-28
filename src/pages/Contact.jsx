@@ -13,6 +13,8 @@ const types = ['Bulk Order', 'Sample Request', 'Customization / OEM']
 const lines = {pet:'PET Cold Cups',pp:'Injection PP Cups',lids:'Lids & Sealing Films',paper:'Paper & PLA Cups',food:'Food Packaging',mixed:'Multiple / One-stop sourcing'}
 const foods = {takeout:'Takeout containers', bowls:'Paper bowls', deli:'Salad and deli packaging', portion:'Sauce and portion cups', bakery:'Bakery packaging', bags:'Packaging bags'}
 const prints = {'one-color':'One-color logo','full-color':'Full-color design',unsure:'Help me choose'}
+const allLids=[...closureChoices,'Panda lid','Single-hole lid','Phone-holder lid']
+const artworkStates = {'ready':'Vector artwork ready','other':'Artwork available in another format','in-progress':'Artwork in progress','help':'Need design help'}
 const sources = new Set(['bubble-tea-cups','home','products','food-packaging','custom-printed-cups',...Object.keys(categories),...Object.keys(posts)])
 const models = new Map()
 for (const [slug, code] of [['pet-cold-cups','pet'],['injection-pp-cups','pp']]) {
@@ -33,7 +35,7 @@ function defaults(search) {
   const qty=planner && orderSize(params.get('qty'))
   const oz=params.get('oz'), space=params.get('space')
   let brief=''
-  if (from==='plastic-cup-oz-to-ml-chart' && model && /^\d{1,2}([.]\d{1,2})?$/.test(oz) && Number(oz)>0 && /^\d{1,3}$/.test(space)) {
+  if (['plastic-cup-oz-to-ml-chart','pet-cold-cups'].includes(from) && model && /^\d{1,2}([.]\d{1,2})?$/.test(oz) && Number(oz)>0 && /^\d{1,3}$/.test(space)) {
     brief='Please check a '+Number(oz)+' US fl oz finished drink with '+Number(space)+' mL of space for the closure.'
   } else if (from==='pe-vs-pla-lined-paper-bowls' && item) {
     brief='Please compare PE and PLA lined paper bowls with matching lids.'
@@ -43,7 +45,7 @@ function defaults(search) {
     brief='Please compare PET and PLA cold cups with matching lids.'
   }
   const requested=params.get('closure')
-  const closure=from==='plastic-cup-oz-to-ml-chart' && model && closureChoices.includes(requested) ? requested : ''
+  const closure=['pet','pp','lids'].includes(code) && (code==='lids'?allLids:closureChoices).includes(requested) ? requested : ''
   return {model,code,item,from,kind,print,planner,brief,closure,quantity:qty ? String(qty) : ''}
 }
 
@@ -62,6 +64,13 @@ function QuoteForm({preset}) {
   const [model,setModel]=useState(preset.model)
   const [kind,setKind]=useState(preset.kind)
   const [print,setPrint]=useState(preset.print)
+  const [briefFields,setBriefFields]=useState({artworkCount:'',perDesign:'',artworkState:'',rim:'',machine:''})
+  const updateBrief=e=>{
+    const {name,value}=e.target
+    if (!started.current) { started.current=true; track('quote_start') }
+    setBriefFields(previous=>({...previous,[name]:value}))
+    setNote('')
+  }
   const printLine=kind===types[2] ? 'Printing: '+prints[print] : ''
   const lastRequest=useRef(null)
   const [values,setValues]=useState({name:'',email:'',country:'',company:'',quantity:preset.quantity,message:preset.brief})
@@ -81,16 +90,32 @@ function QuoteForm({preset}) {
   const via=preset.planner ? 'Via cup carton calculator' : ''
   const [closure,setClosure]=useState(()=>preset.closure)
   const closureLine=['pet','pp','lids'].includes(code) && closure ? 'Closure: '+closure : ''
+  const showRim=['pet','pp','lids'].includes(code) && (Boolean(closure) || code==='lids')
+  const showMachine=['pet','pp','lids'].includes(code) && closure==='Sealing film'
+  const clean=value=>value.trim().replace(/[\r\n]+/g,' ')
+  const detail=(label,value)=>clean(value) ? label+': '+clean(value) : ''
+  const briefLines=[
+    ...(kind===types[2] ? [
+      detail('Number of artworks',briefFields.artworkCount),
+      detail('Quantity per design',briefFields.perDesign),
+      artworkStates[briefFields.artworkState] && 'Artwork status: '+artworkStates[briefFields.artworkState]
+    ] : []),
+    showRim && detail('Measured cup rim (mm)',briefFields.rim),
+    showMachine && detail('Sealing machine brand / model',briefFields.machine)
+  ].filter(Boolean).join('\n')
+  const directOnly=import.meta.env.VITE_QUOTE_BACKEND === 'direct'
+  const needsDescription=!model && !item && !closureLine && !briefLines && !directOnly
   const subject=kind+' • '+(model?.name||item||lines[code])
-  const message=[model?.details||item||lines[code],via,packing,closureLine,printLine,values.message.trim(), 'Source: '+preset.from].filter(Boolean).join('\n')
-  const draft=['Hello Claropack,',subject,model?.details,via,packing,closureLine,printLine,values.message.trim(),values.quantity && 'Quantity: '+values.quantity,values.country && 'Destination: '+values.country,values.name,values.company,values.email,'Source: '+preset.from].filter(Boolean).join('\n')
+  const message=[model?.details||item||lines[code],via,packing,closureLine,printLine,briefLines,values.message.trim(), 'Source: '+preset.from].filter(Boolean).join('\n')
+  const overLimit=message.length>1500
+  const draft=['Hello Claropack,',subject,model?.details,via,packing,closureLine,printLine,briefLines,values.message.trim(),values.quantity && 'Quantity: '+values.quantity,values.country && 'Destination: '+values.country,values.name,values.company,values.email,'Source: '+preset.from].filter(Boolean).join('\n')
   const mail='mailto:'+address+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(draft)
   const wa=chat+'?text='+encodeURIComponent(draft)
-  const directOnly=import.meta.env.VITE_QUOTE_BACKEND === 'direct'
   async function submit(e){
     e.preventDefault()
     if (busy.current || directOnly || status==='sent') return
-    if (!values.name.trim() || (!model && !item && !values.message.trim())) {setStatus('missing'); return}
+    if (overLimit) return
+    if (!values.name.trim() || (needsDescription && !values.message.trim())) {setStatus('missing'); return}
     busy.current=true
     setStatus('sending')
     try {
@@ -146,18 +171,35 @@ function QuoteForm({preset}) {
           <input type="text" hidden name="website" aria-hidden="true" tabIndex={-1} autoComplete="off"/>
           <fieldset disabled={status==='sending'}>
           <div className="form-row">
-            <label className="form-field">Product line<select name="category" value={code} onChange={e=>{setCode(e.target.value);setClosure('');setModel(null);setNote('')}}>
+            <label className="form-field">Product line<select name="category" value={code} onChange={e=>{setCode(e.target.value);setClosure('');setModel(null);setBriefFields(v=>({...v,rim:'',machine:''}));setNote('')}}>
               {Object.entries(lines).map(([k,n])=><option key={k} value={k}>{n}</option>)}</select></label>
             <label className="form-field">I need<select name="inquiry_type" value={kind} onChange={e=>setKind(e.target.value)}>{types.map(t=><option key={t}>{t}</option>)}</select></label>
           </div>
           {kind===types[2] && <label className="form-field">Printing preference<select value={print} name="print" onChange={e=>{setPrint(e.target.value);setNote('')}}>{Object.entries(prints).map(([key,label])=><option key={key} value={key}>{label}</option>)}</select></label>}
+          {kind===types[2] && <fieldset className="quote-brief">
+            <legend>Artwork details (optional)</legend>
+            <div className="form-row">
+              <label className="form-field">Number of artworks<input name="artworkCount" inputMode="numeric" pattern="[0-9]+" maxLength={4} placeholder="e.g. 2" value={briefFields.artworkCount} onChange={updateBrief}/></label>
+              <label className="form-field">Quantity per design<input name="perDesign" maxLength={40} placeholder="e.g. 10,000 pcs" value={briefFields.perDesign} onChange={updateBrief}/></label>
+            </div>
+            <label className="form-field">Artwork status<select name="artworkState" value={briefFields.artworkState} onChange={updateBrief}>
+              <option value="">Select if known</option>
+              {Object.entries(artworkStates).map(([key,label])=><option key={key} value={key}>{label}</option>)}
+            </select></label>
+          </fieldset>}
           {['pet','pp','lids'].includes(code) && <label className="form-field">Lid or sealing film (optional)
-            <select name="closure" value={closure} onChange={e=>{setClosure(e.target.value);setNote('')}}>
+            <select name="closure" value={closure} onChange={e=>{setClosure(e.target.value);setBriefFields(v=>({...v,machine:''}));setNote('')}}>
               <option value="">Select if needed</option>
-              {closureChoices.map(c=><option key={c}>{c}</option>)}
+              {(code==='lids'?allLids:closureChoices).map(c=><option key={c}>{c}</option>)}
             </select></label>}
-          <label className="form-field">What should we quote?{!model && !item && !directOnly ? ' *' : ''}
-            <textarea name="message" rows="3" maxLength="1000" required={!model && !item && !directOnly} value={values.message} onChange={change} placeholder={code==='food'?'Food type, portion size, closure and other items…':'Size, lid or film, logo printing and any other packaging…'}/></label>
+          {showRim && <label className="form-field">Measured cup rim in mm (optional)
+            <input name="rim" maxLength={40} placeholder="e.g. 95 mm outer rim" value={briefFields.rim} onChange={updateBrief}/>
+          </label>}
+          {showMachine && <label className="form-field">Sealing machine brand / model (optional)
+            <input name="machine" maxLength={80} placeholder="e.g. brand and model on nameplate" value={briefFields.machine} onChange={updateBrief}/>
+          </label>}
+          <label className="form-field">What should we quote?{needsDescription ? ' *' : ''}
+            <textarea name="message" rows="3" maxLength="1000" required={needsDescription} value={values.message} onChange={change} placeholder={code==='food'?'Food type, portion size, closure and other items…':'Size, lid or film, logo printing and any other packaging…'}/></label>
           <div className="form-row">
             <label className="form-field">Order quantity<input name="quantity" maxLength="60" placeholder="e.g. 20,000 pcs" value={values.quantity} onChange={change}/></label>
             <label className="form-field">Ship to<input name="country" autoComplete="country-name" maxLength="90" placeholder="Country or port" value={values.country} onChange={change}/></label>
@@ -168,7 +210,8 @@ function QuoteForm({preset}) {
             <label className="form-field">Email *<input required name="email" autoComplete="email" type="email" maxLength="160" value={values.email} onChange={change}/></label>
           </div>
           <label className="form-field">Company (optional)<input name="company" autoComplete="organization" maxLength="120" value={values.company} onChange={change}/></label>
-          <button type="submit" className="btn btn-primary quote-send">{status==='sending' ? 'Sending…' : status==='failed'?'Try again':'Send inquiry'}</button></>}
+          {overLimit && <p role="alert">Please shorten your message by {message.length-1500} characters to send the form, or use the email draft below.</p>}
+          <button type="submit" disabled={overLimit} className="btn btn-primary quote-send">{status==='sending' ? 'Sending…' : status==='failed'?'Try again':'Send inquiry'}</button></>}
           </fieldset>
           {status==='invalid' && <p role="alert">Please check the email address and your request details, or send the draft below.</p>}
           {status==='missing' && <p role="alert">Please enter your name and a product or project description.</p>}

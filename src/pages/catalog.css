@@ -35,3 +35,13 @@
   .catalog-filters select { min-width: 0; width: 100%; }
   .catalog-table table { min-width: 600px; }
 }
+
+.iced-coffee-guide { background: #f0f9ff; }
+.iced-coffee-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.iced-coffee-card { background: #fff; border: 1px solid #bae6fd; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+.iced-coffee-card p { color: #475569; }
+.iced-coffee-card .text-link { margin-top: auto; }
+.iced-coffee-links { margin-top: 18px; }
+@media (max-width: 760px) {
+  .iced-coffee-grid { grid-template-columns: 1fr; }
+}

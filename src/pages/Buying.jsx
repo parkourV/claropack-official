@@ -116,8 +116,8 @@ function ResourceLinks({ title, links }) {
 export function PrintedCups() {
   const [print, setPrint] = useState('unsure')
   const [model, setModel] = useState('')
-  const title = 'Custom Printed Plastic Cups with Your Logo | Claropack'
-  const description = 'Request wholesale custom printed PET or PP cups for your brand. Compare cup shapes, choose a print brief and find out what to check on a physical proof.'
+  const title = 'Wholesale Custom Printed Plastic Cups with Logo | Claropack'
+  const description = 'Compare branded plastic cups for iced coffee and boba. Select a PET or PP model, specify quantities per design and request a wholesale quote and print proof.'
   const imageAlt = 'Clear plastic cups with example color artwork'
   const quote = (code) => inquiry(printOrigin, 'print', code ? { model: code, print } : { print })
 
@@ -142,7 +142,7 @@ export function PrintedCups() {
         caption="Example artwork on clear cups"
         actions={<a className="btn btn-primary" href="#print-brief">Build a print brief <ArrowDown size={17} aria-hidden="true" /></a>}
       >
-        Source branded PET cold cups or injection PP cups for your café, drink chain or distribution program. Start with your artwork and cup shape, then request a quote and a physical print proof.
+        Ordering custom printed plastic cups wholesale? Choose a clear PET cup for an iced coffee logo or compare PP shapes for a boba range. Request pricing by design and a physical print proof.
       </BuyingHero>
 
       <section className="section" id="print-brief" aria-labelledby="print-brief-title">
@@ -209,7 +209,21 @@ export function PrintedCups() {
         </div>
       </section>
 
-      <section className="section" aria-labelledby="print-proof-title">
+      <section className="section" aria-labelledby="print-order-title">
+        <div className="container buying-instructions">
+          <div className="buying-section-copy">
+            <h2 id="print-order-title">How many cups per design?</h2>
+            <p>A café ordering 20,000 cups with two logos might need 15,000 of one and 5,000 of the other. List both runs so the supplier can check the minimum and setup cost for each. These are example quantities.</p>
+            <Link className="buying-text-link" to="/blog/custom-cup-printing-cost-guide/">Compare printing costs and setup charges →</Link>
+          </div>
+          <BuyingSteps steps={[
+            ['Custom iced coffee cups', 'For a 16 US fl oz finished drink, start with a 500 mL sample. Check your logo against milk and black coffee, then test the lid with the cup filled to your serving line.'],
+            ['Custom boba cups', 'Keep the sealing area clear of the artwork. Check the cup in your machine with the intended film and a full serving of toppings.'],
+            ['One logo across several sizes', 'Send a quantity for each size. Ask for a separate print layout and an itemized quote for cups, lids or film, setup and freight.'],
+          ]} />
+        </div>
+      </section>
+      <section className="section alt" aria-labelledby="print-proof-title">
         <div className="container buying-instructions">
           <div className="buying-section-copy">
             <h2 id="print-proof-title">What to check on a print proof</h2>
@@ -225,9 +239,10 @@ export function PrintedCups() {
 
       <div className="container">
         <ResourceLinks title="Printing guides and cup catalogs" links={[
+          ['/products/pet-cold-cups/', 'Iced coffee cups and lids'],
+          ['/bubble-tea-cups/', 'Boba cups and sealing options'],
           ['/blog/custom-printed-cups-guide/', 'Custom printed cup ordering guide'],
           ['/blog/cup-custom-printing-methods-guide/', 'Cup printing methods'],
-          [`/products/${petCatalog}/`, 'PET cold cup catalog'],
           [`/products/${ppCatalog}/`, 'Injection PP cup catalog'],
         ]} />
       </div>
@@ -312,7 +327,7 @@ export function BobaCups() {
               <BuyingImage src={verifiedImages.petSealingFilm} fallback={fallbackImages.lids} alt="" />
             </figure>
             <div className="buying-actions">
-              <Link className="btn btn-primary" to={sample({ category: 'lids' })}>Request closure samples <ArrowRight size={17} aria-hidden="true" /></Link>
+              <Link className="btn btn-primary" to={sample({ category: 'lids', closure: 'Sealing film' })}>Request film samples <ArrowRight size={17} aria-hidden="true" /></Link>
             </div>
           </div>
           <BuyingSteps steps={[
@@ -327,6 +342,7 @@ export function BobaCups() {
         <ResourceLinks title="Bubble tea cup and closure guides" links={[
           ['/products/#carton-planner', 'Calculate cartons for a cup order'],
           ['/blog/bubble-tea-cup-sizes-guide/', 'Bubble tea cup size guide'],
+          ['/custom-printed-cups/', 'Custom boba cups with your logo'],
           ['/blog/cup-sealing-film-machine-guide/', 'Cup sealing film and machine guide'],
           ['/products/lids-sealing-films/', 'Lids and sealing film catalog'],
         ]} />

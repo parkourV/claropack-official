@@ -8,6 +8,8 @@
 .quote-area fieldset,.quote-area .form-field,.quote-area .form-row{border:0;min-width:0}
 .quote-area .form-field{font-size:.91rem;gap:5px;color:#173e55;font-weight:600}
 .quote-area .form-field :is(select,textarea,input){width:100%;min-width:0;font-size:1rem;font-weight:400}
+.quote-area .quote-brief{border:1px solid #c4dbe9;border-radius:8px;padding:12px 14px 4px;margin:0 0 16px}
+.quote-brief legend{padding:0 5px;font-size:.91rem;font-weight:600;color:#173e55}
 .quote-area .inquiry-form {min-width:0;box-shadow:0 10px 28px #0a486610}
 .quote-choice,.quote-alternatives>div{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .quote-choice{background:#e6f5fe;color:#094565;justify-content:space-between;padding:16px;border-radius:8px;margin-bottom:18px}
