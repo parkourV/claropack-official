@@ -1,7 +1,8 @@
-﻿.food-page .food-hero-content { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 300px); align-items: end; gap: 48px; }
+﻿.food-page .food-hero-content { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 300px); align-items: center; gap: 48px; }
 .food-page .food-hero-content > div > p:not(.food-kicker) { max-width: 660px; }
 .food-page .food-kicker { color: #14749a; font-size: .76rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; margin: 0 0 10px; }
 .food-page .food-hero-note { padding: 20px 22px; border-left: 3px solid #0ea5e9; background: #fff; border-radius: 8px; }
+.food-page .food-hero-note img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; border-radius: 6px; margin-bottom: 12px; }
 .food-page .food-hero-note p { font-size: .94rem; margin: 8px 0; color: #475569; }
 .food-page .food-hero-note a, .food-page .food-inline, .food-page .food-family a, .food-page .food-select { color: #096a94; font-weight: 600; }
 .food-page .food-section-heading { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 24px; }
@@ -14,6 +15,13 @@
 .food-page .food-table td { white-space: nowrap; }
 .food-page .food-select { white-space: nowrap; }
 .food-page .food-footnote { font-size: .85rem; color: #526477; margin: 14px 0; }
+.food-page .food-scene-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.food-page .food-scene { scroll-margin-top: 100px; min-width: 0; overflow: hidden; border: 1px solid #dbe5ee; border-radius: 12px; background: #fff; display: flex; flex-direction: column; }
+.food-page .food-scene img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: #edf6fb; }
+.food-page .food-scene-body { padding: 18px; display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: 8px; }
+.food-page .food-scene-body h3, .food-page .food-scene-body p { margin: 0; }
+.food-page .food-scene-body p { color: #475569; }
+.food-page .food-scene-body a { margin-top: auto; padding-top: 6px; white-space: normal; }
 .food-page .food-family-list { border-top: 1px solid #dbe5ee; }
 .food-page .food-family { display: grid; grid-template-columns: 1fr 1.7fr 1fr; align-items: center; gap: 20px; padding: 18px 0; border-bottom: 1px solid #dbe5ee; }
 .food-page .food-family h3, .food-page .food-family p { margin: 0; }
@@ -24,6 +32,7 @@
 .food-page .food-guide-items h3 { margin-bottom: 6px; }
 .food-page .food-guide-items p { margin: 0; }
 @media (max-width: 760px) {
+  .food-page .food-scene-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .food-page .food-hero-content, .food-page .food-guide { grid-template-columns: 1fr; gap: 20px; }
   .food-page .food-section-heading { display: block; }
   .food-page .food-section-heading > p { margin-top: 10px; }

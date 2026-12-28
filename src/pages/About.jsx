@@ -71,7 +71,7 @@ export default function About() {
       <section className="section">
         <div className="container about-grid">
           <div className="sol-art" style={{ background: '#fff' }}>
-            <img src={getImage(null, fallbackImages.pp)} alt="Injection PP cup customization options" width="800" height="800" style={{ width: '100%', height: 'auto', borderRadius: '12px' }} loading="lazy" />
+            <img src={getImage(null, fallbackImages.pp)} alt="Clear, frosted and square drink cups" width="800" height="800" style={{ width: '100%', height: 'auto', borderRadius: '12px' }} loading="lazy" />
           </div>
           <div>
             <h2>Customization Capability</h2>

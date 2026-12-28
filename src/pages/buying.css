@@ -242,16 +242,7 @@
   flex-direction: column;
 }
 
-.buying-model-media {
-  border-bottom: 1px solid var(--buying-line);
-  background: var(--bg-clear);
-}
 
-.buying-model-media img {
-  width: 100%;
-  height: clamp(145px, 17vw, 215px);
-  object-fit: contain;
-}
 
 .buying-model-info {
   display: flex;
@@ -355,20 +346,7 @@
   font-size: 0.92rem;
 }
 
-.buying-film-media {
-  width: min(100%, 340px);
-  margin-top: 16px;
-  border: 1px solid var(--buying-line);
-  border-radius: 10px;
-  overflow: hidden;
-  background: var(--surface-white);
-}
 
-.buying-film-media img {
-  width: 100%;
-  height: 150px;
-  object-fit: contain;
-}
 
 .buying-resources {
   padding: 24px 0 40px;
@@ -431,28 +409,11 @@
     aspect-ratio: 16 / 10;
   }
 
-  .buying-print-model {
-    display: grid;
-    grid-template-columns: minmax(0, 0.55fr) minmax(0, 1fr);
-  }
 
-  .buying-model-media {
-    display: grid;
-    align-items: center;
-    border-right: 1px solid var(--buying-line);
-    border-bottom: 0;
-  }
 }
 
 @media (max-width: 375px) {
-  .buying-print-model {
-    grid-template-columns: minmax(0, 1fr);
-  }
 
-  .buying-model-media {
-    border-right: 0;
-    border-bottom: 1px solid var(--buying-line);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

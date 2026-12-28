@@ -2,7 +2,7 @@ import React from 'react'
 import { Link, useParams, Navigate } from 'react-router-dom'
 import { useSEO, useJsonLd } from '../seo.jsx'
 import { posts } from '../data/posts.jsx'
-import { getBlogImage } from '../data/verifiedImages.js'
+import { getBlogImage, getBlogAlt } from '../data/verifiedImages.js'
 import { CupPlanner } from './CupPlanner.jsx'
 import CapacityFinder from './CapacityFinder.jsx'
 import './guide-quote.css'
@@ -87,8 +87,8 @@ export default function BlogPost() {
     title: post ? post.title : 'Blog — Claropack',
     description: post ? post.description : '',
     type: 'article',
-    image: getBlogImage(slug, post?.img),
-    imageAlt: post ? post.title : 'Claropack beverage packaging guide',
+    image: getBlogImage(slug),
+    imageAlt: getBlogAlt(slug),
   })
 
   useJsonLd(
@@ -100,7 +100,7 @@ export default function BlogPost() {
           headline: post.title,
           ...(post.sources && {citation:post.sources.map(([,url])=>url)}),
           description: post.description,
-          image: getBlogImage(slug, post.img).startsWith('http') ? getBlogImage(slug, post.img) : `https://claropack.com${getBlogImage(slug, post.img)}`,
+          image: `https://claropack.com${getBlogImage(slug)}`,
           datePublished: post.date,
           dateModified: post.dateModified || post.date,
           mainEntityOfPage: `https://claropack.com/blog/${slug}/`,
@@ -154,7 +154,7 @@ export default function BlogPost() {
 
       <article className={post.intro ? 'section buyer-guide' : 'section'}>
         <div className="container" style={{ maxWidth: 800 }}>
-          {!post.intro && <img src={getBlogImage(slug, post.img)} alt={post.title} width="800" height="450" style={{ width: '100%', height: 'auto', aspectRatio: '16 / 9', objectFit: 'cover', borderRadius: '12px', marginBottom: 40 }} />}
+          {(!post.intro || slug === 'pet-dessert-cups-sourcing-guide') && <img src={getBlogImage(slug)} alt={getBlogAlt(slug)} width="800" height="450" style={{ width: '100%', height: 'auto', aspectRatio: '16 / 9', objectFit: 'cover', borderRadius: '12px', marginBottom: 40 }} />}
           
           {post.quickFacts && (
             <div className="quick-facts" style={{ marginBottom: 40, padding: '24px', background: '#F0F9FF', borderRadius: '12px', border: '1px solid #BAE6FD' }}>

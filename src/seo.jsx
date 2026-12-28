@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 
 const SITE = 'https://claropack.com'
-const DEFAULT_OG_IMAGE = '/assets/images/prod-pet.webp'
+const DEFAULT_OG_IMAGE = '/assets/scenes/iced-lattes-plain.webp'
 
 // Sets per-route title, description, canonical and social metadata.
 export function useSEO({ title, description, type = 'website', image, imageAlt, noindex = false }) {
@@ -21,7 +21,9 @@ export function useSEO({ title, description, type = 'website', image, imageAlt, 
     setMeta('property', 'og:url', canonicalUrl)
     setMeta('property', 'og:type', type)
     setMeta('property', 'og:image', ogImage)
-    setMeta('property', 'og:image:alt', imageAlt || title)
+    const alt = imageAlt || (image ? title : 'Two iced lattes in clear takeaway cups')
+    setMeta('property', 'og:image:alt', alt)
+    setMeta('name', 'twitter:image:alt', alt)
     setMeta('name', 'twitter:card', 'summary_large_image')
     setMeta('name', 'twitter:title', title)
     setMeta('name', 'twitter:description', description)

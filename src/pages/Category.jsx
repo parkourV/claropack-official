@@ -2,10 +2,11 @@ import React, { useState, useEffect } from 'react'
 import { mlPerOz } from '../data/buyerGuides.js'
 import { reviewRim } from '../data/cartons.js'
 import './catalog.css'
+import ModelSummary from './ModelSummary.jsx'
 import { Link, useParams, Navigate } from 'react-router-dom'
 import { useSEO, useJsonLd } from '../seo.jsx'
 import { categories, lidClosure } from '../data/categories.jsx'
-import { fallbackImages, getImage } from '../data/verifiedImages.js'
+import { fallbackImages, imageAltFor, getImage } from '../data/verifiedImages.js'
 
 export default function Category() {
   const { slug } = useParams()
@@ -13,13 +14,13 @@ export default function Category() {
   const [caliber, setCaliber] = useState('')
   const [capacity, setCapacity] = useState('')
   useEffect(() => { setCaliber(''); setCapacity('') }, [slug])
-  const imgIdx = cat?.specs?.head?.indexOf('Img') ?? -1
   const categoryFallback = slug === 'injection-pp-cups' ? fallbackImages.pp : slug === 'lids-sealing-films' ? fallbackImages.lids : slug === 'paper-pla-cups' ? fallbackImages.paper : fallbackImages.pet
 
   useSEO({
     title: cat ? cat.title : 'Products — Claropack',
     description: cat ? cat.description : '',
-    imageAlt: cat ? `${cat.name} catalog product range` : 'Claropack product catalog',
+    image: getImage(cat?.img, categoryFallback),
+    imageAlt: imageAltFor(categoryFallback),
   })
   useJsonLd(
     cat && {
@@ -95,7 +96,7 @@ export default function Category() {
       <section className="section">
         <div className="container about-grid">
           <div className="sol-art" style={{ background: '#fff' }}>
-              <img src={getImage(cat.img, categoryFallback)} alt={`${cat.name} catalog product range`} width="800" height="800" style={{ width: '100%', height: 'auto', aspectRatio: '1 / 1', objectFit: 'contain', borderRadius: '12px' }} loading="lazy" />
+              <img src={getImage(cat.img, categoryFallback)} alt={imageAltFor(categoryFallback)} width="800" height="800" style={{ width: '100%', height: 'auto', aspectRatio: '1 / 1', objectFit: 'contain', borderRadius: '12px' }} loading="lazy" />
 
           </div>
           <div>
@@ -167,24 +168,10 @@ export default function Category() {
           {visibleRows.length === 0 && <p role="status">No models match these filters. <button type="button" onClick={() => { setCaliber(''); setCapacity('') }}>Clear filters</button></p>}
           <div className="product-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '24px', marginBottom: '48px' }}>
             {visibleRows.map((row, i) => (
-              <div key={i} className="product-card" style={{ background: '#fff', border: '1px solid #e2e8f0', borderRadius: '12px', overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
-                <div style={{ height: '220px', background: '#f8fafc', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
-                  <img
-                    src={getImage(imgIdx !== -1 ? row[imgIdx] : cat.img, categoryFallback)}
-                    loading="lazy" alt={`${cat.name} series example`}
-                    width="800"
-                    height="800"
-                    style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                  />
-                </div>
-                <div style={{ padding: '20px', flex: 1, display: 'flex', flexDirection: 'column' }}>
-                  <h3 style={{ fontSize: '1.1rem', marginBottom: '12px' }}>{row[0]} {cat.name}</h3>
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '16px' }}>
-                    {cat.specs.head.slice(1, 3).map((heading, j) => <span key={heading} style={{ fontSize: '0.8rem', padding: '4px 10px', background: '#f1f5f9', borderRadius: '4px', color: '#475569' }}>{heading}: {row[j + 1]}</span>)}
-                    {cat.specs.head.includes('Weight') && <span style={{ fontSize: '0.8rem', padding: '4px 10px', background: '#f1f5f9', borderRadius: '4px', color: '#475569' }}>Weight: {row[cat.specs.head.indexOf('Weight')]}</span>}
-                  </div>
+              <div key={row[0]} className="product-card" style={{ background: '#fff', border: '1px solid #e2e8f0', borderRadius: '12px', overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
+                <div className="catalog-model-body">
+                  <ModelSummary row={row} headings={cat.specs.head} isCup={isCup}/>
                   {isCup && reviewRim(row) && <p className="rim-note">{reviewRim(row)}</p>}
-                  <p style={{ fontSize: '0.85rem', color: '#64748b', marginBottom: '20px' }}>Series image. Confirm dimensions and print options for this model.</p>
                   <Link to={inquiry(row[0])} className="btn btn-primary" style={{ marginTop: 'auto', textAlign: 'center' }}>Request Quote</Link>
                 </div>
               </div>
@@ -230,7 +217,7 @@ export default function Category() {
             {cat.related.map((r) => (
               <Link to={`/products/${r}/`} className="cat-card" key={r}>
                 <div className="cat-art">
-                  <img src={getImage(categories[r].img, r === 'injection-pp-cups' ? fallbackImages.pp : r === 'lids-sealing-films' ? fallbackImages.lids : r === 'paper-pla-cups' ? fallbackImages.paper : fallbackImages.pet)} alt={`${categories[r].name} catalog product line`} width="800" height="800" style={{ height: 110, width: 'auto', objectFit: 'contain' }} loading="lazy" />
+                  <img src={getImage(categories[r].img, r === 'injection-pp-cups' ? fallbackImages.pp : r === 'lids-sealing-films' ? fallbackImages.lids : r === 'paper-pla-cups' ? fallbackImages.paper : fallbackImages.pet)} alt={imageAltFor(categories[r].img)} width="800" height="800" style={{ height: 110, width: 'auto', objectFit: 'contain' }} loading="lazy" />
                 </div>
                 <div className="cat-body">
                   <h3>{categories[r].name}</h3>

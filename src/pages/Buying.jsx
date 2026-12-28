@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { ArrowDown, ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { categories } from '../data/categories.jsx'
-import { blogCovers, fallbackImages, verifiedImages } from '../data/verifiedImages.js'
+import { blogCovers, fallbackImages } from '../data/verifiedImages.js'
 import { useJsonLd, useSEO } from '../seo.jsx'
 import './buying.css'
 
@@ -46,22 +46,6 @@ function inquiry(from, intent, options = {}) {
   return `/contact/?${params}`
 }
 
-function BuyingImage({ src, fallback, alt, eager = false }) {
-  return (
-    <img
-      src={src}
-      alt={alt}
-      loading={eager ? 'eager' : 'lazy'}
-      fetchpriority={eager ? 'high' : undefined}
-      decoding="async"
-      onError={fallback ? (event) => {
-        const image = event.currentTarget
-        if (image.getAttribute('src') !== fallback) image.setAttribute('src', fallback)
-      } : undefined}
-    />
-  )
-}
-
 function BuyingHero({ name, title, children, actions, image, imageAlt, caption }) {
   return (
     <section className="page-hero buying-hero" aria-labelledby="buying-title">
@@ -78,7 +62,7 @@ function BuyingHero({ name, title, children, actions, image, imageAlt, caption }
             <div className="buying-actions">{actions}</div>
           </div>
           <figure className="buying-hero-media">
-            <BuyingImage src={image} alt={imageAlt} eager />
+            <img src={image} alt={imageAlt} fetchpriority="high" decoding="async" />
             <figcaption>{caption}</figcaption>
           </figure>
         </div>
@@ -184,16 +168,13 @@ export function PrintedCups() {
         <div className="container">
           <div className="buying-section-copy buying-section-head">
             <h2 id="print-models-title">Compare three cup shapes for your logo</h2>
-            <p>These catalog models are starting points. Request the printable area and available methods for your exact cup. Photos show the product families.</p>
+            <p>These catalog models are starting points. Request the printable area and available methods for your exact cup.</p>
           </div>
           <div className="buying-print-models">
             {printModels.map(({ model: code, catalog, style, note }) => {
-              const [, rim, capacity, , , , image] = catalogRow(catalog, code)
+              const [, rim, capacity] = catalogRow(catalog, code)
               return (
                 <article className="buying-print-model" key={code}>
-                  <div className="buying-model-media">
-                    <BuyingImage src={image} fallback={catalog === petCatalog ? fallbackImages.pet : fallbackImages.pp} alt="" />
-                  </div>
                   <div className="buying-model-info">
                     <h3>{code}</h3>
                     <p className="buying-model-size">{style} · {capacity} · {rim} rim</p>
@@ -253,10 +234,10 @@ export function PrintedCups() {
 export function BobaCups() {
   const title = 'Wholesale Bubble Tea Cups | 95 mm PET & PP | Claropack'
   const description = 'Compare 95 mm PET and U-shape injection PP bubble tea cups by catalog model. Request samples to test rim, lid, film and your sealing machine before ordering.'
-  const imageAlt = 'Clear plastic cold drink cups with takeaway lids'
+  const imageAlt = 'Bubble tea and fruit drinks served in clear cups'
   const sample = (options) => inquiry(bobaOrigin, 'sample', options)
 
-  useSEO({ title, description, image: fallbackImages.pet, imageAlt })
+  useSEO({ title, description, image: fallbackImages.boba, imageAlt })
   useJsonLd({
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
@@ -270,9 +251,9 @@ export function BobaCups() {
       <BuyingHero
         name="Bubble tea cups"
         title="Wholesale Bubble Tea Cups"
-        image={fallbackImages.pet}
+        image={fallbackImages.boba}
         imageAlt={imageAlt}
-        caption="Clear drink cup and lid examples"
+        caption="Serving ideas for bubble tea and fruit drinks"
         actions={(
           <>
             <a className="btn btn-primary" href="#boba-models">Compare 95 mm cups <ArrowDown size={17} aria-hidden="true" /></a>
@@ -323,9 +304,6 @@ export function BobaCups() {
           <div className="buying-section-copy">
             <h2 id="boba-fit-title">Match the cup to your existing sealer or lid</h2>
             <p>A nominal 95 mm rim narrows the search. The cup rim profile, closure and machine tooling determine how the parts fit together.</p>
-            <figure className="buying-film-media">
-              <BuyingImage src={verifiedImages.petSealingFilm} fallback={fallbackImages.lids} alt="" />
-            </figure>
             <div className="buying-actions">
               <Link className="btn btn-primary" to={sample({ category: 'lids', closure: 'Sealing film' })}>Request film samples <ArrowRight size={17} aria-hidden="true" /></Link>
             </div>

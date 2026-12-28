@@ -4,7 +4,7 @@ import { Package, Palette, Factory, ShieldCheck, Truck, Globe } from 'lucide-rea
 import { categories as catalog } from '../data/categories.jsx'
 import { useSEO, useJsonLd } from '../seo.jsx'
 import { posts } from '../data/posts.jsx'
-import { fallbackImages, productImages, verifiedImages, getBlogImage, getImage } from '../data/verifiedImages.js'
+import { fallbackImages, getBlogAlt, getBlogImage, getImage } from '../data/verifiedImages.js'
 
 const featuredGuides = ['cup-custom-printing-methods-guide', 'plastic-cup-oz-to-ml-chart', 'pe-vs-pla-lined-paper-bowls', 'us-standard-98mm-pet-cups-guide']
 
@@ -13,10 +13,10 @@ function verifiedArt(src, fallback, alt) {
 }
 
 const categories = [
-  { title: 'PET Cold Cups', slug: 'pet-cold-cups', desc: 'Compare clear PET cups for boba, iced coffee and smoothies by rim diameter and capacity.', art: verifiedArt(productImages.pet93, fallbackImages.pet, 'Clear PET cold cups in multiple sizes') },
-  { title: 'Injection PP Cups', slug: 'injection-pp-cups', desc: 'Compare round, U-shaped and square PP cups by model and intended use.', art: verifiedArt(productImages.ppRound700, fallbackImages.pp, 'Injection PP hard cups') },
-  { title: 'Lids & Sealing Films', slug: 'lids-sealing-films', desc: 'Flat, dome and sipper lids plus PP/PET sealing films matched to each cup caliber.', art: verifiedArt(verifiedImages.ppFlatLid, fallbackImages.lids, 'Verified injection PP flat lid') },
-  { title: 'Paper & PLA Cups', slug: 'paper-pla-cups', desc: 'Choose a paper wall and coating or ask about PLA cold cups and matching lids.', art: verifiedArt(null, fallbackImages.paper, 'Paper and PLA beverage cups') },
+  { title: 'PET Cold Cups', slug: 'pet-cold-cups', desc: 'Compare clear PET cups for boba, iced coffee and smoothies by rim diameter and capacity.', art: verifiedArt(fallbackImages.pet, fallbackImages.pet, 'Clear PET cold cups in multiple sizes') },
+  { title: 'Injection PP Cups', slug: 'injection-pp-cups', desc: 'Compare round, U-shaped and square PP cups by model and intended use.', art: verifiedArt(fallbackImages.pp, fallbackImages.pp, 'Injection PP hard cups') },
+  { title: 'Lids & Sealing Films', slug: 'lids-sealing-films', desc: 'Flat, dome and sipper lids plus PP/PET sealing films matched to each cup caliber.', art: verifiedArt(fallbackImages.lids, fallbackImages.lids, 'Flat and dome lids beside a clear cup') },
+  { title: 'Paper & PLA Cups', slug: 'paper-pla-cups', desc: 'Choose a paper wall and coating or ask about PLA cold cups and matching lids.', art: verifiedArt(null, fallbackImages.paper, 'White paper cups with lids') },
 ]
 
 const whyItems = [
@@ -32,14 +32,14 @@ const solutions = [
   {
     title: 'PET Cold Cup Solutions',
     desc: 'Clear PET cups for cold beverages, with matched lids available across the core caliber range.',
-    art: verifiedArt(productImages.pet95, fallbackImages.pet, 'Clear PET cold cups'),
+    art: verifiedArt(fallbackImages.coffee, fallbackImages.pet, 'Iced coffee served in clear cups'),
     points: ['90 / 92 / 95 / 98 / 107 / 117 mm options', '200 to 1,000 ml listed capacities', 'Straight-wall, U-shape and dessert formats', 'Matching flat, dome and sipper lids'],
     apps: 'Bubble tea · Iced coffee · Smoothies · Desserts',
   },
   {
     title: 'Injection PP Cup Solutions',
     desc: 'Compare injection-molded PP formats by shape, capacity and serving conditions.',
-    art: verifiedArt(productImages.ppFrosted90, fallbackImages.pp, 'Injection PP beverage cups'),
+    art: verifiedArt(fallbackImages.boba, fallbackImages.pp, 'Bubble tea and fruit drink serving ideas'),
     points: ['90 / 92 square / 95 mm caliber options', '260 to 1,000 ml listed capacities', 'Clear and frosted finishes', 'Sample checks for your sealing machine'],
     apps: 'Milk tea chains · Fresh juice · Yogurt drinks',
     flip: true,
@@ -47,7 +47,7 @@ const solutions = [
   {
     title: 'Lids, Films & Accessories',
     desc: 'Match lid type and sealing film to the selected cup rim before ordering.',
-    art: verifiedArt(verifiedImages.ppFlatLid, fallbackImages.lids, 'Verified injection PP flat lid'),
+    art: verifiedArt(fallbackImages.lids, fallbackImages.lids, 'Flat and dome lids beside a clear cup'),
     points: ['Flat, dome, sipper and specialty lid types', 'PET and PP sealing film options', 'Straws, carriers and sleeves available', '90 / 92 / 95 / 98 / 119 mm matching options'],
     apps: 'Takeaway · Delivery platforms · Sealing machines',
   },
@@ -100,7 +100,7 @@ export default function Home() {
               
             </div>
           </div>
-          <div className="hero-art"><img src="/assets/images/prod-pet.webp" width="2048" height="2048" fetchpriority="high" alt="Clear takeaway cups with lids for iced tea, coffee and matcha" /></div>
+          <div className="hero-art"><img src="/assets/scenes/iced-lattes-plain.webp" width="1024" height="1024" fetchpriority="high" alt="Two iced lattes in clear takeaway cups" /></div>
         </div>
       </section>
 
@@ -204,7 +204,7 @@ export default function Home() {
             {featuredGuides.map((slug) => (
               <Link to={`/blog/${slug}/`} className="cat-card" key={slug}>
                 <div className="cat-art" style={{ height: 180 }}>
-                  <img src={getBlogImage(slug, posts[slug].img)} alt={posts[slug].title} width="800" height="800" style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '12px 12px 0 0' }} loading="lazy" />
+                  <img src={getBlogImage(slug)} alt={getBlogAlt(slug)} width="800" height="800" style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '12px 12px 0 0' }} loading="lazy" />
                 </div>
                 <div className="cat-body">
                   <h3>{posts[slug].title}</h3>

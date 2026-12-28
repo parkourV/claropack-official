@@ -49,9 +49,9 @@ async function checkFile(filePath, route) {
         }
 
         // 4. Local source images prevent a third-party hotlink failure from breaking a page.
-        // if (content.includes('alicdn.com')) {
-        //    throw new Error('External Alibaba CDN image reference found. Use local assets instead.');
-        // }
+        if (content.includes('alicdn.com') || content.includes('/assets/images/prod-')) {
+            throw new Error('Retired catalog image reference found. Use reviewed local assets instead.');
+        }
 
         // 5. Check every rendered page retains the brand identity.
         if (!content.includes('Claropack')) {

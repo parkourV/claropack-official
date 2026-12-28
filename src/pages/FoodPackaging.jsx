@@ -8,23 +8,50 @@ const bucketRows = categories['injection-pp-cups'].specs.rows.filter(
   ([model]) => model.includes('Dessert Bucket PP') || model.includes('Fruit Bucket PP')
 )
 const families = [
-  ['takeout', 'Takeout containers', 'Share the food type, portion size and closure requirements.'],
-  ['bowls', 'Paper bowls', 'Specify the intended use, capacity and coating requirements.'],
   ['deli', 'Salad & deli packaging', 'Describe the food, display conditions and lid needs.'],
   ['portion', 'Sauce & portion packs', 'Provide the portion volume and preferred closure.'],
   ['bakery', 'Bakery packaging', 'Share product dimensions and protection requirements.'],
-  ['bags', 'Packaging bags', 'Specify the contents, dimensions and handling needs.'],
 ]
+
+const scenes = [
+  {
+    item: 'takeout',
+    title: 'Takeout containers',
+    image: '/assets/scenes/takeout-boxes.webp',
+    alt: 'Takeout food boxes for serving and transporting meals',
+    detail: 'For takeaway meals. Share the food type, portion size, filling temperature and closure needs.',
+  },
+  {
+    item: 'bowls',
+    title: 'Paper bowls',
+    image: '/assets/scenes/kraft-meal.webp',
+    alt: 'Round kraft paper bowl holding salad with a clear lid alongside',
+    detail: 'For salads and other served portions. Specify bowl capacity, lining and lid requirements.',
+  },
+  {
+    item: 'bags',
+    title: 'Drink carrier bags',
+    image: '/assets/scenes/cup-bags.webp',
+    alt: 'Takeaway drinks in clear carrier bags',
+    detail: 'For drink pickup and delivery. Share cup dimensions, number of cups per bag and handle requirements.',
+  },
+]
+
+function foodInquiry(item) {
+  return '/contact/?' + new URLSearchParams({ item, from: 'food-packaging', category: 'food' }).toString()
+}
 
 function modelInquiry(model) {
   return '/contact/?' + new URLSearchParams({ model, from: 'food-packaging' }).toString()
 }
 
 export default function FoodPackaging() {
-  useJsonLd({'@context':'https://schema.org','@type':'CollectionPage',name:'Food packaging for desserts, fruit and takeout',url:'https://claropack.com/food-packaging/'})
+  useJsonLd({'@context':'https://schema.org','@type':'CollectionPage',name:'Food packaging for desserts, fruit and takeout',url:'https://claropack.com/food-packaging/',image:scenes.map(scene => 'https://claropack.com' + scene.image)})
   useSEO({
     title: 'Food Packaging & PP Dessert Buckets | Claropack',
     description: 'Compare catalog PP dessert and fruit buckets by model, capacity and dimensions. Send requirements for complementary food packaging to Claropack.',
+    image: scenes[0].image,
+    imageAlt: scenes[0].alt,
   })
 
   return (
@@ -39,13 +66,38 @@ export default function FoodPackaging() {
               <p className="food-kicker">Food packaging sourcing</p>
               <h1>Food Packaging for Desserts, Fruit &amp; Takeout</h1>
               <p>Start with listed bucket models for desserts and fruit, or share your requirements for complementary food packaging.</p>
-              <a className="btn btn-primary" href="#bucket-catalog">Compare bucket models</a>
+              <div className="hero-ctas">
+                <a className="btn btn-primary" href="#bucket-catalog">Compare bucket models</a>
+                <Link className="btn btn-outline" to="/products/">Browse cups and lids</Link>
+              </div>
             </div>
             <aside className="food-hero-note">
-              <strong>For cup sourcing</strong>
-              <p>Explore the wider range of plastic cups, lids and sealing films.</p>
-              <Link to="/products/">Browse products →</Link>
+              <img src="/assets/scenes/fruit-desserts.webp" alt="Fruit, pearls and toppings served in clear dessert cups" width="1024" height="1024" />
+              <strong>Serving fruit or desserts?</strong>
+              <p>Measure a finished portion with toppings and leave room for the lid.</p>
+              <Link to="/blog/pet-dessert-cups-sourcing-guide/">Check portion size →</Link>
             </aside>
+          </div>
+        </div>
+      </section>
+
+      <section className="section food-scenes">
+        <div className="container">
+          <div className="food-section-heading">
+            <div><p className="food-kicker">Packaging examples</p><h2>Choose a packaging format</h2></div>
+            <p>Images illustrate packaging formats. Confirm availability, materials and specifications for your order.</p>
+          </div>
+          <div className="food-scene-grid">
+            {scenes.map(scene => (
+              <article className="food-scene" key={scene.item} id={scene.item}>
+                <img src={scene.image} alt={scene.alt} width="1024" height="1024" loading="lazy" decoding="async" />
+                <div className="food-scene-body">
+                  <h3>{scene.title}</h3>
+                  <p>{scene.detail}</p>
+                  <Link className="food-select" to={foodInquiry(scene.item)}>Ask about {scene.title.toLowerCase()} →</Link>
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>

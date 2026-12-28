@@ -1,1 +1,17 @@
 # Pages serves pre-rendered routes and uses 404.html for unmatched paths.
+
+# Keep indexed photo URLs working after retiring branded images.
+/assets/images/hero-banner.jpg /assets/scenes/iced-lattes-plain.webp 301
+/assets/images/hero-banner.webp /assets/scenes/iced-lattes-plain.webp 301
+/assets/images/prod-lids.jpg /assets/scenes/lid-range.webp 301
+/assets/images/prod-lids.webp /assets/scenes/lid-range.webp 301
+/assets/images/prod-paper.jpg /assets/scenes/paper-plain.webp 301
+/assets/images/prod-paper.webp /assets/scenes/paper-plain.webp 301
+/assets/images/prod-pet.jpg /assets/scenes/pet-range.webp 301
+/assets/images/prod-pet.webp /assets/scenes/pet-range.webp 301
+/assets/images/prod-pla.jpg /assets/scenes/sustainability.webp 301
+/assets/images/prod-pla.webp /assets/scenes/sustainability.webp 301
+/assets/images/prod-pp-frosted.jpg /assets/scenes/pp-range.webp 301
+/assets/images/prod-pp-frosted.webp /assets/scenes/pp-range.webp 301
+/assets/images/prod-pp-hard.jpg /assets/scenes/pp-range.webp 301
+/assets/images/prod-pp-hard.webp /assets/scenes/pp-range.webp 301

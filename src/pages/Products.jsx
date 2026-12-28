@@ -1,30 +1,31 @@
 import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useSEO, useJsonLd } from '../seo.jsx'
-import { fallbackImages, getImage } from '../data/verifiedImages.js'
+import { fallbackImages, imageAltFor } from '../data/verifiedImages.js'
+import ModelSummary from './ModelSummary.jsx'
 import { categories, lidClosure } from '../data/categories.jsx'
 import { CupPlanner } from './CupPlanner.jsx'
 import { reviewRim } from '../data/cartons.js'
 import './catalog.css'
 
 const lines = [
-  ['PET Cold Cups', 'pet-cold-cups', 'pet', fallbackImages.pet],
-  ['Injection PP Cups', 'injection-pp-cups', 'pp', fallbackImages.pp],
-  ['Lids & Films', 'lids-sealing-films', 'lids', fallbackImages.lids],
-  ['Paper & PLA Cups', 'paper-pla-cups', 'paper', fallbackImages.paper],
+  ['PET Cold Cups', 'pet-cold-cups', 'pet'],
+  ['Injection PP Cups', 'injection-pp-cups', 'pp'],
+  ['Lids & Films', 'lids-sealing-films', 'lids'],
+  ['Paper & PLA Cups', 'paper-pla-cups', 'paper'],
 ]
 
 export default function Products() {
   const [active, setActive] = useState(0)
-  const [label, slug, category, fallback] = lines[active]
+  const [label, slug, category] = lines[active]
   const data = categories[slug]
   const isCup = category === 'pet' || category === 'pp'
   const inquiry = model => '/contact/?' + new URLSearchParams({
     ...(category === 'lids' && model ? { category: 'lids', closure: lidClosure(model) } : isCup && model ? { model } : { category }), from: 'products',
   }).toString()
-  const imgIdx = data.specs.head.indexOf('Img')
   useJsonLd({'@context':'https://schema.org','@type':'CollectionPage',name:'Plastic cups, lids and food packaging',url:'https://claropack.com/products/'})
   useSEO({
+    image: fallbackImages.pet, imageAlt: imageAltFor(fallbackImages.pet),
     title: 'Wholesale Plastic Cups, Lids & Food Packaging | Claropack',
     description: 'Compare 96 PET and PP cup models, calculate cartons for a bulk order and download the cup size chart. Request lids, sealing films and food packaging.',
   })
@@ -58,12 +59,9 @@ export default function Products() {
         </div>
         <div className="prod-grid">
           {data.specs.rows.map(row => <div className="prod-card" data-component="product-item" key={row[0]}>
-            <div className="prod-art"><img src={getImage(imgIdx >= 0 ? row[imgIdx] : data.img, fallback)} alt={`${row[0]} catalog product`} width="800" height="800" loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'contain' }} /></div>
             <div className="prod-body">
-              <h3>{row[0]}</h3>
-              <div className="spec-tags">{data.specs.head.slice(1, 3).map((h, i) => <span className="spec-tag" key={h}>{h}: {row[i + 1]}</span>)}</div>
+              <ModelSummary row={row} headings={data.specs.head} isCup={isCup}/>
               {isCup && reviewRim(row) && <p className="rim-note">{reviewRim(row)}</p>}
-              <p className="prod-moq">Series image. Confirm MOQ and print options for this item.</p>
               <Link to={inquiry(row[0])} className="btn btn-primary">Request Quote</Link>
             </div>
           </div>)}
