@@ -3,6 +3,7 @@ const conditions = ['FDA food types and conditions of use', 'https://www.fda.gov
 const collection = ['US EPA guidance on plastic recycling and composting', 'https://www.epa.gov/trash-free-waters/frequently-asked-questions-about-plastic-recycling-and-composting']
 const byline = { author:'Claropack', date:'2026-12-28' }
 export const mlPerOz = 29.57353
+export const closureChoices = ['Flat lid','Dome lid','Strawless lid','Sealing film','Help me match a closure']
 const sizes = [8,10,12,14,16,18,20,22,24,30,32]
 export const buyerGuides = {
   'plastic-cup-oz-to-ml-chart': {
@@ -14,13 +15,15 @@ export const buyerGuides = {
     intro:'Multiply US fluid ounces by 29.57353 to get milliliters. A 20 fl oz drink takes up about 591 mL, leaving less than 9 mL in a cup listed at 600 mL. That small margin matters when you add ice or close the lid.',
     sources:[units],
     content:[
-      {h2:'US fluid ounces to milliliters for takeaway cups',body:'Use the finished serving volume, including anything that displaces liquid. These values use US fluid ounces, rounded to the nearest milliliter. Weight ounces and imperial fluid ounces use different conversions.',
+      {h2:'Drinking cup sizes chart for 8 to 32 US fl oz',body:'Use the finished serving volume, including anything that displaces liquid. These values use US fluid ounces, rounded to the nearest milliliter. Weight ounces and imperial fluid ounces use different conversions.',
        table:{head:['US fl oz','Approx. mL','US measuring cups (8 fl oz)'],rows:sizes.map(n=>[String(n),String(Math.round(n*mlPerOz)),String(n/8)])}},
       {h2:'Why a 24 oz serving can overflow a 700 mL cup',body:'A full 24 US fl oz serving is about 710 mL. That already exceeds a 700 mL listing before you allow room at the rim. For a recipe that occupies 710 mL and needs 25 mL of space, look for at least 735 mL on paper. The 95-750 Flat-Bottom PP is a 750 mL candidate to test.'},
       {h2:'Choosing a 500 mL cup for a 16 oz menu',body:'A 16 US fl oz serving occupies about 473.2 mL. With 20 mL of clear space, the total is about 493.2 mL. Round up to 494 mL for the initial screen. Two 95 mm options meet that initial screen. The 95-500 PET is 126 mm tall and the 95-500 U PP is 112 mm tall. Check dispenser clearance and try the closure on each cup.'},
       {h2:'Measure a real serving before a bulk order',body:'Make one drink with the usual ice scoop and toppings. Mark the level on a sample cup, empty it, then measure how much water reaches that mark. Repeat with the largest topping portion. Check whether the lid intrudes into the cup and whether the film area stays dry. Use the larger measured volume in your sample brief.'}
     ],
     faqs:[
+      {q:'What size cup should I order for a 20 oz drink?',a:'A 20 US fl oz serving takes about 591.5 mL. For 20 mL of headspace, start at 612 mL. A 600 mL cup falls short of that target. Test the next size with your actual lid or film.'},
+      {q:'Does a 12 oz cup size tell me which lid to order?',a:'No. The volume describes the serving. For a lid match, send the cup model, outside rim diameter and a photo of the rim profile. Ask for the cup and lid together to check the fit.'},
       {q:'How many ounces is a 500 mL cup?',a:'500 mL is about 16.91 US fl oz. Usable volume depends on the fill line and the space left for the closure.'},
       {q:'Is a 700 mL cup 22 oz or 24 oz?',a:'700 mL is about 23.67 US fl oz. A 22 fl oz serving uses about 651 mL. A full 24 fl oz serving needs about 710 mL.'},
       {q:'Does a 12 oz serving fit a 360 mL cup?',a:'12 US fl oz is about 355 mL. That leaves only about 5 mL on paper. Try the finished recipe with a lid before choosing the size.'}

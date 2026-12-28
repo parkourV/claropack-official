@@ -2,6 +2,7 @@ import React, { useEffect, useState, useRef } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useSEO, useJsonLd } from '../seo.jsx'
 import { categories } from '../data/categories.jsx'
+import { closureChoices } from '../data/buyerGuides.js'
 import { posts } from '../data/posts.jsx'
 import { reviewRim, orderSize, cartonPlan } from '../data/cartons.js'
 import './quote.css'
@@ -41,7 +42,9 @@ function defaults(search) {
   } else if (from==='pet-vs-pla-cold-cups') {
     brief='Please compare PET and PLA cold cups with matching lids.'
   }
-  return {model,code,item,from,kind,print,planner,brief,quantity:qty ? String(qty) : ''}
+  const requested=params.get('closure')
+  const closure=from==='plastic-cup-oz-to-ml-chart' && model && closureChoices.includes(requested) ? requested : ''
+  return {model,code,item,from,kind,print,planner,brief,closure,quantity:qty ? String(qty) : ''}
 }
 
 export default function Contact() {
@@ -76,7 +79,7 @@ function QuoteForm({preset}) {
   const plan=model && cartonPlan(values.quantity,model.pack)
   const packing=plan ? 'Full-carton estimate: '+plan.cartons.toLocaleString('en-US')+' × '+model.pack+' ('+plan.extra.toLocaleString('en-US')+' extra). Confirm before ordering.' : ''
   const via=preset.planner ? 'Via cup carton calculator' : ''
-  const [closure,setClosure]=useState('')
+  const [closure,setClosure]=useState(()=>preset.closure)
   const closureLine=['pet','pp','lids'].includes(code) && closure ? 'Closure: '+closure : ''
   const subject=kind+' • '+(model?.name||item||lines[code])
   const message=[model?.details||item||lines[code],via,packing,closureLine,printLine,values.message.trim(), 'Source: '+preset.from].filter(Boolean).join('\n')
@@ -151,7 +154,7 @@ function QuoteForm({preset}) {
           {['pet','pp','lids'].includes(code) && <label className="form-field">Lid or sealing film (optional)
             <select name="closure" value={closure} onChange={e=>{setClosure(e.target.value);setNote('')}}>
               <option value="">Select if needed</option>
-              {['Flat lid','Dome lid','Strawless lid','Sealing film','Help me match a closure'].map(c=><option key={c}>{c}</option>)}
+              {closureChoices.map(c=><option key={c}>{c}</option>)}
             </select></label>}
           <label className="form-field">What should we quote?{!model && !item && !directOnly ? ' *' : ''}
             <textarea name="message" rows="3" maxLength="1000" required={!model && !item && !directOnly} value={values.message} onChange={change} placeholder={code==='food'?'Food type, portion size, closure and other items…':'Size, lid or film, logo printing and any other packaging…'}/></label>
