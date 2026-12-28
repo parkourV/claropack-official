@@ -4,10 +4,18 @@ import { useSEO, useJsonLd } from '../seo.jsx'
 import { posts } from '../data/posts.jsx'
 import { getBlogImage } from '../data/verifiedImages.js'
 import { CupPlanner } from './CupPlanner.jsx'
+import CapacityFinder from './CapacityFinder.jsx'
 import './guide-quote.css'
+import './buyer-guides.css'
 
 const plannerGuides = new Set(['bubble-tea-cup-sizes-guide','pet-vs-pp-cups','pet-cup-capacity-carton-planning-guide','us-standard-98mm-pet-cups-guide','cup-moq-small-order-guide'])
 const sampleOptions = {
+  '82mm-square-pp-cup-size-chart': [{label:'520 mL square',model:'82-520 Square PP'},{label:'700 mL square',model:'82-700 Square PP'}],
+  '92mm-square-injection-pp-cups-selection-guide': [{label:'500 mL square',model:'92-500 Square PP'},{label:'760 mL square',model:'92-760 Square PP'},{label:'960 mL square',model:'92-960 Square PP'}],
+  'pet-dessert-cups-sourcing-guide': [{label:'400 mL dessert bucket',model:'400 Dessert Bucket PP'},{label:'500 mL fruit bucket',model:'109-500 Fruit Bucket PP'}],
+  '74mm-pet-dessert-cups-sourcing-guide': [{label:'Check the 74-7401 reference',category:'pet'}],
+  'pet-vs-pla-cold-cups': [{label:'Compare PET and PLA samples',category:'mixed'}],
+  'pe-vs-pla-lined-paper-bowls': [{label:'Request bowl samples',item:'bowls'}],
   'bubble-tea-cup-sizes-guide': [
     { label: '95-500 PET', model: '95-500 PET' },
     { label: '95-700 PET', model: '95-700 PET' },
@@ -18,6 +26,8 @@ const sampleOptions = {
 
 function sampleLink(slug, option = {}) {
   const params = new URLSearchParams()
+  if (slug==='74mm-pet-dessert-cups-sourcing-guide') params.set('category','pet')
+  if (option.item || slug==='pe-vs-pla-lined-paper-bowls') params.set('item',option.item || 'bowls')
   if (option.model) params.set('model', option.model)
   if (option.category) params.set('category', option.category)
   params.set('from', slug)
@@ -26,17 +36,20 @@ function sampleLink(slug, option = {}) {
 }
 
 function GuideSamples({ slug }) {
+  if (slug==='plastic-cup-oz-to-ml-chart') return <CapacityFinder />
   const options = sampleOptions[slug] || [{ label: 'Request samples' }]
   return (
     <aside className="guide-samples" aria-label="Request samples">
       <div className="guide-samples__copy">
-        <strong style={{display:'block'}}>Request a matched sample</strong>
+        {slug==='pe-vs-pla-lined-paper-bowls' && <Link className="text-link" to="/food-packaging/#paper-bowls">Paper bowl sourcing →</Link>}
+        {slug==='pet-vs-pla-cold-cups' && <nav className="guide-menu"><Link to="/products/pet-cold-cups/">PET catalog</Link><Link to="/products/paper-pla-cups/">PLA options</Link></nav>}
+        <strong style={{display:'block'}}>{slug==='74mm-pet-dessert-cups-sourcing-guide' ? 'Check current availability' : 'Request a matched sample'}</strong>
         {slug==='cup-lid-compatibility-guide' && <Link className="text-link" style={{display:'block'}} to="/products/lids-sealing-films/#strawless">Check the 90 mm strawless lid listing →</Link>}
         {['bubble-tea-cup-sizes-guide','cup-lid-compatibility-guide','cup-sealing-film-machine-guide','pet-vs-pp-cups'].includes(slug) &&
           <Link className="text-link" to="/bubble-tea-cups/">Compare 95 mm PET and PP cups for bubble tea →</Link>}
         {slug.includes('print') && <Link className="text-link" to="/custom-printed-cups/">Choose a cup and logo print option →</Link>}
         {slug==='us-standard-98mm-pet-cups-guide' && <Link className="text-link" to="/products/pet-cold-cups/#98mm">Compare two 98 mm PET cup heights →</Link>}
-        <p>Share your cup, closure and intended use so we can confirm the specification.</p>
+        <p>{slug==='pe-vs-pla-lined-paper-bowls' ? 'Tell us the recipe, portion, fill temperature and delivery time.' : 'Share your cup, closure and intended use so we can confirm the specification.'}</p>
       </div>
       <div className="guide-samples__links">
         {options.map(option => <Link key={option.label} to={sampleLink(slug, option)} className="btn btn-outline">{option.label}</Link>)}
@@ -46,10 +59,17 @@ function GuideSamples({ slug }) {
 }
 
 const relatedGuides = {
-  'bubble-tea-cup-sizes-guide': ['cup-lid-compatibility-guide', 'pet-cup-size-comparison-78mm-93mm', '95mm-round-injection-pp-cups-selection-guide'],
+  '74mm-pet-dessert-cups-sourcing-guide':['pet-dessert-cups-sourcing-guide','cup-lid-compatibility-guide'],
+  'pet-dessert-cups-sourcing-guide':['74mm-pet-dessert-cups-sourcing-guide','105mm-dessert-bucket-pp-cup-guide','pe-vs-pla-lined-paper-bowls'],
+  'plastic-cup-oz-to-ml-chart':['bubble-tea-cup-sizes-guide','coffee-cup-sizes-guide','pet-cup-capacity-carton-planning-guide'],
+  'pet-vs-pla-cold-cups':['paper-vs-pla-cups-guide','pet-vs-pp-cups','plastic-cup-oz-to-ml-chart'],
+  'pe-vs-pla-lined-paper-bowls':['paper-vs-pla-cups-guide','105mm-dessert-bucket-pp-cup-guide','plastic-cup-oz-to-ml-chart'],
+  'coffee-cup-sizes-guide':['plastic-cup-oz-to-ml-chart','cup-lid-compatibility-guide','custom-printed-cups-guide'],
+  'smoothie-and-slush-cup-sizes-guide':['plastic-cup-oz-to-ml-chart','bubble-tea-cup-sizes-guide','cup-lid-compatibility-guide'],
+  'bubble-tea-cup-sizes-guide': ['cup-lid-compatibility-guide', 'plastic-cup-oz-to-ml-chart', '95mm-round-injection-pp-cups-selection-guide'],
   'cup-lid-compatibility-guide': ['90mm-injection-lid-selection-guide', 'strawless-sipper-lids-guide', 'cup-sealing-film-machine-guide'],
-  'paper-vs-pla-cups-guide': ['paper-cup-wall-types-guide', 'sustainable-cup-sourcing-guide', 'hot-drink-cup-selection-guide'],
-  'pet-vs-pp-cups': ['95mm-pet-pp-menu-planning-guide', 'injection-pp-cup-model-weight-guide', 'pet-cup-weight-cost-guide'],
+  'paper-vs-pla-cups-guide': ['paper-cup-wall-types-guide','pe-vs-pla-lined-paper-bowls','pet-vs-pla-cold-cups'],
+  'pet-vs-pp-cups': ['95mm-pet-pp-menu-planning-guide','pet-vs-pla-cold-cups', 'pet-cup-weight-cost-guide'],
   '108mm-1000ml-injection-pp-cup-guide': ['119mm-pp-cup-size-chart-700ml-1000ml', '90mm-flat-bottom-injection-pp-cup-size-chart', 'injection-pp-cup-model-weight-guide'],
   '85mm-anti-scald-screw-lid-pp-cup-chart': ['108mm-1000ml-injection-pp-cup-guide', 'cup-lid-compatibility-guide', 'hot-drink-cup-selection-guide'],
   '109mm-pp-fruit-bucket-torch-cup-size-chart': ['119mm-pp-cup-size-chart-700ml-1000ml', '108mm-1000ml-injection-pp-cup-guide', 'injection-pp-cup-model-weight-guide'],
@@ -78,6 +98,7 @@ export default function BlogPost() {
         {
           '@type': 'Article',
           headline: post.title,
+          ...(post.sources && {citation:post.sources.map(([,url])=>url)}),
           description: post.description,
           image: getBlogImage(slug, post.img).startsWith('http') ? getBlogImage(slug, post.img) : `https://claropack.com${getBlogImage(slug, post.img)}`,
           datePublished: post.date,
@@ -126,13 +147,14 @@ export default function BlogPost() {
           </nav>
           <div style={{ fontSize: '0.9rem', color: '#64748B', marginBottom: 12 }}>{`${post.date} • By ${post.author}`}</div>
           <h1 style={{ maxWidth: 800 }}>{post.title}</h1>
+          {post.intro && <p className="buyer-copy">{post.intro}</p>}
           {plannerGuides.has(slug) && <a href="#carton-planner" className="text-link">Compare cup models and calculate cartons ↓</a>}
         </div>
       </section>
 
-      <article className="section">
+      <article className={post.intro ? 'section buyer-guide' : 'section'}>
         <div className="container" style={{ maxWidth: 800 }}>
-          <img src={getBlogImage(slug, post.img)} alt={post.title} width="800" height="450" style={{ width: '100%', height: 'auto', aspectRatio: '16 / 9', objectFit: 'cover', borderRadius: '12px', marginBottom: 40 }} />
+          {!post.intro && <img src={getBlogImage(slug, post.img)} alt={post.title} width="800" height="450" style={{ width: '100%', height: 'auto', aspectRatio: '16 / 9', objectFit: 'cover', borderRadius: '12px', marginBottom: 40 }} />}
           
           {post.quickFacts && (
             <div className="quick-facts" style={{ marginBottom: 40, padding: '24px', background: '#F0F9FF', borderRadius: '12px', border: '1px solid #BAE6FD' }}>
@@ -168,7 +190,8 @@ export default function BlogPost() {
                     </table>
                   </div>
                 )}
-                {block.table && sampleOptions[slug] && i === post.content.findIndex(item => item.table) && <GuideSamples slug={slug} />}
+                {block.table && slug==='bubble-tea-cup-sizes-guide' && <Link className="text-link" to="/blog/plastic-cup-oz-to-ml-chart/#cup-finder">Convert another size and find a sample →</Link>}
+                {block.table && (sampleOptions[slug] || slug==='plastic-cup-oz-to-ml-chart') && i === post.content.findIndex(item => item.table) && <GuideSamples slug={slug} />}
               </div>
             ))}
           </div>
@@ -184,9 +207,10 @@ export default function BlogPost() {
             ))}
           </div>
 
-          {!sampleOptions[slug] && <GuideSamples slug={slug} />}
+          {post.sources && <aside className="guide-sources"><strong>References</strong>{post.sources.map(([label,url])=><a key={url} href={url}>{label}</a>)}</aside>}
+          {!sampleOptions[slug] && slug!=='plastic-cup-oz-to-ml-chart' && <GuideSamples slug={slug} />}
 
-          <aside style={{ marginTop: 40, padding: '28px', background: '#F8FAFC', borderRadius: '12px', border: '1px solid #E2E8F0' }}>
+          {slug!=='pe-vs-pla-lined-paper-bowls' && <aside style={{ marginTop: 40, padding: '28px', background: '#F8FAFC', borderRadius: '12px', border: '1px solid #E2E8F0' }}>
             <h3 style={{ marginBottom: 14 }}>Related product specifications</h3>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
               <Link to="/products/pet-cold-cups/" className="btn btn-outline">PET Cold Cups</Link>
@@ -195,7 +219,7 @@ export default function BlogPost() {
               <Link to="/products/paper-pla-cups/" className="btn btn-outline">Paper &amp; PLA Cups</Link>
               <Link to="/food-packaging/" className="btn btn-outline">Food Packaging</Link>
             </div>
-          </aside>
+          </aside>}
 
           <aside style={{ marginTop: 24, padding: '28px', borderTop: '1px solid #E2E8F0' }}>
             <h3 style={{ marginBottom: 14 }}>Continue reading</h3>
@@ -217,7 +241,7 @@ export default function BlogPost() {
             </div>
           </div>
 
-          <div style={{ marginTop: 60, display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid #E2E8F0', paddingTop: 30 }}>
+          <div style={{ marginTop: 60, display: 'flex', flexWrap:'wrap', gap:14, justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid #E2E8F0', paddingTop: 30 }}>
             <Link to="/blog/" className="text-link">← Back to all guides</Link>
             <div style={{ display: 'flex', gap: 12 }}>
                <Link to={sampleLink(slug)} className="btn btn-primary">Request samples</Link>
@@ -230,7 +254,7 @@ export default function BlogPost() {
         <div className="container">
           <h2>Planning a packaging order?</h2>
           <p>Send your target quantity and destination for a model-specific quote.</p>
-          <Link to={'/contact/?from='+slug} className="btn btn-primary">Request a Custom Quote</Link>
+          <Link to={'/contact/?from='+slug+(slug==='pe-vs-pla-lined-paper-bowls'?'&item=bowls':'')} className="btn btn-primary">Request a Custom Quote</Link>
         </div>
       </section>
     </>

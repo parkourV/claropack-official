@@ -178,7 +178,7 @@ export const categories = {
     name: 'Paper & PLA Cups',
     h1: 'Paper Cups & PLA Cold Cup Options',
     title: 'Paper Cups & PLA Cold Cups for Takeout | Claropack',
-    description: 'Explore paper and PLA packaging options. Confirm the exact material, coating, capacity and destination-market documents before ordering or making a sustainability claim.',
+    description: 'Compare paper cups and clear PLA cold cups. Ask about lining, capacity, lids, printing and documents for your destination market.',
     img: null,
     intro: 'Tell us your serving temperature, cup size and preferred lid. We can review paper wall options and PLA cold cup requirements for your menu.',
     whyTitle: 'Choosing a Wall, Coating and Lid',

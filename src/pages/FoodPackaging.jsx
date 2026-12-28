@@ -55,7 +55,7 @@ export default function FoodPackaging() {
           <div className="food-section-heading">
             <div>
               <p className="food-kicker">Catalog models</p>
-              <h2>Compare PP bucket specifications</h2>
+              <h2>Compare PP bucket specifications</h2><Link to="/blog/pet-dessert-cups-sourcing-guide/" className="food-select">How to size a dessert portion →</Link>
             </div>
             <p>Listed dimensions and carton quantities are a starting point. Request a final drawing and confirm the closure for your selected model.</p>
           </div>
@@ -106,7 +106,7 @@ export default function FoodPackaging() {
       </section>
       <section className="section alt" id="paper-bowls">
         <div className="container food-guide">
-          <div><p className="food-kicker">Paper bowl sourcing</p><h2>PE vs PLA lined paper bowls</h2></div>
+          <div><p className="food-kicker">Paper bowl sourcing</p><h2>PE vs PLA lined paper bowls</h2><Link className="food-select" to="/blog/pe-vs-pla-lined-paper-bowls/">See the bowl sample checklist →</Link></div>
           <div className="food-guide-items">
             <div><h3>Which lining should I request?</h3><p>PE means polyethylene. PLA means polylactic acid. Specify the lining your buyer requires, or request a comparison for the same bowl volume, paper weight and lid. Confirm availability for each combination.</p></div>
             <div><h3>What should I compare?</h3><p>For a soup order, share the filling temperature and delivery time. For a salad, describe the dressing and chilled storage time. Request documentation for that use and test the lid and seam with your recipe.</p></div>

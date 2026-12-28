@@ -12,6 +12,9 @@ Claropack supplies PET cold cups, injection-molded PP cups and packaging for bev
 - [Paper and PLA cups](https://claropack.com/products/paper-pla-cups/)
 
 ## Selection
+- [US fluid ounce chart and plastic cup finder](https://claropack.com/blog/plastic-cup-oz-to-ml-chart/)
+- [PET vs PLA cold cup selection](https://claropack.com/blog/pet-vs-pla-cold-cups/)
+- [PE vs PLA paper bowl trials](https://claropack.com/blog/pe-vs-pla-lined-paper-bowls/)
 - [Compare 96 cups and estimate cartons](https://claropack.com/products/#carton-planner)
 - [Cup specifications CSV](https://claropack.com/claropack-cup-specs.csv) includes drawing checks. A catalog rim label does not guarantee closure fit. Confirm drawings for the 92 mm PET series and 109-1000 Torch PP.
 - [Bubble tea size guide](https://claropack.com/blog/bubble-tea-cup-sizes-guide/)

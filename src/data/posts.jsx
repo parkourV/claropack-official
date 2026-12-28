@@ -1,4 +1,18 @@
+import { categories } from './categories.jsx'
+const ppSelection = categories['injection-pp-cups'].specs.rows.filter(row=>['92 mm','95 mm'].includes(row[1]))
+const ppSpecs = ppSelection.map(([model,rim,capacity,dimensions,weight])=>{
+  const [,height,base] = dimensions.split(' × ')
+  return [model,rim,capacity,height+' mm',base,weight]
+})
+const squareSpecs = ppSpecs.filter(row=>row[1]==='92 mm')
+const processSpecs = [
+  ...categories['pet-cold-cups'].specs.rows.filter(row=>['95-500 PET','95-700 PET'].includes(row[0])),
+  ...ppSelection
+].map(([model,rim,capacity,,weight])=>[model.includes('PET')?'Thermoformed PET':'Injection PP',model,rim,capacity,weight])
+import { buyerGuides } from './buyerGuides.js'
+
 export const posts = {
+  ...buyerGuides,
   'pet-vs-pp-cups': {
     title: 'PET Cup vs Regular Cup: PET vs PP Comparison Guide',
     description: 'Compare PET and PP cups for cold drinks. Check the 95 mm, 500 ml examples side by side for height, weight, carton quantity and lid fit.',
@@ -230,6 +244,7 @@ export const posts = {
     title: 'Cup Sealing Film & Machine Guide: PET vs PP',
     description: 'Choose cup sealing film for PET and PP cups. Compare material matching, 90/95/98mm caliber checks, round or square formats and custom film questions.',
     date: '2026-08-18',
+    dateModified: '2026-12-28',
     author: 'Claropack Technical Team',
     img: '/assets/images/prod-lids.webp',
     excerpt: 'Leaky seals and jammed machines usually trace back to the wrong film. This guide explains how to match PP or PET sealing film to your cup caliber and cup shape, and how custom-printed film reinforces your brand.',
@@ -266,7 +281,7 @@ export const posts = {
       {
         type: 'text',
         h2: 'Round vs Square Cups: A Sealing Difference to Plan For',
-        body: 'Round cups (90/95mm) seal with standard round cup-sealing machines. Our 92mm square series (650ml, 960ml) is a distinctive on-shelf format, but square cups require square-fit sealing rather than a standard round seal head, so confirm your machine supports it before committing to square cups.'
+        body: 'Check the holder, film and sealing tool against the cup drawing. Ask for a trial with your machine model, especially when switching between round cups and square profiles.'
       },
       {
         type: 'text',
@@ -286,48 +301,26 @@ export const posts = {
     date: '2026-08-18',
     author: 'Claropack Sourcing Advisor',
     img: '/assets/images/prod-pla.webp',
-    excerpt: 'Going eco does not mean one-size-fits-all. We compare paper cups and clear PLA cold cups across wall construction, coating options and market compliance to help you pick the right eco line.',
-    quickFacts: [
-      { label: 'Paper Cup Range', value: '2-32 oz, single/double/ripple wall' },
-      { label: 'Paper Coating', value: 'PE or PLA / water-based' },
-      { label: 'PLA Cold Cups', value: '12-24 oz clear, cold only' },
-      { label: 'Best Use', value: 'Paper: hot; PLA: cold, compostable' }
+    dateModified:'2026-12-28',
+    excerpt:'Compare a lined paper cup with a clear PLA cold cup, then check print area, lid fit and the collection route for each option.',
+    quickFacts:[
+      {label:'Paper cup',value:'Check board, lining and wall construction'},
+      {label:'Clear PLA cup',value:'Cold drink applications'},
+      {label:'Closure',value:'Test each lid separately'}
     ],
-    content: [
-      {
-        type: 'text',
-        h2: 'Two Different Eco Paths',
-        body: 'As more markets introduce plastic-reduction or compostable requirements, brands look for greener service ware. Paper cups and clear PLA cold cups solve different needs: paper handles hot drinks with an insulating wall, while clear PLA gives PET-like transparency for cold drinks using an industrially-compostable material.'
-      },
-      {
-        type: 'comparison',
-        h2: 'Paper vs PLA: Specification Comparison',
-        body: 'This comparison uses our standard paper and PLA cup lines.',
-        table: {
-          head: ['Series', 'Capacity', 'Wall / Material', 'Coating', 'Use'],
-          rows: [
-            ['Single wall paper', '2-32 oz', 'Single', 'PE / PLA', 'Hot & cold'],
-            ['Double wall paper', '8-20 oz', 'Double', 'PE / PLA', 'Hot, insulated'],
-            ['Ripple wall paper', '4-20 oz', 'Ripple', 'PE', 'Hot, premium grip'],
-            ['PLA cold cup', '12-24 oz', 'Clear PLA', '—', 'Cold only, compostable']
-          ]
-        }
-      },
-      {
-        type: 'text',
-        h2: 'Choosing the Right Coating',
-        body: 'PE coating is the cost-effective standard for paper cups. PLA or water-based coating suits markets with plastic-reduction regulations. Because end-of-life rules differ by destination, we advise selecting the coating per target market rather than applying one coating everywhere.'
-      },
-      {
-        type: 'text',
-        h2: 'Compliance Realities to Keep in Mind',
-        body: 'PLA cups are industrially compostable where composting facilities exist (under EN 13432 conditions). They are not suitable for hot drinks above 40°C, and real-world end-of-life outcomes vary by market. Treat compostability as a market-specific claim and confirm local acceptance before promoting it on packaging.'
-      }
+    content:[
+      {h2:'Which part of the cup is PLA?',body:'A beverage buyer asking for a PLA cup may mean a paper cup with a PLA barrier or a clear cup made from PLA. Specify the body and liner separately so the quotes describe the same product.'},
+      {h2:'Compare the cup you would put on the counter',table:{head:['Application','First sample to request','Checks'],rows:[
+        ['Takeaway coffee','Paper cup rated for your drink','Lining, grip, seam and lid retention'],
+        ['Iced tea with visible layers','Clear PLA cold cup','Fill line, condensation and lid fit'],
+        ['Branded cold drink','Printed paper or clear cup','Color against the drink, printable area and setup charge']
+      ]}},
+      {h2:'How to compare the price of a serving',body:'Price the lid, sleeve if required, cup, shipping and artwork setup together. Divide by the number of complete servings. A quote for 10,000 cups with only 8,000 lids covers 8,000 lidded drinks until you buy the balance.'},
+      {h2:'Verify collection and use',body:'Ask for documentation for the final cup, liner, ink and lid. Check the accepted products with the local collection program before you promise a disposal route. Confirm the intended temperature and holding time with the supplier.'}
     ],
-    faqs: [
-      { q: 'Are PLA cups really compostable?', a: 'PLA cups are industrially compostable where composting facilities exist (EN 13432 conditions). They are not suitable for hot drinks above 40°C, and end-of-life outcomes vary by market.' },
-      { q: 'Which is better for hot drinks, paper or PLA?', a: 'Paper cups with a suitable coating handle hot drinks; PLA cold cups are cold-only. For hot service choose double-wall paper for insulation.' },
-      { q: 'What coating should I choose for paper cups?', a: 'PE coating is the cost-effective standard. PLA or water-based coating suits plastic-reduction markets. We advise per destination market.' }
+    faqs:[
+      {q:'Are all PLA cups suitable for home composting?',a:'No. Check the product-specific evidence and the type of collection and processing available.'},
+      {q:'Can I order the same lid for both materials?',a:'Request the rim drawings and lid codes. Try each pairing with a filled sample before ordering.'}
     ]
   },
   'cup-caliber-standardization-guide': {
@@ -384,12 +377,13 @@ export const posts = {
     title: 'Square Injection PP Cups: 92mm Branding Guide',
     description: 'See how 92mm square injection PP cups differ from round formats. Compare catalog specifications, finishes and branding questions before ordering.',
     date: '2026-08-18',
+    dateModified: '2026-12-28',
     author: 'Claropack Experts',
     img: 'https://s.alicdn.com/@sc04/kf/H65d52da855444a21bcf176295e5ef55ay/-10oz-12oz-14oz-16oz-20oz-22oz.jpg',
     excerpt: 'When every boba shop uses round cups, a square cup stops the scroll. We look at the 92mm square injection PP series and how its shape and finishes create brand differentiation.',
     quickFacts: [
       { label: 'Caliber', value: '92 mm square' },
-      { label: 'Capacities', value: '650 ml, 960 ml' },
+      { label: 'Listed sizes', value: '500, 760 and 960 mL plus a model awaiting confirmation' },
       { label: 'Finishes', value: 'Clear or frosted' },
       { label: 'Material', value: 'Injection-molded PP' }
     ],
@@ -406,8 +400,7 @@ export const posts = {
         table: {
           head: ['Model', 'Caliber', 'Capacity', 'Height', 'Base', 'Weight'],
           rows: [
-            ['PP-92 Square', '92 mm', '650 ml', '140 mm', '65 mm', '28 g'],
-            ['PP-92 Square', '92 mm', '960 ml', '200 mm', '65 mm', '35 g']
+            ...squareSpecs
           ]
         }
       },
@@ -423,7 +416,7 @@ export const posts = {
       }
     ],
     faqs: [
-      { q: 'What capacities does the square cup come in?', a: 'Our 92mm square injection PP series runs 650ml and 960ml, in both clear and frosted finishes.' },
+      { q: 'What capacities does the square cup come in?', a: 'For the 92 mm series, the catalog lists 500, 760 and 960 mL. Ask the factory to confirm the capacity of 92-650 Square PP.' },
       { q: 'Do square cups work with standard sealing machines?', a: 'Square cups use square-fit sealing rather than a standard round seal head. Confirm your machine supports square-fit sealing before ordering.' },
       { q: 'Can I get a custom square cup shape or logo?', a: 'Yes. We support custom injection molds for exclusive shapes and embossed logos. Contact us with your design to discuss mold requirements.' }
     ]
@@ -485,13 +478,14 @@ export const posts = {
     title: 'Injection PP Cup Model and Weight Guide: 500ml to 960ml Selection',
     description: 'Compare verified injection PP cup models by caliber, capacity, height, base and weight. A practical guide for choosing round, U-shape and square formats.',
     date: '2026-08-25',
+    dateModified: '2026-12-28',
     author: 'Claropack Technical Team',
     img: '/assets/images/prod-pp-hard.webp',
     excerpt: 'Injection PP cups vary by format as well as capacity. Compare the listed 95mm round and U-shape models with the 92mm square series before choosing a cup for hot or cold service.',
     quickFacts: [
       { label: 'Listed Calibers', value: '92 mm square and 95 mm round/U-shape' },
       { label: 'Listed Capacities', value: '500 ml to 960 ml' },
-      { label: 'Listed Weight', value: '14 g to 35 g' },
+      { label: 'Listed weight in this selection', value: '14.5 g to 41.5 g' },
       { label: 'Formats', value: 'Round, U-shape and square' }
     ],
     content: [
@@ -507,13 +501,7 @@ export const posts = {
         table: {
           head: ['Model', 'Caliber', 'Capacity', 'Height', 'Base', 'Weight'],
           rows: [
-            ['PP-95U', '95 mm', '500 ml (U)', '112 mm', '70 mm', '14.5 g'],
-            ['PP-95U', '95 mm', '700 ml (U)', '155 mm', '70 mm', '21 g'],
-            ['PP-95', '95 mm', '500 ml', '120 mm', '58 mm', '14 g'],
-            ['PP-95', '95 mm', '650 ml', '151 mm', '60 mm', '18 g'],
-            ['PP-95', '95 mm', '750 ml', '161 mm', '64 mm', '22 g'],
-            ['PP-92 Square', '92 mm', '650 ml', '140 mm', '65 mm', '28 g'],
-            ['PP-92 Square', '92 mm', '960 ml', '200 mm', '65 mm', '35 g']
+            ...ppSpecs
           ]
         }
       },
@@ -529,8 +517,8 @@ export const posts = {
       }
     ],
     faqs: [
-      { q: 'What is the lightest listed injection PP model?', a: 'The listed PP-95 round 500ml model is 14 g, and the listed PP-95U 500ml U-shape model is 14.5 g. Compare the complete format and dimension fields before selecting.' },
-      { q: 'Which listed PP cups use a 92mm square format?', a: 'The PP-92 Square rows are listed at 650ml and 960ml, with 28 g and 35 g weights respectively. Both rows show a 92mm caliber, 65mm base and square format.' },
+      { q: 'How do two 95 mm cups compare at 500 mL?', a: 'The 95-500 Flat-Bottom PP weighs 14.5 g and the 95-500 U PP weighs 15 g. Confirm the specific model and tolerance before estimating a shipment.' },
+      { q: 'Which capacities are confirmed in the 92 mm square table?', a: 'The catalog lists 500, 760 and 960 mL. The 92-650 Square PP model has no confirmed capacity.' },
       { q: 'Is carton quantity available for the PP models?', a: 'Carton quantity is not included in the visible injection PP specification table. Mark it as factory confirmation for the exact model, finish and order configuration.' }
     ]
   },
@@ -736,6 +724,7 @@ export const posts = {
     title: 'Injection Molding vs Thermoforming Cups',
     description: 'Compare injection-molded PP and thermoformed PET cups by wall rigidity, listed weight and intended use, using Claropack catalog specifications.',
     date: '2026-08-28',
+    dateModified: '2026-12-28',
     author: 'Claropack Technical Team',
     img: 'https://sc04.alicdn.com/kf/H5d65f2f3b70e4747885020dbda86e7706/277911013/H5d65f2f3b70e4747885020dbda86e7706.jpg',
     excerpt: 'Two cups can look similar and be made in completely different ways. This guide explains injection molding versus thermoforming and how the process shapes weight, rigidity and cost.',
@@ -758,13 +747,7 @@ export const posts = {
         table: {
           head: ['Process', 'Model', 'Caliber', 'Capacity', 'Weight'],
           rows: [
-            ['Thermoformed PET', '95-9507', '95 mm', '16 oz', '14 g'],
-            ['Thermoformed PET', '95-9508', '95 mm', '22 oz', '16 g'],
-            ['Injection PP', 'PP-95', '95 mm', '500 ml', '14 g'],
-            ['Injection PP', 'PP-95', '95 mm', '650 ml', '18 g'],
-            ['Injection PP', 'PP-95', '95 mm', '750 ml', '22 g'],
-            ['Injection PP', 'PP-92 Sq', '92 mm', '650 ml', '28 g'],
-            ['Injection PP', 'PP-92 Sq', '92 mm', '960 ml', '35 g']
+            ...processSpecs
           ]
         }
       },
@@ -1272,7 +1255,7 @@ export const posts = {
     ]
   },
   'smoothie-and-slush-cup-sizes-guide': {
-    title: 'Smoothie & Slush Cup Sizes: 16oz, 22oz & 32oz in oz and ml',
+    title: 'Smoothie and Slush Cup Sizes in oz and mL',
     description: 'Compare 16oz, 22oz and 32oz smoothie and slush cup sizes in oz and ml. Review clear PET and dome-lid questions for thick or layered drinks.',
     date: '2026-09-06',
     dateModified: '2026-09-06',
@@ -1321,7 +1304,7 @@ export const posts = {
     ]
   },
   'sustainable-cup-sourcing-guide': {
-    title: 'Sustainable Cup Sourcing: PLA, Paper & Recyclable Options Explained',
+    title: 'Sustainable Cup Sourcing for Cafés and Distributors',
     description: 'Compare PLA, paper and recyclable plastic cups. Review certification questions, disposal routes and cost trade-offs before selecting a sustainable packaging line.',
     date: '2026-09-06',
     dateModified: '2026-09-06',
@@ -1480,51 +1463,25 @@ export const posts = {
     ]
   },
   'pet-dessert-cups-sourcing-guide': {
-    title: '74mm PET Dessert Cups: 3oz Sourcing Guide',
-    description: 'Source 74mm PET dessert cups for parfaits, yogurt and samples. Compare the listed 3oz model specifications and confirm lid, packing and commercial details.',
-    date: '2026-09-11',
-    author: 'Claropack Sourcing Advisor',
-    img: '/assets/images/prod-pet.webp',
-    excerpt: 'Miniature packaging needs the same clarity and seal quality as large drinkware. This guide covers the verified 74mm PET dessert cup specs and how to plan lids for parfaits and samples.',
-    quickFacts: [
-      { label: 'Caliber', value: '74 mm' },
-      { label: 'Capacity', value: '3 oz (approx. 90 ml)' },
-      { label: 'Catalog Weight', value: '3.8 g' },
-      { label: 'Carton Quantity', value: '2000 pcs' },
-      { label: 'Material', value: 'High-clarity PET' }
+    title:'PET Dessert Cups for Parfaits, Fruit and Tasting Portions',
+    description:'Choose a takeaway dessert cup by measured portion, topping height and lid profile. Compare small PET cups with larger PP dessert and fruit buckets.',
+    date:'2026-09-11', dateModified:'2026-12-28', author:'Claropack', img:'/assets/images/prod-pet.webp',
+    excerpt:'Test the spoon, topping height and takeaway lid before choosing a cup for a tasting portion, parfait or fruit dessert.',
+    intro:'Choose a dessert cup by the finished portion, including fruit, yogurt and toppings. Check that the spoon reaches the base and that the lid closes without crushing the top layer. Ask for an actual sample before committing to a print run.',
+    content:[
+      {h2:'Which format should you sample?',body:'A tasting portion may need a shallow cup. For layered parfaits, allow room for the top layer, spoon access and a lid. The following are formats to evaluate with your own recipe.',
+        table:{head:['Portion','Starting point','First check'],rows:[
+          ['Tasting sample','Ask about a small PET portion cup','Tray footprint and spoon width'],
+          ['Individual parfait','400 Dessert Bucket PP, 400 mL','Lid clearance above the topping'],
+          ['Cut fruit','109-500 Fruit Bucket PP, 500 mL','Piece size and usable opening'],
+          ['Larger dessert','700 Dessert Bucket PP, 700 mL','Filled height and bag clearance']
+        ]}},
+      {h2:'Portion weight and cup volume are separate measurements',body:'A 250 g dessert can occupy different volumes depending on the recipe. Assemble three portions with the usual scoop. Measure the largest occupied volume and record the width and height of the topping before choosing a sample.'},
+      {h2:'Compare the packaging needed for 2,400 servings',body:'The 400 mL dessert bucket packs 400 pieces per carton, giving six cartons. The 500 mL fruit bucket packs 240 pieces per carton, giving ten. Obtain carton dimensions and lid packs separately before comparing freight.'}
     ],
-    content: [
-      {
-        type: 'text',
-        h2: 'The Role of Miniature Packaging in Food Service',
-        body: '3oz PET dessert cups are the workhorses of the catering and retail food industry. They provide a high-clarity, glass-like presentation for yogurt parfaits, fruit salads, puddings and cold-food samples. Because they are thermoformed from food-grade PET, they maintain maximum visibility while being lightweight and shatterproof for takeaway and display use.'
-      },
-      {
-        type: 'comparison',
-        h2: '74mm PET Dessert Cup Specifications',
-        body: 'The specifications below are for our standard 74mm caliber dessert model, engineered for high-speed filling lines and retail display.',
-        table: {
-          head: ['Model', 'Caliber', 'Capacity', 'Height', 'Weight', 'Carton'],
-          rows: [
-            ['74-7401', '74 mm', '3 oz', '39 mm', '3.8 g', '2000 pcs']
-          ]
-        }
-      },
-      {
-        type: 'text',
-        h2: 'Standardizing Around the 74mm Caliber',
-        body: 'The 74mm rim is the industry standard for small-format cold service. Standardizing on this caliber lets you use one set of flat or dome lids across multiple mini-cup depths if you expand your dessert line. Claropack 74mm cups feature a precision-engineered rim to ensure a "Snap-Lock" fit with matching PET lids, preventing leaks and spills in grab-and-go environments.'
-      },
-      {
-        type: 'text',
-        h2: 'Sourcing Considerations for Dessert Cups',
-        body: 'When sourcing 3oz dessert cups, plan for a higher carton density. The 74-7401 model is packed 2000 pieces per carton, which is double the density of standard 16oz cups. This makes them highly efficient for container loading and storage. For brands that need custom logo printing, the standard 1,000-piece MOQ applies per size, allowing you to launch a branded dessert range with minimal inventory risk.'
-      }
-    ],
-    faqs: [
-      { q: 'Can 74mm dessert cups be custom printed?', a: 'Yes. We offer custom logo printing on the 74mm series starting from 1,000 pieces. Vector artwork is required for the best print quality.' },
-      { q: 'Which lids fit the 3oz dessert cup?', a: 'Match the 74mm caliber with either a flat PET lid for stacking or a dome lid for toppings like whipped cream or granola. Confirm the specific lid model before ordering.' },
-      { q: 'Are these cups suitable for warm desserts?', a: 'These PET models are listed for cold use. For warm desserts, request a model documented for your filling temperature and holding time.' }
+    faqs:[
+      {q:'Should I use a dome lid for granola?',a:'Try the lid on the finished portion and inspect the top layer after takeaway handling. Ask for the drawing and internal clearance of the proposed lid.'},
+      {q:'How do I request a custom dessert cup sample?',a:'Send your measured portion volume, topping height, closure style, number of designs, quantity and delivery destination.'}
     ]
   },
   'u-shape-pet-vs-pp-cups-comparison': {
@@ -1909,7 +1866,7 @@ export const posts = {
       {
         type: 'text',
         h2: 'What to Confirm Before Ordering',
-        body: 'Include the model code, capacity, 78mm caliber, height, base diameter and carton quantity in the inquiry. Printing requirements, artwork tolerances, lid matching and any destination-specific documentation are not specified in the catalog excerpt used for this guide and remainpending factory confirmation.'
+        body: 'Include the model code, capacity, 78mm caliber, height, base diameter and carton quantity in the inquiry. Printing requirements, artwork tolerances, lid matching and any destination-specific documentation are not specified in the catalog excerpt used for this guide and remain pending factory confirmation.'
       }
     ],
     faqs: [
@@ -1962,7 +1919,7 @@ export const posts = {
       {
         type: 'text',
         h2: 'Create a Complete 93mm Inquiry',
-        body: 'Include the model code, 93mm caliber, capacity, height, base, weight and carton quantity in the sourcing request. Printing specifications, artwork tolerances, exact lid model and destination documentation are not included in the category table and remainpending factory confirmation.'
+        body: 'Include the model code, 93mm caliber, capacity, height, base, weight and carton quantity in the sourcing request. Printing specifications, artwork tolerances, exact lid model and destination documentation are not included in the category table and remain pending factory confirmation.'
       }
     ],
     faqs: [
@@ -2017,7 +1974,7 @@ export const posts = {
       {
         type: 'text',
         h2: 'What to Put in the Supplier Request',
-        body: 'State the model code first, then caliber, capacity, height, base, weight and carton quantity. Printing details, final drawings, exact lid fit, production tolerance and destination documentation are not contained in this catalog table and remainpending factory confirmation.'
+        body: 'State the model code first, then caliber, capacity, height, base, weight and carton quantity. Printing details, final drawings, exact lid fit, production tolerance and destination documentation are not contained in this catalog table and remain pending factory confirmation.'
       }
     ],
     faqs: [
@@ -2070,7 +2027,7 @@ export const posts = {
       {
         type: 'text',
         h2: 'What to Confirm Before Ordering',
-        body: 'Include the model code, 95mm caliber, capacity, height, base, weight and carton quantity in the inquiry. Exact lid model, printing specifications, artwork tolerances, production tolerance and destination documentation are not included in the category table and remainpending factory confirmation.'
+        body: 'Include the model code, 95mm caliber, capacity, height, base, weight and carton quantity in the inquiry. Exact lid model, printing specifications, artwork tolerances, production tolerance and destination documentation are not included in the category table and remain pending factory confirmation.'
       }
     ],
     faqs: [
@@ -2125,7 +2082,7 @@ export const posts = {
       {
         type: 'text',
         h2: 'What to Confirm Before a Mixed-Material Order',
-        body: 'State the material, model code, caliber, capacity, height, base and weight for every line item. Exact lid compatibility, sealing-film material, beverage temperature, artwork, production tolerance and destination documentation are not fully specified in the category tables and remainpending factory confirmation.'
+        body: 'State the material, model code, caliber, capacity, height, base and weight for every line item. Exact lid compatibility, sealing-film material, beverage temperature, artwork, production tolerance and destination documentation are not fully specified in the category tables and remain pending factory confirmation.'
       }
     ],
     faqs: [
@@ -2135,64 +2092,38 @@ export const posts = {
     ]
   },
   '74mm-pet-dessert-cups-sourcing-guide': {
-    title: '74mm PET Dessert Cups: 3oz Model Specifications and Shipping Guide',
-    description: 'Compare the 74mm PET 3oz dessert cup model by capacity, height, base diameter, weight and carton quantity using Claropack catalog specifications.',
-    date: '2026-09-21',
-    author: 'Claropack Sourcing Advisor',
-    img: '/assets/blog/pet-cups-cover.png',
-    excerpt: 'The 74mm PET series is specifically designed for small-format desserts and samples. Compare the listed 3oz dimensions and carton density before finalizing a purchase plan.',
-    quickFacts: [
-      { label: 'Listed Model', value: '74-7401' },
-      { label: 'Rim Caliber', value: '74 mm' },
-      { label: 'Listed Capacity', value: '3 oz' },
-      { label: 'Carton Quantity', value: '2,000 pcs (High density)' }
+    title:'74 mm PET Dessert Cup 74-7401: 3 oz Drawing Checks',
+    description:'Check the historical 74-7401 PET tasting cup reference and the dimensions, lid code and packing details to reconfirm before a repeat order.',
+    date:'2026-09-21', dateModified:'2026-12-28', author:'Claropack', img:'/assets/blog/pet-cups-cover.png',
+    excerpt:'Reordering a small 3 oz cup? Compare the 74-7401 reference with an approved sample and request the current rim drawing.',
+    intro:'74-7401 appears in an earlier Claropack specification. It is absent from the current PET comparison table. Use the reference below to identify a past order and ask the factory to confirm availability, dimensions and carton packing.',
+    content:[
+      {h2:'Previous 74-7401 reference',table:{head:['Specification','Earlier listing','Reconfirm'],rows:[
+        ['Rim and volume','74 mm, 3 US fl oz','Outer diameter, rim profile and fill line'],
+        ['Height and base','39 mm high, 52 mm base','Check against your tray or holder'],
+        ['Weight and carton','3.8 g, 2,000 pieces','Current tolerance, pack and box dimensions']
+      ]}},
+      {h2:'Matching an existing lid',body:'Send the code on your lid sleeve and photographs of the side profile. Compare the rim drawing with your original sample. Request a trial pair and check seating around the full rim, clearance above the dessert and retention after handling.'},
+      {h2:'What to include in a repeat order',body:'Reference the prior cup and lid codes. Add the number of pieces, print requirements and delivery destination. Ask the supplier to flag any change to tooling or carton packing before you approve the order.'}
     ],
-    content: [
-      {
-        type: 'text',
-        h2: 'Why 74mm Is a Specialized Format',
-        body: 'In an industry dominated by 90mm and 95mm drink cups, the 74mm rim is a specialized format for dessert and tasting menus. The listed 3oz model offers a compact profile that fits the serving requirements of yogurt, pudding, ice cream and promotional drink samples. Use the catalog row to confirm the exact footprint before ordering carriers or lids.'
-      },
-      {
-        type: 'comparison',
-        h2: '74mm PET Cup Catalog Reference',
-        body: 'The following values are transcribed directly from the PET cold cup category table. Confirm final drawings and any custom configuration with the factory.',
-        table: {
-          head: ['Model', 'Caliber', 'Capacity', 'Height', 'Base', 'Weight', 'Carton Quantity'],
-          rows: [
-            ['74-7401', '74 mm', '3 oz', '39 mm', '52 mm', '3.8 g', '2,000 pcs']
-          ]
-        }
-      },
-      {
-        type: 'text',
-        h2: 'Use Carton Quantity as a Sourcing Field',
-        body: 'The 74mm model 74-7401 is listed at 2,000 pieces per carton, which is the highest density in the PET catalog. This high carton quantity reduces the shipping volume per piece compared with standard 16oz cups (typically 1,000 pcs). Include the 2,000-count unit in your replenishment and storage planning.'
-      },
-      {
-        type: 'text',
-        h2: 'What to Put in the Supplier Request',
-        body: 'State the model code 74-7401 first, then the 74mm caliber, 3oz capacity, 39mm height, 52mm base and 3.8g weight. Precise lid compatibility, custom printing specifications, artwork tolerances and destination documentation remainpending factory confirmation.'
-      }
-    ],
-    faqs: [
-      { q: 'Is the 74mm cup suitable for hot desserts?', a: 'No. The catalog lists this as a PET model, which is designed for cold and ambient temperatures (up to about 60\u00b0C).' },
-      { q: 'Does the 74mm model have a matching lid?', a: 'Lids for the 74mm caliber must be matched by rim diameter. Tell the supplier the 74-7401 model code to receive the correct flat or dome lid specification.' },
-      { q: 'What is the listed weight of the 3oz PET model?', a: 'The 74-7401 row lists 3.8g. Confirm production tolerance with the factory before a bulk order.' }
+    faqs:[
+      {q:'How many mL are in 3 US fluid ounces?',a:'About 89 mL. The usable fill volume depends on the cup and lid.'},
+      {q:'Are 2,000 cups the minimum order?',a:'The earlier listing described a carton count. Request the current minimum for the specific cup and artwork.'}
     ]
   },
   '92mm-square-injection-pp-cups-selection-guide': {
-    title: '92mm Square Injection PP Cups: Choosing Between 650ml and 960ml',
+    title: '92 mm Square PP Cups: Sizes, Weights and Lid Checks',
     description: 'Compare the 92mm square injection-molded PP cup models by capacity, height, base diameter, and weight using Claropack catalog specifications.',
     date: '2026-09-22',
+    dateModified: '2026-12-28',
     author: 'Claropack Sourcing Advisor',
     img: '/assets/blog/pp-cups-cover.png',
-    excerpt: 'The 92mm square series offers a modern, premium alternative to traditional round cups. Compare the listed 650ml and 960ml specifications before standardizing your specialty drink menu.',
+    excerpt: 'Compare four 92 mm square models and check the current dimensions, cup weight and fill volume before requesting a trial.',
     quickFacts: [
       { label: 'Unique Format', value: '92mm Square Injection PP' },
-      { label: '650ml Model', value: '140mm height / 28g weight' },
-      { label: '960ml Model', value: '200mm height / 35g weight' },
-      { label: 'Base Diameter', value: '65 mm for both models' }
+      { label: 'Confirmed catalog capacities', value: '500, 760 and 960 mL' },
+      { label: 'Capacity to confirm', value: '92-650 Square PP' },
+      { label: 'Carton count', value: '500 pieces each' }
     ],
     content: [
       {
@@ -2207,26 +2138,25 @@ export const posts = {
         table: {
           head: ['Model', 'Caliber', 'Capacity', 'Height', 'Base', 'Weight'],
           rows: [
-            ['PP-92 Square', '92 mm', '650 ml', '140 mm', '65 mm', '28 g'],
-            ['PP-92 Square', '92 mm', '960 ml', '200 mm', '65 mm', '35 g']
+            ...squareSpecs
           ]
         }
       },
       {
         type: 'text',
         h2: 'Use Base Diameter for Cup Holder Planning',
-        body: 'Both the 650ml and 960ml square models share a listed 65mm base diameter. However, because the profile is square rather than round, confirm fit with your existing cup holders, car holders, and carriers before a bulk order. The 200mm height of the 960ml model also requires checking vertical clearance at the filling station.'
+        body: 'The 92-500 Square PP has a listed 76 mm base dimension. The other three have a 65 mm base dimension. Check the dispenser and carrier with the actual profile and confirm the lid drawing separately.'
       },
       {
         type: 'text',
         h2: 'What to Put in the Supplier Request',
-        body: 'State the model code "PP-92 Square" first, then the caliber, capacity, height, base, and weight for the selected sizes. Custom square-fit sealing film, printing specifications, artwork tolerances, and destination documentation remainpending factory confirmation.'
+        body: 'Send the complete model code, the intended serving volume and your current lid or film details. For 92-650 Square PP, ask for the measured capacity before confirming artwork.'
       }
     ],
     faqs: [
       { q: 'Do square cups use standard 92mm round lids?', a: 'Lids for square cups must be verified for fit. While the nominal caliber is 92mm, always confirm the matching square-fit lid model with the supplier before ordering.' },
-      { q: 'Is the 960ml square cup suitable for hot drinks?', a: 'Yes. As an injection-molded PP product, it is designed to withstand temperatures up to about 100\u00b0C, making it suitable for both hot and cold beverage programs.' },
-      { q: 'What is the listed weight of the 650ml square model?', a: 'The PP-92 Square 650ml row lists 28g. Confirm production tolerance with the factory before a bulk order.' }
+      { q: 'Can I use the 960 mL square cup for hot drinks?', a: 'Request written confirmation covering the exact cup, closure, filling temperature and holding time.' },
+      { q: 'What is the weight of 92-650 Square PP?', a: 'The listed weight is 28 g. Its capacity is pending factory confirmation.' }
     ]
   },
   '107mm-pet-jumbo-cups-30oz-32oz-guide': {
@@ -2268,7 +2198,7 @@ export const posts = {
       {
         type: 'text',
         h2: 'What to Put in the Supplier Request',
-        body: 'State the model codes 107-10703 or 107-10701 first, then the 107mm caliber, capacity, height, base, weight and 600-count carton quantity. Precise 107mm lid model compatibility, printing specifications, artwork tolerances and destination documentation remainpending factory confirmation.'
+        body: 'State the model codes 107-10703 or 107-10701 first, then the 107mm caliber, capacity, height, base, weight and 600-count carton quantity. Precise 107mm lid model compatibility, printing specifications, artwork tolerances and destination documentation remain pending factory confirmation.'
       }
     ],
     faqs: [
@@ -2317,7 +2247,7 @@ export const posts = {
       {
         type: 'text',
         h2: 'What to Put in the Supplier Request',
-        body: 'State PP-95 and the selected capacity first, then copy the caliber, height, base and weight from the matching row. Confirm finish, lid or sealing-film compatibility, carton quantity, printing specifications, artwork tolerances and destination documentation with the factory; missing fields remainpending factory confirmation.'
+        body: 'State PP-95 and the selected capacity first, then copy the caliber, height, base and weight from the matching row. Confirm finish, lid or sealing-film compatibility, carton quantity, printing specifications, artwork tolerances and destination documentation with the factory; missing fields remain pending factory confirmation.'
       }
     ],
     faqs: [
@@ -2687,8 +2617,9 @@ export const posts = {
     title: '82mm Square PP Cups: 520ml and 700ml Size Chart',
     description: 'Compare the listed 82mm Square PP cup models by capacity, dimensions, weight and carton quantity before requesting a matched sample.',
     date: '2026-10-13',
+    dateModified: '2026-12-28',
     author: 'Claropack Sourcing Advisor',
-    img: '/assets/images/prod-pp-square.webp',
+    img: '/assets/blog/pp-cups-cover.png',
     excerpt: 'The injection PP catalog lists two 82mm Square models at 520ml and 700ml. Use the complete model rows to plan samples and confirm closure fit.',
     quickFacts: [
       { label: 'Catalog format', value: '82mm Square PP' },

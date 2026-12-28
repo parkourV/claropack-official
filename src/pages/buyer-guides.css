@@ -1,0 +1,28 @@
+@media(max-width:640px) {main:has(.buyer-guide)~.wa-float {display:none}}
+.buyer-copy {color:#244a61;margin:14px 0 6px;font-size:1.1rem;line-height:1.65;max-width:760px}
+.buyer-guide .spec-table {min-width:0;table-layout:fixed;overflow-wrap:anywhere}
+.buyer-guide .spec-table td {vertical-align:top}
+.buyer-guide .spec-table th:first-child {width:24%}
+.buyer-guide .spec-table :is(th,td) {padding:14px 12px;font-size:.97rem;line-height:1.5}
+.buyer-guide .spec-table tbody tr:nth-child(even) {background:#f6fafc}
+.guide-menu,.guide-sources {display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center;margin:16px 0 28px}
+.guide-menu a,.guide-sources a {text-decoration:underline;text-underline-offset:4px;color:#03567c;font-weight:600}
+.guide-sources {flex-direction:column;align-items:start;padding:18px 0;border-block:1px solid #c9dce5;font-size:.95rem}
+.size-trial {border:1px solid #bfd9e5;border-top:4px solid #076d8b;background:white;border-radius:8px;color:#183d51;padding:clamp(16px,3vw,28px);margin-bottom:36px}
+.size-trial h2 {font-size:1.45rem;letter-spacing:-.02em;line-height:1.25;margin-bottom:10px}
+.trial-fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:18px 0;gap:14px}
+.trial-fields label {font-size:.93rem;font-weight:600;display:flex;flex-direction:column;justify-content:space-between;gap:6px}
+.trial-fields input {background:white;padding:10px 12px;border:1px solid #7399ab;border-radius:6px;color:#0b4861;font:600 1.1rem system-ui;min-width:0;width:100%}
+.trial-result {padding:12px 14px;background:#e7f7fb;font-variant-numeric:tabular-nums}
+.trial-row {display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:16px 0;border-bottom:1px solid #d5e6ed}
+.trial-row .btn {background:#07566c;color:white;padding:10px 16px}
+.trial-row .btn:hover {background:#10354a}
+.size-trial small {display:block;margin-top:14px;color:#385a6d;line-height:1.5}
+.size-trial :focus-visible {outline:3px solid #1481af;outline-offset:3px}
+.buyer-guide .guide-samples__links .btn {white-space:normal}
+@media(max-width:580px){
+  .buyer-guide .spec-table :is(th,td) {padding:9px 6px;font-size:.84rem}
+  .trial-row .btn {width:100%;text-align:center}
+  .buyer-copy {font-size:1rem}
+  .guide-menu a {display:block;width:100%;padding:5px 0}
+}

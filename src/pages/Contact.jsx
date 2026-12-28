@@ -30,7 +30,18 @@ function defaults(search) {
   const print = Object.hasOwn(prints,params.get('print')) ? params.get('print') : 'unsure'
   const planner=Boolean(model && params.get('via')==='carton')
   const qty=planner && orderSize(params.get('qty'))
-  return {model,code,item,from,kind,print,planner,quantity:qty ? String(qty) : ''}
+  const oz=params.get('oz'), space=params.get('space')
+  let brief=''
+  if (from==='plastic-cup-oz-to-ml-chart' && model && /^\d{1,2}([.]\d{1,2})?$/.test(oz) && Number(oz)>0 && /^\d{1,3}$/.test(space)) {
+    brief='Please check a '+Number(oz)+' US fl oz finished drink with '+Number(space)+' mL of space for the closure.'
+  } else if (from==='pe-vs-pla-lined-paper-bowls' && item) {
+    brief='Please compare PE and PLA lined paper bowls with matching lids.'
+  } else if (from==='74mm-pet-dessert-cups-sourcing-guide') {
+    brief='Please confirm availability and the current drawing for 74-7401 or a similar 3 oz cup.'
+  } else if (from==='pet-vs-pla-cold-cups') {
+    brief='Please compare PET and PLA cold cups with matching lids.'
+  }
+  return {model,code,item,from,kind,print,planner,brief,quantity:qty ? String(qty) : ''}
 }
 
 export default function Contact() {
@@ -50,7 +61,7 @@ function QuoteForm({preset}) {
   const [print,setPrint]=useState(preset.print)
   const printLine=kind===types[2] ? 'Printing: '+prints[print] : ''
   const lastRequest=useRef(null)
-  const [values,setValues]=useState({name:'',email:'',country:'',company:'',quantity:preset.quantity,message:''})
+  const [values,setValues]=useState({name:'',email:'',country:'',company:'',quantity:preset.quantity,message:preset.brief})
   const [status,setStatus]=useState('')
   const [note,setNote]=useState('')
   const started=useRef(false)

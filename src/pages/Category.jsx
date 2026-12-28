@@ -114,6 +114,7 @@ export default function Category() {
             <h2 id="models">{cat.name} Size Reference</h2>
             <p>Listed catalog specifications — request a final drawing and sample for your selected model.</p>
           </div>
+          {['pet-cold-cups','paper-pla-cups'].includes(slug) && <p style={{marginBottom:12}}><Link className="text-link" to="/blog/pet-vs-pla-cold-cups/">Compare clear PET and PLA cold cups</Link></p>}
           {isCup && <p style={{marginBottom:20}}><Link className="text-link" to="/bubble-tea-cups/">Compare 95 mm bubble tea cups</Link> · <Link className="text-link" to="/custom-printed-cups/">Plan a logo print run</Link> · <Link className="text-link" to="/products/#carton-planner">Calculate cartons</Link></p>}
           {slug==='pet-cold-cups' && (!caliber || caliber==='98 mm') && (!capacity || capacity==='500 ml') &&
             <aside id="98mm" style={{padding:20,background:'#f0f9ff',borderRadius:12,marginBottom:20}}>

@@ -9,7 +9,7 @@ const toAbsoluteUrl = (value) => value.startsWith('http') ? value : `${SITE}${va
 
 export default function BlogList() {
   useSEO({
-    title: 'Cup Size Charts, Lid Compatibility & Packaging Guides | Claropack',
+    title: 'Cup Size Charts, Lids and Packaging Guides | Claropack',
     description: 'Compare bubble tea cup sizes, PET and PP materials, cup lid fit and paper/PLA options with practical beverage packaging guides.',
   })
 
@@ -52,14 +52,21 @@ export default function BlogList() {
           <nav className="breadcrumb" aria-label="Breadcrumb">
             <Link to="/">Home</Link> <span>/</span> <strong>Blog</strong>
           </nav>
-          <h1>Beverage Packaging Insights</h1>
-          <p>Guides, comparisons, and expert tips to help you choose the right packaging for your brand.</p>
+          <h1>Cup Size Charts & Food Packaging Guides</h1>
+          <p>Start with serving volume, compare materials or check a lid before ordering samples.</p>
         </div>
       </section>
 
       <section className="section">
         <div className="container">
-          <div className="cat-grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))' }}>
+          <nav aria-label="Find a guide" className="guide-menu">
+            <strong>Popular buying questions</strong>
+            <Link to="/blog/bubble-tea-cup-sizes-guide/">Which size for milk tea?</Link>
+            <Link to="/blog/cup-lid-compatibility-guide/">Will my lid fit?</Link>
+            <Link to="/blog/plastic-cup-oz-to-ml-chart/">How many mL?</Link>
+            <Link to="/blog/pe-vs-pla-lined-paper-bowls/">Which bowl lining?</Link>
+          </nav>
+          <div className="cat-grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(min(300px, 100%), 1fr))' }}>
             {postList.map((post) => (
               <Link to={`/blog/${post.slug}/`} className="cat-card" key={post.slug}>
                 <div className="cat-art" style={{ height: 200 }}>
