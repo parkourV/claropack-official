@@ -53,6 +53,19 @@ async function checkFile(filePath, route) {
             throw new Error('Retired catalog image reference found. Use reviewed local assets instead.');
         }
 
+        // A share image alone is insufficient. The same local asset must be visible in the guide.
+        if (/^\/blog\/[^/]+/.test(route)) {
+            const figure = content.match(/<figure class="guide-figure[^"]*">([\s\S]*?)<\/figure>/)?.[1] || '';
+            const src = figure.match(/<img [^>]*src="(\/assets\/(?:guides|scenes)\/[a-z0-9-]+\.webp)"/)?.[1];
+            if (!src || !figure.includes('<figcaption>') || !/alt="[^"]+"/.test(figure)) {
+                throw new Error('Missing guide image, alternative text or caption.');
+            }
+            await fs.access(path.join(DIST_DIR, src));
+            if (!content.includes('property="og:image" content="https://claropack.com' + src + '"')) {
+                throw new Error('Share image and article figure disagree.');
+            }
+        }
+
         // 5. Check every rendered page retains the brand identity.
         if (!content.includes('Claropack')) {
             throw new Error(`Brand keyword "Claropack" missing.`);

@@ -14,6 +14,7 @@ import { buyerGuides } from './buyerGuides.js'
 export const posts = {
   ...buyerGuides,
   'pet-vs-pp-cups': {
+    dateModified: "2026-12-28",
     title: 'PET Cup vs Regular Cup: PET vs PP Comparison Guide',
     description: 'Compare PET and PP cups for cold drinks. Check the 95 mm, 500 ml examples side by side for height, weight, carton quantity and lid fit.',
     date: '2026-07-29',
@@ -69,7 +70,7 @@ export const posts = {
     title: 'Plastic Cup Sizes Chart: 90mm, 95mm & 98mm Lid Compatibility',
     description: 'Compare 90mm, 95mm and 98mm plastic cup rims, lid styles and sample checks for PET and PP beverage packaging.',
     date: '2026-07-30',
-    dateModified: '2026-12-27',
+    dateModified: '2026-12-28',
     author: 'Claropack Technical Team',
     excerpt: 'Use nominal rim sizes to shortlist lids, then verify the exact cup, closure and sealing setup before ordering.',
     quickFacts: [
@@ -108,7 +109,7 @@ export const posts = {
     title: 'Bubble Tea Cup Sizes: 12oz, 16oz & 22oz Chart',
     description: 'Compare bubble tea cup menu sizes, US fluid ounces and metric catalog capacities. Select PET or U-shape PP samples for your boba menu.',
     date: '2026-07-31',
-    dateModified: '2026-12-27',
+    dateModified: '2026-12-28',
     author: 'Claropack Sourcing Advisor',
     excerpt: 'Choose a boba cup by separating menu size, actual drink fill and the listed cup capacity. Compare US volume conversions and sample options below.',
     quickFacts: [
@@ -145,6 +146,7 @@ export const posts = {
     ]
   },
   'how-to-import-plastic-cups-from-china': {
+    dateModified: "2026-12-28",
     title: 'How to Import Plastic Cups from China: MOQ & Logistics',
     description: 'A step-by-step guide for beverage brands on importing disposable cups from China. Learn about MOQ, custom logo printing, shipping costs, and quality inspection.',
     date: '2026-08-09',
@@ -189,106 +191,53 @@ export const posts = {
     ]
   },
   'pet-cup-weight-cost-guide': {
-    title: 'PET Cup Weight and Cost Guide: Why Grams Matter in Sourcing',
-    description: 'A sourcing guide to PET cup weight, using Claropack catalog values from 3.8g to 20g across the 74mm to 107mm series.',
-    date: '2026-08-09',
-    author: 'Claropack R&D',
-    excerpt: 'Not all plastic cups are equal. The weight of a cup (in grams) determines its rigidity and cost. We share our factory weight standards for the 74mm-107mm series.',
+    title: "PET Cup Weight and Cost Planning Guide",
+    description: "Compare listed PET cup weights and carton counts to calculate material weight and build a like-for-like purchasing cost estimate.",
+    date: "2026-08-09",
+    author: "Claropack R&D",
+    excerpt: "Use the listed unit weight to estimate the cups alone. Request a quote and packed shipping weight to calculate the full purchase cost.",
     quickFacts: [
-      { label: 'Catalog Weight Range', value: '3.8 g to 20.0 g' },
-      { label: 'Caliber Range', value: '74 mm to 107 mm' },
-      { label: 'Capacity Range', value: '3 oz to 32 oz' },
-      { label: 'Use in sourcing', value: 'Compare like-for-like cup specifications' }
+      {"label": "500 ml example", "value": "13.5 g"},
+      {"label": "700 ml example", "value": "16.5 g"},
+      {"label": "Weight calculation", "value": "Pieces × unit grams"},
+      {"label": "Freight basis", "value": "Confirm packed weight"}
     ],
     content: [
-      {
-        type: 'text',
-        h2: 'Weight vs. Quality: Finding the Sweet Spot',
-        body: 'In the PET cup industry, weight equals wall thickness. A heavier cup feels more premium and is less likely to collapse when gripped. However, every extra gram adds to the raw material cost and plastic usage. Choosing the right weight depends on your drink type and customer experience goals.'
-      },
-      {
-        type: 'comparison',
-        h2: 'Claropack PET Cup Weight Standards',
-        body: 'These are the precise grammage values for our core PET caliber series. Use these to compare with other suppliers.',
-        table: {
-          head: ['Model', 'Caliber', 'Capacity', 'Catalog Weight'],
-          rows: [
-            ['74-7401', '74 mm', '3 oz', '3.8 g'],
-            ['8oz-7802', '78 mm', '8 oz', '6 g'],
-            ['93-9oz', '93 mm', '9 oz', '8 g'],
-            ['9301', '93 mm', '12 oz', '11 g'],
-            ['95-9507', '95 mm', '16 oz', '14 g'],
-            ['95-9508', '95 mm', '22 oz', '16 g'],
-            ['107-10703', '107 mm', '30 oz', '19 g'],
-            ['107-10701', '107 mm', '32 oz', '20 g']
-          ]
-        }
-      },
-      {
-        type: 'text',
-        h2: 'How Weight Affects Cost',
-        body: 'Weight is one useful comparison point when buyers evaluate cups with the same material, caliber and format. Use the catalog table alongside rim size, capacity, carton quantity and the intended beverage to request a like-for-like quotation.'
-      }
+      {"type": "text", "h2": "Read the unit weight", "body": "The listed weight describes one cup. Multiply by the number of pieces and divide grams by 1,000 to estimate kilograms of cups. Packaging, lids and shipping materials require separate weights."},
+      {"type": "comparison", "h2": "Weight examples for 1,000 cups", "body": "These examples use the listed 95 mm PET models. Capacity changes alongside weight, so compare against the recipe requirement.", "table": {"head": ["Model", "Unit weight", "Weight of 1,000"], "rows": [["95-500 PET", "13.5 g", "13.5 kg"], ["95-600 PET", "16 g", "16 kg"], ["95-700 PET", "16.5 g", "16.5 kg"]]}},
+      {"type": "text", "h2": "Build a landed cost estimate", "body": "Request unit price at the same quantity, closure price, freight and applicable destination charges. Divide the total quoted costs by the number of usable sets. Confirm whether the quote includes packing and what delivery terms apply."},
+      {"type": "text", "h2": "Check handling before ordering", "body": "Weight alone does not establish how a filled cup will handle. Trial the intended recipe, lid and carrier with samples. Ask for carton gross weight and dimensions before estimating freight."}
     ],
     faqs: [
-      { q: 'How should I compare cup weight between suppliers?', a: 'Compare the material, rim diameter, capacity, format and carton quantity alongside the stated gram weight. Weight alone is not enough to compare two different cup designs.' },
-      { q: 'Does weight affect lid fit?', a: 'No. The rim diameter (caliber) remains constant regardless of the wall thickness or weight, ensuring a consistent seal with your matching lids.' }
-    ]
+      {"q": "Can cup weight determine the price?", "a": "Unit weight can inform a material comparison. Obtain current quotes for the selected model, quantity, closure and delivery terms."}
+    ],
+    dateModified: "2026-12-28"
   },
+
   'cup-sealing-film-machine-guide': {
-    title: 'Cup Sealing Film & Machine Guide: PET vs PP',
-    description: 'Choose cup sealing film for PET and PP cups. Compare material matching, 90/95/98mm caliber checks, round or square formats and custom film questions.',
-    date: '2026-08-18',
-    dateModified: '2026-12-28',
-    author: 'Claropack Technical Team',
-    excerpt: 'Leaky seals and jammed machines usually trace back to the wrong film. This guide explains how to match PP or PET sealing film to your cup caliber and cup shape, and how custom-printed film reinforces your brand.',
+    title: "Cup Sealing Film and Machine Selection Guide",
+    description: "Prepare a cup sealing trial with the right cup model, film specification and machine details.",
+    date: "2026-08-18",
+    dateModified: "2026-12-28",
+    author: "Claropack Technical Team",
+    excerpt: "Film selection depends on the cup material, rim and sealer setup. Gather the details needed for a supplier-confirmed trial.",
     quickFacts: [
-      { label: 'Film Materials', value: 'PP / PET sealing film' },
-      { label: 'Compatible Calibers', value: '90 / 95 / 98 mm round cups' },
-      { label: 'Square Cups', value: '92 mm square series' },
-      { label: 'Customization', value: 'Custom-printed film rolls' }
+      {"label": "Cup input", "value": "Exact model and material"},
+      {"label": "Machine input", "value": "Make, model and tooling"},
+      {"label": "Film specification", "value": "Confirm with supplier"}
     ],
     content: [
-      {
-        type: 'text',
-        h2: 'Why the Sealing Film Matters More Than You Think',
-        body: 'For bubble tea and takeaway drinks, the sealing film is the single barrier between a full cup and a spilled delivery bag. A film that does not match your cup material or caliber leads to weak seals, peeling edges and customer complaints. Getting the film right is a small decision with an outsized impact on delivery reliability and brand impression.'
-      },
-      {
-        type: 'text',
-        h2: 'PP Film vs PET Film: Match the Film to the Cup',
-        body: 'The core rule is to match the sealing film material to the cup material for a reliable heat seal. PET film pairs with PET cold cups: our 90-98mm PET cups work with standard cup sealing machines using PET sealing film. PP film pairs with injection PP cups: our 90/95mm round PP cups are designed for standard sealing machines with PP sealing film.'
-      },
-      {
-        type: 'comparison',
-        h2: 'Film-to-Cup Matching Chart',
-        body: 'Use this chart to match your cups, film and machine. All values reflect our standard cup and film compatibility.',
-        table: {
-          head: ['Cup Type', 'Caliber', 'Recommended Film', 'Machine'],
-          rows: [
-            ['PET cold cups', '90 / 95 / 98 mm', 'PET sealing film', 'Standard round sealing machine'],
-            ['Injection PP round cups', '90 / 95 mm', 'PP sealing film', 'Standard round sealing machine'],
-            ['Injection PP square cups', '92 mm (square)', 'Square-fit sealing (contact us to confirm)', 'Square-fit sealing support required']
-          ]
-        }
-      },
-      {
-        type: 'text',
-        h2: 'Round vs Square Cups: A Sealing Difference to Plan For',
-        body: 'Check the holder, film and sealing tool against the cup drawing. Ask for a trial with your machine model, especially when switching between round cups and square profiles.'
-      },
-      {
-        type: 'text',
-        h2: 'Custom-Printed Film: A Low-Cost Branding Win',
-        body: 'Sealing film is prime brand real estate, since it is the first thing a customer sees when the drink arrives. We print your logo and artwork on both PP and PET sealing film rolls. Because the film covers every cup regardless of size, custom film is one of the most cost-efficient ways to brand your whole menu at once. Contact us for artwork requirements and minimum order details.'
-      }
+      {"type": "text", "h2": "Gather the setup details", "body": "Start with the exact cup code and material. Send the rim drawing, sealer make and model, tooling details and intended drink conditions to the supplier. Request the film specification and recommended operating settings for the proposed combination."},
+      {"type": "comparison", "h2": "What to verify in a trial", "body": "Use the supplier guidance and machine instructions when planning the trial. Record the results for future orders.", "table": {"head": ["Item", "Example input", "Check"], "rows": [["Cup", "95-500 U PP", "Confirm rim drawing"], ["Alternative cup", "95-500 PET", "Confirm material and film separately"], ["Film", "Proposed roll specification", "Confirm width, repeat and material"], ["Machine", "Make and model", "Confirm tooling and settings"]]}},
+      {"type": "text", "h2": "Run a representative service check", "body": "After the supplier confirms the setup, follow the machine instructions for a sample run. Inspect the seal around the full rim and check opening behavior with the intended drink. Record the settings and any failures so the supplier can review the results."},
+      {"type": "text", "h2": "Confirm the order details", "body": "Ask about roll dimensions, artwork requirements, minimum quantity and carton configuration. Film thickness and printing availability require confirmation for the selected film. Keep an approved sample and specification with the purchase record."}
     ],
     faqs: [
-      { q: 'Can I use PET film on PP cups, or vice versa?', a: 'As a rule, match the film material to the cup material: PET film with PET cups, PP film with PP cups, for a reliable heat seal. If you need a single film across mixed materials, ask us to confirm compatibility before ordering.' },
-      { q: 'Which cup sizes does your sealing film fit?', a: 'Our sealing film is supplied for 90-98mm cups, which covers the most common boba and coffee cup calibers. Round 90/95mm cups run on standard cup-sealing machines.' },
-      { q: 'Can the sealing film be custom printed with my logo?', a: 'Yes. We print custom logos and artwork on both PP and PET sealing film rolls. Since the film covers every cup size, it is a cost-efficient way to brand your entire menu. Contact us for the specific artwork and order requirements.' }
+      {"q": "Can PET and PP use the same film?", "a": "Confirm the film specification for each cup material and test the proposed pairing."},
+      {"q": "What settings should I use?", "a": "Request recommended settings for the exact film, cup and machine combination."}
     ]
   },
+
   'paper-vs-pla-cups-guide': {
     title: 'Paper vs PLA Cups: Cost & Compliance Guide',
     description: 'Compare paper and PLA cups by wall type, coating, disposal route and compliance questions. Use this guide to plan a lower-plastic beverage packaging range.',
@@ -317,54 +266,29 @@ export const posts = {
     ]
   },
   'cup-caliber-standardization-guide': {
-    title: 'How Cup Caliber Standardization Cuts Your Lid Inventory Costs',
-    description: 'Standardizing cup calibers reduces lid SKUs and mismatch waste. Learn how 90–107mm catalog calibers can simplify beverage packaging inventory.',
-    date: '2026-08-18',
-    author: 'Claropack Sourcing Advisor',
-    excerpt: 'Every extra caliber means another lid SKU, another film roll and more storage. We explain how standardizing around one or two calibers keeps your inventory lean and your seals reliable.',
+    title: "Cup Caliber Standardization Guide for Beverage Buyers",
+    description: "Plan a cup rim standard across menu sizes using model drawings, closure trials and carton data.",
+    date: "2026-08-18",
+    author: "Claropack Sourcing Advisor",
+    excerpt: "A shared nominal caliber can simplify purchasing when the selected cup and closure combinations are verified.",
     quickFacts: [
-      { label: 'PET Caliber System', value: '74 / 78 / 90 / 93 / 95 / 98 / 107 mm' },
-      { label: 'PP Round Calibers', value: '90 / 95 mm' },
-      { label: 'Lid Match Rule', value: 'Lid diameter must equal cup rim' },
-      { label: 'Benefit', value: 'Fewer lid SKUs, less storage' }
+      {"label": "Catalog examples", "value": "90, 95 and 98 mm PET"},
+      {"label": "Decision unit", "value": "Cup and closure pair"},
+      {"label": "Verification", "value": "Physical samples"}
     ],
     content: [
-      {
-        type: 'text',
-        h2: 'The Hidden Cost of Too Many Calibers',
-        body: 'Every cup caliber you carry needs its own matching lid, and often its own sealing film. A menu that spans four or five different rim diameters quietly multiplies your lid SKUs, storage footprint and the risk of grabbing the wrong lid during a rush. Caliber standardization is one of the simplest ways to reduce that operational drag.'
-      },
-      {
-        type: 'text',
-        h2: 'One Caliber, Many Cup Sizes',
-        body: 'The key insight is that cup capacity and cup caliber are independent. Our 95mm caliber, for example, covers both 16oz and 22oz PET cups, so a single 95mm lid serves multiple drink sizes. By choosing capacities that share a rim diameter, you can offer a full drink menu while stocking far fewer lid types.'
-      },
-      {
-        type: 'comparison',
-        h2: 'Caliber-to-Capacity Reference',
-        body: 'This shows how a few calibers can cover a complete drink menu, using our PET caliber system.',
-        table: {
-          head: ['Caliber', 'Example Capacities', 'Shared Lid'],
-          rows: [
-            ['78 mm', '5.5 oz, 8 oz', 'One 78mm lid'],
-            ['93 mm', '9 oz, 12 oz', 'One 93mm lid'],
-            ['95 mm', '16 oz, 22 oz', 'One 95mm lid'],
-            ['107 mm', '30 oz, 32 oz', 'One 107mm lid']
-          ]
-        }
-      },
-      {
-        type: 'text',
-        h2: 'A Practical Standardization Plan',
-        body: 'Audit your current menu and group drinks by the caliber they need. Where possible, migrate borderline sizes onto a shared caliber so one lid and one film cover more of the menu. Standardizing around one or two calibers keeps a single lid and film roll compatible across your whole range, which reduces storage space and lid-mismatch waste.'
-      }
+      {"type": "text", "h2": "Map your menu first", "body": "List the drink recipes, actual fill volumes and headspace needs at each store. Then record the available dispenser, carrier and sealer dimensions. A common rim size can reduce the number of candidate closures, provided each selected model passes its own fit check."},
+      {"type": "comparison", "h2": "Build a shortlist", "body": "These PET models illustrate a range of nominal sizes. Capacity and shape should be checked against your menu.", "table": {"head": ["Model", "Rim", "Capacity"], "rows": [["90-500 PET", "90 mm", "500 ml"], ["95-500 PET", "95 mm", "500 ml"], ["98-500 A PET", "98 mm", "500 ml"], ["98-500 B PET", "98 mm", "500 ml"]]}},
+      {"type": "text", "h2": "Record the differences", "body": "The two 98 mm examples list heights of 126 mm and 121 mm respectively. Even within a single nominal size, the complete model matters. Keep drawings, sample results and approved closure codes together in your purchasing records."},
+      {"type": "text", "h2": "Roll out a verified pairing", "body": "Run a small service trial with staff at a representative location. Check lid engagement or seal quality using the proposed setup and document the settings supplied for that combination. Confirm carton quantities, artwork and reorder details before expanding the selection."}
     ],
     faqs: [
-      { q: 'Does a bigger cup always need a bigger lid?', a: 'No. Lid fit depends on the rim diameter (caliber), not the capacity. A 95mm caliber serves both 16oz and 22oz cups with the same 95mm lid.' },
-      { q: 'How many calibers should a typical boba shop stock?', a: 'Many shops can cover most of their menu with one or two calibers. The fewer calibers you use, the fewer lid and film SKUs you need to hold.' },
-      { q: 'Can you help me standardize my current cups?', a: 'Yes. Share your current cup sizes and we can suggest a caliber grouping that reduces the number of lids and films you need to stock.' }
-    ]
+      {"q": "Does one caliber mean one lid?", "a": "The rim profile and closure design must also match. Verify each combination."},
+      {"q": "Should capacity determine caliber?", "a": "Choose capacity from the recipe and headspace needs, then assess the available rim formats."}
+    ],
+    dateModified: "2026-12-28"
   },
+
   'square-injection-pp-cups-branding': {
     title: 'Square Injection PP Cups: 92mm Branding Guide',
     description: 'See how 92mm square injection PP cups differ from round formats. Compare catalog specifications, finishes and branding questions before ordering.',
@@ -413,57 +337,29 @@ export const posts = {
     ]
   },
   'pet-cup-capacity-carton-planning-guide': {
-    title: 'PET Cup Capacity & Carton Planning Guide',
-    description: 'Plan a PET cup range using verified caliber, capacity, weight and carton quantities. Compare 3oz to 32oz models before requesting a like-for-like quotation.',
-    date: '2026-08-25',
-    author: 'Claropack Sourcing Advisor',
-    excerpt: 'A cup range is easier to buy when every model is compared by caliber, capacity, weight and carton quantity. Use this verified PET reference before finalizing a menu or purchase plan.',
+    title: "PET Cup Capacity and Carton Planning Guide",
+    description: "Plan PET cup orders using listed capacities, carton quantities and model dimensions, with worked examples for 500 ml and 1,000 ml cups.",
+    date: "2026-08-25",
+    author: "Claropack Sourcing Advisor",
+    excerpt: "Capacity planning starts with the recipe. Carton planning then uses the pack count for the exact model selected.",
     quickFacts: [
-      { label: 'Caliber Range', value: '74 / 78 / 93 / 95 / 107 mm in the listed PET models' },
-      { label: 'Capacity Range', value: '3 oz to 32 oz' },
-      { label: 'Catalog Weight', value: '3.8 g to 20 g in the listed PET models' },
-      { label: 'Carton Quantity', value: '600, 1,000 or 2,000 pcs depending on model' }
+      {"label": "95-500 PET", "value": "1,000 pcs/carton"},
+      {"label": "107-1000 PET", "value": "600 pcs/carton"},
+      {"label": "Order basis", "value": "Whole cartons"},
+      {"label": "Freight", "value": "Confirm carton dimensions"}
     ],
     content: [
-      {
-        type: 'text',
-        h2: 'Why Capacity Alone Is Not Enough',
-        body: 'A purchasing sheet that lists only ounces can hide important differences. The same PET program should be reviewed by rim caliber, capacity, cup height, base, weight and carton quantity. These fields affect lid matching, drink presentation, handling and how you organize replenishment. Use the catalog row as the unit of comparison rather than comparing capacity in isolation.'
-      },
-      {
-        type: 'comparison',
-        h2: 'Verified PET Cup Planning Table',
-        body: 'The following models and values are transcribed from the PET cold cup specification table. Carton quantity is included where the catalog lists it.',
-        table: {
-          head: ['Model', 'Caliber', 'Capacity', 'Height', 'Weight', 'Carton'],
-          rows: [
-            ['74-7401', '74 mm', '3 oz', '39 mm', '3.8 g', '2000 pcs'],
-            ['5.5-7801', '78 mm', '5.5 oz', '54 mm', '6 g', '1000 pcs'],
-            ['8oz-7802', '78 mm', '8 oz', '80 mm', '6 g', '1000 pcs'],
-            ['95-9507', '95 mm', '16 oz', '123 mm', '14 g', '1000 pcs'],
-            ['95-9508', '95 mm', '22 oz', '146 mm', '16 g', '1000 pcs'],
-            ['107-10703', '107 mm', '30 oz', '162 mm', '19 g', '600 pcs'],
-            ['107-10701', '107 mm', '32 oz', '178 mm', '20 g', '600 pcs']
-          ]
-        }
-      },
-      {
-        type: 'text',
-        h2: 'Group Menu Sizes by Shared Caliber',
-        body: 'The catalog shows why rim diameter should be planned alongside capacity. The listed 78mm models cover 5.5oz and 8oz, the listed 95mm models cover 16oz and 22oz, and the listed 107mm models cover 30oz and 32oz. Grouping menu sizes by shared caliber can simplify the lid conversation; confirm the exact matching lid for each model before ordering.'
-      },
-      {
-        type: 'text',
-        h2: 'Use Carton Quantity as a Replenishment Field',
-        body: 'Carton quantity varies across the listed PET models: the 74mm model is listed at 2,000 pieces per carton, the 78mm and 95mm models at 1,000 pieces, and the 107mm models at 600 pieces. Put carton quantity next to the model in your purchasing sheet so a sample order and a repeat order are discussed using the same unit. Confirm whether any custom configuration changes the carton quantity.'
-      }
+      {"type": "text", "h2": "Measure the serving", "body": "Record liquid, ice and topping quantities for each menu item. Fill a sample to the intended service line and check closure headspace. The catalog capacity is a useful reference for selecting samples."},
+      {"type": "comparison", "h2": "Carton calculations", "body": "For these examples, divide the required pieces by the listed carton count and round up to whole cartons.", "table": {"head": ["Model", "Capacity", "Pieces per carton", "Cartons for 3,000"], "rows": [["95-500 PET", "500 ml", "1,000", "3"], ["107-1000 PET A", "1,000 ml", "600", "5"], ["117-1000 PET", "1,000 ml", "500", "6"]]}},
+      {"type": "text", "h2": "Account for mixed demand", "body": "If a forecast calls for 2,400 pieces of 95-500 PET, three cartons provide 3,000 pieces. Record the 600-piece balance and decide whether it can cover the next ordering period. Calculate each model separately."},
+      {"type": "text", "h2": "Confirm the shipping details", "body": "Request outer carton dimensions and gross weight for every model. Ask for matching lid pack counts and lead times. Use the confirmed carton measurements to plan warehouse space and freight."}
     ],
     faqs: [
-      { q: 'Which PET models share a caliber in the listed table?', a: 'The listed table includes 78mm models at 5.5oz and 8oz, 95mm models at 16oz and 22oz, and 107mm models at 30oz and 32oz. Confirm lid compatibility by exact cup model before ordering.' },
-      { q: 'Does every PET model have the same carton quantity?', a: 'No. The listed catalog values are 2,000 pcs for model 74-7401, 1,000 pcs for the listed 78mm, 93mm and 95mm models, and 600 pcs for the listed 107mm models.' },
-      { q: 'Can I use the catalog table as a final quotation?', a: 'Use it as a specification reference, not as a final quotation. Confirm current production availability, artwork, carton configuration, lid fit and destination requirements with the factory.' }
-    ]
+      {"q": "Does every 1,000 ml cup have the same carton count?", "a": "No. The listed 107-1000 PET A packs 600 pieces and the 117-1000 PET packs 500."}
+    ],
+    dateModified: "2026-12-28"
   },
+
   'injection-pp-cup-model-weight-guide': {
     title: 'Injection PP Cup Model and Weight Guide: 500ml to 960ml Selection',
     description: 'Compare verified injection PP cup models by caliber, capacity, height, base and weight. A practical guide for choosing round, U-shape and square formats.',
@@ -512,6 +408,7 @@ export const posts = {
     ]
   },
   'cup-lid-weight-caliber-guide': {
+    dateModified: "2026-12-28",
     title: 'Cup Lid Weight and Caliber Guide: Choosing PET and PP Lids',
     description: 'Compare verified PET and PP lid weights, caliber ranges and use cases. Match flat, dome, sipper, specialty and injection lids to the correct cup rim.',
     date: '2026-08-25',
@@ -563,6 +460,7 @@ export const posts = {
     ]
   },
   'paper-cup-wall-types-guide': {
+    dateModified: "2026-12-28",
     title: 'Paper Cup Wall Types Explained: Single, Double and Ripple Wall',
     description: 'Compare single-wall, double-wall and ripple-wall paper cups by capacity, coating and use case. A sourcing guide for choosing the right hot-cup construction.',
     date: '2026-09-01',
@@ -611,53 +509,31 @@ export const posts = {
     ]
   },
   'u-shape-fat-cup-guide': {
-    title: 'U-Shape Fat Cups for Bubble Tea: The 95mm Signature Format',
-    description: 'Why the 95mm U-shape fat cup became a bubble tea signature. Compare listed 500ml and 700ml U-shape PP specifications and plan lids and sealing.',
-    date: '2026-09-01',
-    author: 'Claropack Experts',
-    excerpt: 'The U-shape fat cup shows off boba and brown-sugar streaks like no tapered cup can. Here are the verified 95mm U-shape PP specifications and how to plan around them.',
+    title: "U-Shape Fat Cups for Drinks and Desserts",
+    description: "Explore U-shape cup dimensions and practical sample checks for dessert and beverage menus.",
+    date: "2026-09-01",
+    author: "Claropack Experts",
+    excerpt: "A rounded U-shape changes the cup silhouette and counter footprint. Use model dimensions to plan a practical sample trial.",
     quickFacts: [
-      { label: 'Caliber', value: '95 mm' },
-      { label: 'Listed Capacities', value: '500 ml, 700 ml (U-shape)' },
-      { label: 'Listed Weight', value: '14.5 g, 21 g' },
-      { label: 'Sealing', value: 'Standard round sealing machine' }
+      {"label": "Example", "value": "90-500 U PP"},
+      {"label": "Listed capacity", "value": "500 ml"},
+      {"label": "Base dimension", "value": "65 mm"}
     ],
     content: [
-      {
-        type: 'text',
-        h2: 'Why the U-Shape Became a Signature',
-        body: 'The U-shape or fat cup has a rounded base that showcases boba pearls, fruit layers and brown-sugar streaks. Compared with a traditional tapered cup, it reads as premium and photo-ready. The listed U-shape models use a 95mm caliber, which pairs with standard round sealing machines and dome lids.'
-      },
-      {
-        type: 'comparison',
-        h2: 'Verified U-Shape PP Specifications',
-        body: 'These rows use the model, caliber, capacity, height, base and weight fields listed for the injection PP U-shape series.',
-        table: {
-          head: ['Model', 'Caliber', 'Capacity', 'Height', 'Base', 'Weight'],
-          rows: [
-            ['PP-95U', '95 mm', '500 ml (U)', '112 mm', '70 mm', '14.5 g'],
-            ['PP-95U', '95 mm', '700 ml (U)', '155 mm', '70 mm', '21 g']
-          ]
-        }
-      },
-      {
-        type: 'text',
-        h2: 'Plan Lids and Sealing Around 95mm',
-        body: 'Because the listed U-shape cups are 95mm, they fit the same 95mm lid and sealing plan as other 95mm round cups. This makes it easier to standardize: a single 95mm caliber can serve U-shape signature drinks alongside standard round cups, reducing the number of lid and film types you stock.'
-      },
-      {
-        type: 'text',
-        h2: 'Choosing Between 500ml and 700ml',
-        body: 'The listed 500ml U-shape cup (14.5 g, 112mm tall) suits a regular signature drink, while the 700ml U-shape cup (21 g, 155mm tall) suits a large or topping-heavy serving. Confirm the finish, lid style and any custom printing with the factory before ordering.'
-      }
+      {"type": "text", "h2": "What buyers mean by a fat cup", "body": "A fat cup usually describes a broad, rounded silhouette. Ask for the model name and drawing because the phrase can cover several shapes. For a layered dessert drink, the rounded lower section changes how the fill line looks in a product photograph."},
+      {"type": "comparison", "h2": "Compare U-shape options", "body": "These injection PP examples share a 90 mm nominal rim. Their height and base dimensions vary.", "table": {"head": ["Model", "Height", "Base", "Weight"], "rows": [["90-360 U PP", "95 mm", "63 mm", "11 g"], ["90-400 U PP", "100 mm", "65 mm", "13 g"], ["90-500 U PP", "125 mm", "65 mm", "15 g"], ["90-700 U PP", "170 mm", "65 mm", "22 g"]]}},
+      {"type": "text", "h2": "Test the recipe and presentation", "body": "Fill each shortlisted size with your usual portions of fruit, ice and liquid. Mark the serving line and photograph the cup beside your menu board. Check whether staff can scoop toppings through the opening and whether the filled cup sits properly in your carrier."},
+      {"type": "text", "h2": "Confirm the closure", "body": "Send the supplier the model code and your preferred lid style. If your store uses film, include the sealer make and model. Request samples of the complete combination and confirm the intended service conditions before placing a production order."}
     ],
     faqs: [
-      { q: 'What caliber are the U-shape fat cups?', a: 'The listed U-shape PP cups use a 95mm caliber, so they pair with standard 95mm round lids and standard round sealing machines.' },
-      { q: 'What sizes do the listed U-shape cups come in?', a: 'The visible data lists 500ml (14.5 g) and 700ml (21 g) U-shape models. Confirm current availability and finish before ordering.' },
-      { q: 'Can U-shape cups be sealed with film?', a: 'Yes. As 95mm round-rim cups, the listed U-shape models run on standard round cup-sealing machines with matching film. Confirm your machine and film material.' }
-    ]
+      {"q": "Is fat cup a model name?", "a": "It is a descriptive term. Specify the exact catalog model when requesting a quote."},
+      {"q": "How many pieces are in a carton?", "a": "The listed 90 mm U PP examples pack 500 pieces per carton."}
+    ],
+    dateModified: "2026-12-28"
   },
+
   'strawless-sipper-lids-guide': {
+    dateModified: "2026-12-28",
     title: 'Strawless and Sipper Lids: Meeting Plastic-Reduction Rules',
     description: 'How sipper and half-open lids support strawless service in plastic-reduction markets. Compare listed PET sipper and dome lid options by caliber and weight.',
     date: '2026-09-01',
@@ -748,136 +624,103 @@ export const posts = {
     ]
   },
   'large-format-30-32oz-cups-guide': {
-    title: 'Large-Format Cups: 30–32oz PET Sourcing Guide',
-    description: 'Source 30oz and 32oz large-format cups with confidence. Compare verified 107mm caliber specs, weight and carton quantity for smoothies and shareable drinks.',
-    date: '2026-08-28',
-    author: 'Claropack Sourcing Advisor',
-    excerpt: 'Jumbo drinks need cups that hold shape and ship efficiently. This guide covers verified 107mm 30-32oz specifications and how to plan lids and cartons for large-format menus.',
+    title: "Large Format PET Cups for 30 to 32oz Drinks",
+    description: "Plan a large cold drink menu using 1,000 ml PET cup profiles and compare serving clearance, fill levels and carton quantities.",
+    date: "2026-08-28",
+    author: "Claropack Sourcing Advisor",
+    excerpt: "Large drink labels need a recipe check. Start with measured fill volumes, then compare the physical cup against the station and carrier.",
     quickFacts: [
-      { label: 'Sizes', value: '30 oz, 32 oz' },
-      { label: 'Caliber', value: '107 mm' },
-      { label: 'Weight', value: '19 g - 20 g' },
-      { label: 'Carton', value: '600 pcs' }
+      {"label": "Reference size", "value": "1,000 ml"},
+      {"label": "Rim", "value": "107 mm"},
+      {"label": "Height", "value": "178 mm"},
+      {"label": "Carton", "value": "600 pcs"}
     ],
     content: [
-      {
-        type: 'text',
-        h2: 'When to Use Large-Format Cups',
-        body: 'Large-format cups (30oz and 32oz) are ideal for shareable smoothies, promotional "super-size" offers, and high-value bubble tea menus. These jumbo sizes require specific wall thickness and base support to handle the heavier liquid weight without buckling during service or transport.'
-      },
-      {
-        type: 'comparison',
-        h2: 'Verified 107mm PET Specifications',
-        body: 'The specifications below are for the 107mm caliber PET series, used for the largest cold drink servings in our catalog.',
-        table: {
-          head: ['Model', 'Caliber', 'Capacity', 'Height', 'Weight', 'Carton'],
-          rows: [
-            ['107-10703', '107 mm', '30 oz', '162 mm', '19 g', '600 pcs'],
-            ['107-10701', '107 mm', '32 oz', '178 mm', '20 g', '600 pcs']
-          ]
-        }
-      },
-      {
-        type: 'text',
-        h2: 'Carton Planning for Jumbo Cups',
-        body: 'Due to their height and width, 30-32oz cups are packed 600 pieces per carton, compared to the standard 1,000 pieces for standard sizes. This lower packing density affects your container loading and freight cost per unit. Factor this difference into your logistics planning when introducing a large-format cup range.'
-      }
+      {"type": "text", "h2": "Translate the menu into a fill line", "body": "Write down the liquid, ice and topping amounts for each large drink. Prepare a sample at your intended serving level and check the remaining space for a lid. A menu ounce label alone does not establish the usable fill line."},
+      {"type": "comparison", "h2": "Station planning examples", "body": "The two 107 mm catalog profiles share the same listed volume. Use the base measurement when assessing a carrier.", "table": {"head": ["Model", "Base", "Height"], "rows": [["107-1000 PET A", "72 mm", "178 mm"], ["107-1000 PET B", "63 mm", "178 mm"]]}},
+      {"type": "text", "h2": "Set up a trial", "body": "Check the filled cup under the dispenser and on the pickup shelf. Ask for a matching lid sample and verify retention with your selected model. Record the approved model code in the menu specification."},
+      {"type": "text", "h2": "Estimate purchasing", "body": "For 6,000 drinks, one cup per drink would require ten cartons of 600. Add your own allowance for handling loss and separate the lid quantity from the cup count. Confirm the shipping pack before booking space."}
     ],
     faqs: [
-      { q: 'What is the caliber of the 32oz cup?', a: 'The 32oz large-format PET cup has a 107mm caliber and is 178mm tall. It weighs 20g for improved rigidity at this height.' },
-      { q: 'Which lids fit the large cups?', a: '107mm is a large, specialty caliber. Match it with 107mm flat or dome lids. Confirm the specific lid model with us to ensure a leak-proof seal.' },
-      { q: 'Why is the carton count only 600 pcs?', a: 'Jumbo cups take more volume per piece. To keep shipping cartons to a manageable size, we pack 600 pieces per box. Standard 16/22oz cups typically ship in 1,000-piece cartons.' }
-    ]
+      {"q": "Are 30oz and 32oz identical?", "a": "They represent different menu quantities. Measure your recipe and confirm the intended fill volume before selecting a cup."}
+    ],
+    dateModified: "2026-12-28"
   },
+
   'leak-proof-takeaway-cups-and-carriers': {
-    title: 'Leak-Proof Takeaway Cups & Carriers',
-    description: 'How to stop drink spills in delivery. Match lids, sealing film and cup carriers to your cups for leak-proof takeaway.',
-    date: '2026-08-25',
-    author: 'Claropack Logistics',
-    excerpt: 'A spilled drink in a delivery bag means a lost customer. This guide breaks down the three layers of leak protection — the right lid, a reliable seal, and a secure carrier.',
+    title: "Takeaway Cups and Carriers for Drink Delivery",
+    description: "Plan takeaway cup closures and carrier fit with PET and PP sample checks for drink delivery.",
+    date: "2026-08-25",
+    dateModified: "2026-12-28",
+    author: "Claropack Logistics",
+    excerpt: "Choose the cup, closure and carrier as a working set. A filled sample and a realistic carry trial help identify where spills can occur.",
     quickFacts: [
-      { label: 'Lid Types', value: 'Flat, Dome, Sipper, Panda' },
-      { label: 'Leak Protection', value: 'Snap-Lock rim design' },
-      { label: 'Sealing Option', value: 'PP/PET film for 90-98mm' },
-      { label: 'Carriers', value: 'Available for multi-cup' }
+      {"label": "Closure", "value": "Verify the exact lid or film"},
+      {"label": "Carrier fit", "value": "Check base support and spacing"},
+      {"label": "Trial", "value": "Use the intended fill and route"}
     ],
     content: [
-      {
-        type: 'text',
-        h2: 'Three Layers of Leak Protection',
-        body: 'Successful delivery requires three layers working together: the right lid, a reliable seal (often sealing film), and a secure carrier. Our PET lids feature a "Snap-Lock" rim design to prevent accidental pops during transport.'
-      }
+      {"type": "text", "h2": "Match the Closure to the Drink", "body": "Choose a flat or dome lid according to headroom and drinking access. For a film seal, confirm the cup material, film specification and machine tooling with the supplier. An open drinking hole can still allow liquid to escape during a tilted carry. Review the full assembled package before selecting a delivery method."},
+      {"type": "comparison", "h2": "Two 500 ml Cups for a Carry Trial", "body": "These catalog examples differ in base diameter and height. Use the measurements to shortlist carrier wells, then test the filled cups with the actual carrier.", "table": {"head": ["Model", "Dimensions", "Weight", "Carton"], "rows": [["95-500 PET", "95 × 126 × 60 mm", "13.5 g", "1,000 pcs"], ["95-500 U PP", "95 × 112 × 70 mm", "15 g", "500 pcs"]]}},
+      {"type": "text", "h2": "Run a Packing Checklist", "body": "Check that the lid seats evenly or the film seal is consistent. Place the filled cup in the carrier and check that its base is supported without squeezing the walls. Test the intended number of drinks, including an uneven load. Carry the packed order along a representative route and inspect for movement, drips and closure displacement. Keep the results with the model and closure codes. Ask for carrier dimensions and availability before ordering."},
+      {"type": "text", "h2": "Review the Delivery Route", "body": "For a short pickup trip and a longer delivery route, record the time and handling steps separately. If the cup moves in its well, try a different carrier size and repeat the trial. Document the packing arrangement so staff can reproduce it during busy periods."}
     ],
     faqs: [
-      { q: 'Is film or a lid better for delivery?', a: 'For full or shaken drinks, a heat-sealed film is usually more spill-resistant. Many brands combine both: seal the film, then add a dome lid.' },
-      { q: 'Do you supply cup carriers?', a: 'Yes. We provide carriers and sleeves alongside our cup lines to keep drinks upright during delivery.' }
+      {"q": "Is a film seal or a lid better for delivery?", "a": "The choice depends on the drink, closure opening and equipment. Trial the intended combination with a filled sample."},
+      {"q": "Can one carrier hold both sample cups?", "a": "Check the carrier well dimensions against each cup and test the loaded set. Their base diameters differ."}
     ]
   },
+
   'us-standard-98mm-pet-cups-guide': {
-    title: '98mm PET Cups: The Sourcing Standard for the US Beverage Market',
-    description: 'Why 98mm is the go-to caliber for the US beverage industry. Compare verified PET cup specifications from 12oz to 24oz.',
-    date: '2026-08-28',
-    author: 'Claropack Sourcing Advisor',
-    excerpt: '98mm is the dominant caliber in North America. This guide covers verified 98mm PET specifications for 12oz to 24oz models.',
+    title: "98mm PET Cups for US Beverage Buyers",
+    description: "Compare 98mm PET cup models by dimensions, capacity, weight and carton quantity. Plan samples for US drink menus and check lid fit.",
+    date: "2026-08-28",
+    dateModified: "2026-12-28",
+    author: "Claropack Sourcing Advisor",
+    excerpt: "For US beverage sourcing, start with the drink volume and the complete 98mm model row. Check the actual rim and closure before standardizing your menu.",
     quickFacts: [
-      { label: 'US Standard', value: '98 mm caliber' },
-      { label: 'Capacities', value: '12oz, 16oz, 20oz, 24oz' },
-      { label: 'Weight Range', value: '10.5g - 16.5g' },
-      { label: 'Carton', value: '1000 pcs' }
+      {"label": "Rim reference", "value": "98 mm"},
+      {"label": "Listed capacities", "value": "400 to 700 ml in this selection"},
+      {"label": "Carton quantity", "value": "1,000 pcs per listed model"}
     ],
     content: [
-      {
-        type: 'comparison',
-        h2: '98mm Series Specifications',
-        body: 'Verified PET specifications for the North American standard 98mm series.',
-        table: {
-          head: ['Model', 'Caliber', 'Capacity', 'Height', 'Weight', 'Carton'],
-          rows: [
-            ['98-12oz', '98 mm', '12 oz', '85 mm', '10.5 g', '1000 pcs'],
-            ['98-16oz', '98 mm', '16 oz', '121 mm', '14.0 g', '1000 pcs'],
-            ['98-20oz', '98 mm', '20 oz', '140 mm', '15.5 g', '1000 pcs'],
-            ['98-24oz', '98 mm', '24 oz', '153 mm', '16.5 g', '1000 pcs']
-          ]
-        }
-      }
+      {"type": "text", "h2": "Start With the Serving Recipe", "body": "A US menu size in fluid ounces describes volume. The catalog lists these cups in milliliters. A 16 US fl oz serving is about 473 ml and a 20 US fl oz serving is about 591 ml. Measure the liquid, ice and toppings in your finished recipe, then leave room for the closure. A nominal capacity does not establish the usable fill line."},
+      {"type": "comparison", "h2": "98mm Models to Compare", "body": "Dimensions are listed as rim, height and base in millimeters. The two 500 ml options have different heights, which can matter under a dispenser or in a carrier.", "table": {"head": ["Model", "Capacity", "Dimensions", "Weight", "Carton"], "rows": [["98-400 PET", "400 ml", "98 × 106 × 54 mm", "11.5 g", "1,000 pcs"], ["98-500 A PET", "500 ml", "98 × 126 × 62 mm", "13.5 g", "1,000 pcs"], ["98-500 B PET", "500 ml", "98 × 121 × 62 mm", "13.5 g", "1,000 pcs"], ["98-530 PET", "530 ml", "98 × 98 × 75 mm", "13.5 g", "1,000 pcs"], ["98-600 PET", "600 ml", "98 × 142 × 60 mm", "16 g", "1,000 pcs"], ["98-700 PET", "700 ml", "98 × 154 × 60 mm", "16.5 g", "1,000 pcs"]]}},
+      {"type": "text", "h2": "Sample Before Consolidating Lids", "body": "Ask for the exact lid profile and a sample for each shortlisted model. Check seating around the full rim, then fill the cup and carry it in your intended packaging. Share your menu sizes, closure style, order quantity and destination when requesting a quote. Confirm any printing area and production tolerances on the final drawing."},
+      {"type": "text", "h2": "Plan a Menu Trial", "body": "For a two-size iced coffee menu, compare the 500 ml A and B samples with the same recipe. Record the filled height and check whether staff can remove each cup from the dispenser without catching the lid. Keep the model code with the approved artwork and lid sample."}
     ],
     faqs: [
-      { q: 'Is 98mm the standard for US coffee shops?', a: 'Yes. It allows you to use one lid size across 12oz, 16oz, 20oz and 24oz cups.' }
+      {"q": "Is 98mm a US standard?", "a": "It is a nominal rim size to consider. Check the requirements of your existing lids and equipment before choosing a model."},
+      {"q": "Can all 98mm cups share a lid?", "a": "A shared nominal diameter does not establish fit. Test the selected lid on each model."}
     ]
   },
+
   'pet-cups-cold-chain-performance': {
-    title: 'How PET Cups Perform in Cold-Chain and Iced-Drink Service',
-    description: 'Why PET is the material of choice for cold beverages and chilled logistics. Understand PET temperature limits and clarity.',
-    date: '2026-08-29',
-    author: 'Claropack Experts',
-    excerpt: 'Cold drinks and chilled transport put specific demands on a cup. This guide explains why PET suits iced-drink service and cold-chain handling.',
+    title: "PET Cups for Chilled Drinks and Cold Delivery",
+    description: "Compare PET cold cup dimensions and carton counts for chilled service. Plan handling and sample checks before ordering.",
+    date: "2026-08-29",
+    dateModified: "2026-12-28",
+    author: "Claropack Experts",
+    excerpt: "For chilled drinks, evaluate cup fit, handling and condensation in the conditions your team actually uses. Catalog measurements help plan the trial.",
     quickFacts: [
-      { label: 'Material', value: 'PET (Food-grade)' },
-      { label: 'Temp Limit', value: 'Cold use only' },
-      { label: 'Transparency', value: 'High clarity condensation' },
-      { label: 'Carton Quantities', value: '2000, 1000, 600 pcs' }
+      {"label": "Material", "value": "PET cold cup series"},
+      {"label": "Planning data", "value": "Dimensions and carton counts"},
+      {"label": "Temperature use", "value": "Confirm for the selected model"}
     ],
     content: [
-      {
-        type: 'comparison',
-        h2: 'PET Specification vs Logistics Planning',
-        body: 'Use these verified specs to plan your cold-chain batching and delivery loads.',
-        table: {
-          head: ['Model', 'Capacity', 'Weight', 'Carton'],
-          rows: [
-            ['74-7401', '3 oz', '3.8 g', '2000 pcs'],
-            ['9301', '12 oz', '11 g', '1000 pcs'],
-            ['95-9507', '16 oz', '14 g', '1000 pcs'],
-            ['107-10703', '30 oz', '19 g', '600 pcs']
-          ]
-        }
-      }
+      {"type": "text", "h2": "Define the Chilled Service Conditions", "body": "Record the drink temperature at filling, expected holding time and transport conditions. Include ice, toppings and any time spent in a chilled display. Ask the supplier for written use limits for the exact model. Freezing a filled cup is a separate condition that needs confirmation."},
+      {"type": "comparison", "h2": "PET Models for Handling and Carton Planning", "body": "The listed dimensions show rim, height and base. Use these rows to compare the space needed at the counter and in a carrier.", "table": {"head": ["Model", "Capacity", "Dimensions", "Weight", "Carton"], "rows": [["95-400 PET", "400 ml", "95 × 106 × 58 mm", "11.5 g", "1,000 pcs"], ["95-500 PET", "500 ml", "95 × 126 × 60 mm", "13.5 g", "1,000 pcs"], ["98-700 PET", "700 ml", "98 × 154 × 60 mm", "16.5 g", "1,000 pcs"], ["107-1000 PET A", "1,000 ml", "107 × 178 × 72 mm", "20.5 g", "600 pcs"]]}},
+      {"type": "text", "h2": "Check the Filled Sample After Holding", "body": "Fill and close samples using the intended recipe and equipment. Observe condensation on the outside, label adhesion and grip during handling. After the planned holding period, inspect the cup and closure and record any changes. Use the carton counts to estimate ordering quantities, then request carton dimensions for storage and freight planning. Confirm the selected lid and temperature specification before committing to a bulk order."},
+      {"type": "text", "h2": "Plan a Small Handling Trial", "body": "Compare a freshly filled sample with one held for the planned service interval. Record the display conditions and photograph the label and closure at both points. Repeat with the carrier used on the delivery route. Keep the results with the model specification when reviewing a change in cup size."}
     ],
     faqs: [
-      { q: 'Can PET handle cold/frozen drinks?', a: 'For chilled drinks, request a PET cold cup sample. Freezing is a separate condition of use. Ask for written confirmation before freezing a filled cup.' }
+      {"q": "Can I freeze a filled PET cup?", "a": "Ask for written confirmation for the selected model and freezing conditions before doing so."},
+      {"q": "Does the carton count tell me the storage footprint?", "a": "No. Request outer carton dimensions and packing details for the selected model."}
     ]
   },
+
   'hot-drink-cup-selection-guide': {
+    dateModified: "2026-12-28",
     title: 'Hot Drink Cup Selection: PP, Double-Wall & Ripple-Wall',
     description: 'Choose hot drink cups by material, wall construction, insulation and grip. Compare injection PP with double-wall and ripple-wall paper options.',
     date: '2026-08-31',
@@ -927,6 +770,7 @@ export const posts = {
     ]
   },
   'custom-printed-cups-guide': {
+    dateModified: "2026-12-28",
     title: 'Custom Printed Cups: Logo, MOQ & Artwork Guide',
     description: 'Plan custom printed PET, PP and paper cups. Review artwork, printing method, model selection and commercial details to confirm before production.',
     date: '2026-09-05',
@@ -977,6 +821,7 @@ export const posts = {
     ]
   },
   'coffee-cup-sizes-guide': {
+    dateModified: "2026-12-28",
     title: 'Coffee Cup Sizes Chart: 8oz vs 12oz vs 16oz',
     description: 'Compare coffee cup sizes in an 8oz, 12oz and 16oz chart. See hot paper cup and iced PET routes, then plan a clear size and lid system for your menu.',
     date: '2026-09-05',
@@ -1028,56 +873,31 @@ export const posts = {
     ]
   },
   'food-grade-cups-fda-guide': {
-    title: 'Are Plastic Cups Food Safe? PET, PP and FDA Food-Grade Explained',
-    description: 'Understand food-grade PET and PP cups, recycling codes and temperature boundaries. Use this checklist to confirm food-contact documents for your market.',
-    date: '2026-09-05',
-    author: 'Claropack Technical Team',
-    excerpt: 'Food safety is the first question serious buyers ask. This guide explains food-grade PET and PP, recycling codes, temperature limits and what to confirm with any cup supplier.',
+    title: "PET and PP Cups for Food Contact in the US",
+    description: "Check food-contact documents for a specific PET or PP cup and lid. Match the product, food type, temperature and contact time to your purchase.",
+    date: "2026-09-05",
+    author: "Claropack Technical Team",
+    excerpt: "Start with the cup code, lid code and intended food. A resin name alone cannot tell a buyer which uses the supplier has documented.",
     quickFacts: [
-      { label: 'PET Material', value: 'Food-grade, recycling code 1' },
-      { label: 'PP Material', value: 'Food-grade, recycling code 5' },
-      { label: 'PET Temp Limit', value: 'Cold use only' },
-      { label: 'PP Temp Limit', value: 'Confirm per model' }
+      {"label": "Product identity", "value": "Cup and closure codes"},
+      {"label": "Conditions", "value": "Food, time and temperature"},
+      {"label": "Evidence", "value": "Documents for this use"}
     ],
     content: [
-      {
-        type: 'text',
-        h2: 'What "Food-Grade" Actually Means',
-        body: 'Food-grade means the material is manufactured from food-contact-approved resin and is intended for direct contact with beverages. Both PET and PP used for beverage cups are standard food-contact plastics. The key for buyers is to confirm the resin grade and to match the material to the drink temperature, since using a cup outside its temperature range is the most common safety mistake.'
-      },
-      {
-        type: 'comparison',
-        h2: 'PET vs PP: Food-Safety Profile',
-        body: 'A material-level comparison to inform your food-safety and sourcing decisions.',
-        table: {
-          head: ['Property', 'PET', 'PP'],
-          rows: [
-            ['Recycling code', '1 (PETE)', '5 (PP)'],
-            ['Food contact', 'Food-grade resin', 'Food-grade resin'],
-            ['Temperature use', 'Cold service', 'Confirm model rating'],
-            ['Typical drinks', 'Iced coffee, juice, boba', 'Hot tea, hot coffee, hot & cold'],
-            ['Clarity', 'Crystal clear', 'Clear to frosted']
-          ]
-        }
-      },
-      {
-        type: 'text',
-        h2: 'Temperature Is a Safety Boundary',
-        body: 'Give the supplier your recipe, filling temperature and expected holding time. Ask for documentation covering the exact cup and closure in the destination market. Keep PET cold cups for cold service.'
-      },
-      {
-        type: 'text',
-        h2: 'What to Confirm With Any Supplier',
-        body: 'Before ordering, confirm the resin is food-grade, ask which market certifications apply to your destination, and match each cup to its intended drink temperature. A responsible supplier will state the material grade and temperature range for every cup line rather than making blanket claims.'
-      }
+      {"type": "comparison", "h2": "What should a US buyer ask for?", "body": "FDA guidance describes how to check the identity, specifications and use limitations of substances in a food-contact material. Ask the manufacturer which basis applies to the specific product and request supporting records for your intended use. A letter of guaranty is one document a buyer can ask the manufacturer to provide.", "table": {"head": ["Order detail", "What to send", "What to check"], "rows": [["Cup and lid", "Model codes and materials", "Documentation identifies the same items"], ["Contents", "Recipe and ingredients", "Scope covers the intended food"], ["Service", "Filling temperature and holding time", "Stated conditions cover your use"], ["Design changes", "Colors, decoration and liner", "Evidence applies to the final construction"]]}},
+      {"type": "text", "h2": "How to review a notification reference", "body": "If the supplier cites a food contact notification, check the named manufacturer, substance and stated conditions. Ask how the material used for the proposed order relates to that notification. Record any gaps before approval."},
+      {"type": "text", "h2": "What changes when the recipe changes?", "body": "An iced coffee and a hot milk drink can involve different filling and holding conditions. Send the revised recipe and temperatures with the original order code. Request an updated review for the cup, closure and any lining before using the same packaging for the new drink."}
     ],
     faqs: [
-      { q: 'Are PET and PP cups food safe?', a: 'Request the food-contact documents for the selected model, intended food, time and temperature. The resin name alone cannot establish suitability.' },
-      { q: 'What do the recycling numbers mean?', a: 'PET cups are code 1 (the most widely recycled plastic) and PP cups are code 5. Both are food-contact plastics; recyclability depends on local facilities.' },
-      { q: 'Why can\'t I put hot coffee in a PET cup?', a: 'Claropack lists PET cold cups for cold beverages. Ask for a cup and lid rated for your hot coffee service.' }
-    ]
+      {"q": "Does a resin code establish food-contact suitability?", "a": "No. Match the documents to the specific product and conditions of use."},
+      {"q": "What if the paperwork only describes the cup?", "a": "Request the corresponding evidence for the lid and any other components that will contact the food or drink."}
+    ],
+    sources: [["FDA guidance on food-contact material components", "https://www.fda.gov/food/packaging-food-contact-substances-fcs/determining-regulatory-status-components-food-contact-material"]],
+    dateModified: "2026-12-28"
   },
+
   'cup-accessories-sleeves-carriers-guide': {
+    dateModified: "2026-12-28",
     title: 'Cup Accessories Guide: Sleeves, Carriers, Trays and Straws',
     description: 'A sourcing guide to cup accessories — sleeves, cup carriers, trays and straws — that complete a takeaway and delivery packaging program alongside your cups and lids.',
     date: '2026-09-05',
@@ -1128,6 +948,7 @@ export const posts = {
     ]
   },
   'clear-vs-frosted-pp-cups-guide': {
+    dateModified: "2026-12-28",
     title: 'Clear vs Frosted PP Cups: Which Finish Fits Your Brand',
     description: 'Compare clear and frosted injection PP cups for your beverage brand. Understand how finish affects premium perception, drink visibility and shelf differentiation.',
     date: '2026-09-05',
@@ -1178,6 +999,7 @@ export const posts = {
     ]
   },
   'cup-moq-small-order-guide': {
+    dateModified: "2026-12-28",
     title: 'Cup MOQ Explained: How to Start Small With Custom Cups',
     description: 'Understand minimum order quantity (MOQ) for disposable cups. Learn how the custom-print MOQ works and how small brands can start lean before scaling.',
     date: '2026-09-05',
@@ -1228,58 +1050,34 @@ export const posts = {
     ]
   },
   'smoothie-and-slush-cup-sizes-guide': {
-    title: 'Smoothie and Slush Cup Sizes in oz and mL',
-    description: 'Compare 16oz, 22oz and 32oz smoothie and slush cup sizes in oz and ml. Review clear PET and dome-lid questions for thick or layered drinks.',
-    date: '2026-09-06',
-    dateModified: '2026-09-06',
-    author: 'Claropack Sourcing Advisor',
-    excerpt: 'Smoothies and slushies need taller cups and dome lids to show off texture and hold toppings. Here is how to size your smoothie menu using the same standard calibers as your boba range.',
+    title: "Smoothie and Slush Cup Sizes Guide",
+    description: "Compare listed PET and PP capacities for smoothie and slush menus using recipe fill and headspace.",
+    date: "2026-09-06",
+    dateModified: "2026-12-28",
+    author: "Claropack Sourcing Advisor",
+    excerpt: "Choose a smoothie or slush cup by testing the actual recipe volume, topping allowance and closure.",
     quickFacts: [
-      { label: 'Regular', value: '16 oz / 500 ml' },
-      { label: 'Large', value: '22 oz / 700 ml' },
-      { label: 'Jumbo', value: '32 oz / 960 ml' },
-      { label: 'Best Material', value: 'Crystal-clear PET' },
-      { label: 'Recommended Lid', value: 'Dome lid (space for toppings)' },
-      { label: 'Standard Caliber', value: '95 mm / 98 mm' }
+      {"label": "16 US fl oz", "value": "About 473 ml"},
+      {"label": "20 US fl oz", "value": "About 591 ml"},
+      {"label": "24 US fl oz", "value": "About 710 ml"}
     ],
     content: [
-      {
-        type: 'text',
-        h2: 'Why Smoothie Cups Differ from Standard Cups',
-        body: 'Smoothies, slushies and blended fruit drinks are thicker and often layered, so they present best in a tall, crystal-clear cup that shows the color and texture. A dome lid adds headroom for whipped cream, fruit or granola toppings. Because blended drinks are served cold, clear PET is the natural fit — the same material used for iced tea and fruit tea. This lets you standardize one cup family across your cold menu.'
-      },
-      {
-        type: 'comparison',
-        h2: 'Smoothie & Slush Cup Size Chart',
-        body: 'Recommended smoothie and slush sizes in both oz and ml, with the caliber and lid style that works best for each.',
-        table: {
-          head: ['Size', 'oz', 'ml', 'Caliber', 'Suggested Lid'],
-          rows: [
-            ['Regular', '16 oz', '500 ml', '95 mm', 'Dome lid'],
-            ['Large', '22 oz', '700 ml', '95 mm', 'Dome lid'],
-            ['Jumbo', '32 oz', '960 ml', '107 mm', 'Dome lid'],
-            ['Kids', '12 oz', '360 ml', '90 / 95 mm', 'Flat lid']
-          ]
-        }
-      },
-      {
-        type: 'text',
-        h2: 'Match Your Smoothie Cups to the Rest of Your Menu',
-        body: 'If you already run a bubble tea or iced coffee menu, you can keep the same 95mm caliber for most smoothie sizes so a single lid and sealing film covers everything. For the full boba-side breakdown, see our bubble tea cup sizes chart. For the cups themselves, our crystal-clear PET cold cups page lists verified capacities and dimensions — request a quote once you have picked your sizes.'
-      }
+      {"type": "text", "h2": "Measure your serving size", "body": "A menu size may refer to the drink portion or the cup capacity. For a blended smoothie, measure the finished recipe and allow room for your intended topping or lid. For a slush, test the portion using your dispensing process and normal holding conditions."},
+      {"type": "comparison", "h2": "Catalog starting points", "body": "These listed capacities are useful for sample selection. Verify usable fill with your recipe.", "table": {"head": ["Model", "Capacity", "Rim"], "rows": [["95-500 PET", "500 ml", "95 mm"], ["95-600 PET", "600 ml", "95 mm"], ["95-700 PET", "700 ml", "95 mm"], ["90-700 U PP", "700 ml", "90 mm"]]}},
+      {"type": "text", "h2": "Check the topping and opening", "body": "If a smoothie includes a raised topping, request a dome option for the exact cup and check the available headroom. For a slush with a wide straw, verify the opening dimensions with your selected straw. Trial the filled cup in the carrier used for takeaway orders."},
+      {"type": "text", "h2": "Plan the purchase", "body": "Compare carton quantities and the price of the complete cup and closure combination. Request written use conditions for the selected model. When the drink is dispensed cold, test the actual service process before committing to a large order."}
     ],
     faqs: [
-      { q: 'What size cup is best for smoothies?', a: 'The 16oz (500ml) and 22oz (700ml) are the most popular smoothie sizes. Use 32oz (960ml) for sharing or promotional drinks.' },
-      { q: 'Should I use a dome lid for smoothies?', a: 'Yes. Dome lids add headroom for toppings like whipped cream, fruit and granola, which flat lids cannot accommodate.' },
-      { q: 'Which material is best for slush and smoothies?', a: 'Crystal-clear PET is ideal for cold blended drinks because it shows the color and layers clearly and performs well at low temperatures.' },
-      { q: 'Can I use the same caliber as my boba cups?', a: 'Yes. Standardizing on the 95mm caliber lets you use one lid and one sealing film across smoothies, boba and iced coffee.' }
+      {"q": "Is 500 ml the same as 16 US fl oz?", "a": "16 US fl oz is about 473 ml. Check headspace and usable fill with a sample."},
+      {"q": "How do I choose a dome lid?", "a": "Confirm the cup rim profile and test the lid with the topping and straw."}
     ]
   },
+
   'sustainable-cup-sourcing-guide': {
     title: 'Sustainable Cup Sourcing for Cafés and Distributors',
     description: 'Compare PLA, paper and recyclable plastic cups. Review certification questions, disposal routes and cost trade-offs before selecting a sustainable packaging line.',
     date: '2026-09-06',
-    dateModified: '2026-09-06',
+    dateModified: '2026-12-28',
     author: 'Claropack Sourcing Advisor',
     excerpt: 'Eco-conscious buyers want greener cups without blowing the budget. Here is how PLA, paper and recyclable plastic compare, and what to verify before you place a sustainable cup order.',
     quickFacts: [
@@ -1326,7 +1124,7 @@ export const posts = {
     title: 'Cafe Cup Buying Guide: Materials, Lids, MOQ & Suppliers',
     description: 'A procurement guide for cafes choosing materials, lids, MOQ, custom printing and suppliers. Use the separate coffee cup sizes chart for 8oz, 12oz and 16oz sizing.',
     date: '2026-09-06',
-    dateModified: '2026-09-06',
+    dateModified: '2026-12-28',
     author: 'Claropack Sourcing Advisor',
     excerpt: 'Opening or restocking a cafe? This guide walks through every cup decision — material, size, lid, MOQ and branding — and links to the detailed reference for each step.',
     quickFacts: [
@@ -1376,61 +1174,28 @@ export const posts = {
     ]
   },
   'cup-custom-printing-methods-guide': {
-    title: 'Custom Cup Printing: Offset vs Silk Screen',
-    description: 'Compare offset and silk screen printing for PET, PP and paper cups. Review color, artwork, MOQ and method questions before approving production.',
-    date: '2026-09-09',
-    author: 'Claropack Branding Team',
-    excerpt: 'Your cup is a walking billboard. We compare the two most common printing methods—Offset and Silk Screen—to help you choose the right one for your logo and budget.',
+    title: "Offset vs Screen Printing for Custom Cups",
+    description: "Compare offset and screen printing for cup artwork. Review fine detail, color matching and production samples before placing an order.",
+    date: "2026-09-09",
+    author: "Claropack Branding Team",
+    excerpt: "Use one design and the same cup model to compare print methods. Look at fine lines, solid areas and registration on a filled cup.",
     quickFacts: [
-      { label: 'Custom MOQ', value: 'From 1,000 pcs per size' },
-      { label: 'Offset Printing', value: 'High speed, full color, cost-effective for large runs' },
-      { label: 'Silk Screen', value: 'Vibrant spot colors, best for simple logos' },
-      { label: 'Lead Time', value: '7-15 days after artwork approval' }
+      {"label": "Starting point", "value": "Exact cup model"},
+      {"label": "Artwork", "value": "Vector file and colors"},
+      {"label": "Approval", "value": "Printed sample"}
     ],
     content: [
-      {
-        type: 'text',
-        h2: 'Why the Printing Method Matters',
-        body: 'In the beverage industry, branding is everything. A high-quality print on your cups, lids, or sealing film reinforces your brand identity and makes your drinks look premium. However, not all printing methods are created equal. The choice between offset and silk screen depends on your logo design, the number of colors, and your total order volume.'
-      },
-      {
-        type: 'comparison',
-        h2: 'Offset vs. Silk Screen Printing',
-        body: 'Based on our production lines, here is a direct comparison of the two primary printing methods used for Claropack cups.',
-        table: {
-          head: ['Feature', 'Offset Printing', 'Silk Screen Printing'],
-          rows: [
-            ['Best For', 'Complex designs, full color', 'Simple logos, spot colors'],
-            ['Color Accuracy', 'High (CMYK or Pantone)', 'Excellent (Vibrant spot colors)'],
-            ['Ink Texture', 'Thin, smooth layer', 'Thicker, slightly raised'],
-            ['MOQ', 'From 1,000 pcs', 'From 1,000 pcs'],
-            ['Cost Advantage', 'Cheaper for bulk orders', 'Competitive for spot colors']
-          ]
-        }
-      },
-      {
-        type: 'text',
-        h2: 'Offset Printing: The Full-Color Choice',
-        body: 'Offset printing is the industry standard for full-color or highly detailed designs. It uses CMYK or multiple Pantone plates to transfer ink with high precision. If your logo has gradients, shadows, or more than three colors, offset printing on PET or PP cups provides the most professional result at a high production speed.'
-      },
-      {
-        type: 'text',
-        h2: 'Silk Screen Printing: Vibrant and Bold',
-        body: 'Silk screen printing (often called spot color printing) is ideal for bold, simple logos with 1 or 2 colors. Because the ink is applied through a mesh screen, it results in a thicker, more vibrant color layer that pops against the clear cup. It is a favorite for craft coffee shops and minimalist tea brands that want a tactile, high-contrast logo.'
-      },
-      {
-        type: 'text',
-        h2: 'Getting the Artwork Ready',
-        body: 'Regardless of the method, high-quality printing starts with high-quality artwork. We require vector files (AI, PDF, or EPS) to ensure the sharpest possible print. Our team provides a free print layout for your approval before bulk production begins. See our custom printed cups guide for a full checklist of artwork requirements.'
-      }
+      {"type": "comparison", "h2": "Which method should I ask about?", "body": "Start with the feature that matters most to your brand. Fine lettering, a large solid mark and a shaded illustration each put different demands on a printer. Confirm which processes are available on the material and shape you selected.", "table": {"head": ["Design feature", "Ask about", "Sample check"], "rows": [["Simple spot color logo", "Screen printing", "Edges and ink coverage"], ["Multiple colors and fine details", "Offset printing", "Registration and small type"], ["Opaque artwork on clear plastic", "White backing options", "Contrast over the filled drink"]]}},
+      {"type": "text", "h2": "Test the difficult part first", "body": "Provide a small section of the artwork at actual size, including your thinnest line and smallest lettering. Compare the proof under shop lighting with the darkest and lightest drinks you plan to serve. Rotate the cup to see where the artwork meets around the back."},
+      {"type": "text", "h2": "Request a production plan", "body": "Ask for the maximum printable area, color count, setup charge and minimum for each model. Request a schedule covering proof approval, physical sampling, production and dispatch. Clarify when the quoted lead time starts."}
     ],
     faqs: [
-      { q: 'What is the MOQ for printed cups?', a: 'At Claropack, our custom logo printing starts at just 1,000 pieces per size, making branded packaging accessible for new and small brands.' },
-      { q: 'How many colors can I print?', a: 'Most standard runs support 1-4 colors. For full-color designs or photographic prints, we use multi-color offset printing. Share your artwork with us for a specific color count check.' },
-      { q: 'Do you charge a plate fee?', a: 'There is a one-time plate/setup fee per color for new designs. This fee is not charged on exact re-orders within a certain timeframe.' },
-      { q: 'Can you print on the bottom of the cup?', a: 'Printing is primarily done on the side walls. For bottom printing or embossed logos, custom mold development is required. Contact us to discuss specialty requirements.' }
-    ]
+      {"q": "How many colors can I print?", "a": "Send the artwork for process review. The available number of colors and the treatment of a white base depend on the equipment and model."},
+      {"q": "Can I use the same file for two sizes?", "a": "Keep one master file and request a separate layout proof for each cup profile."}
+    ],
+    dateModified: "2026-12-28"
   },
+
   'pet-dessert-cups-sourcing-guide': {
     title:'PET Dessert Cups for Parfaits, Fruit and Tasting Portions',
     description:'Choose a takeaway dessert cup by measured portion, topping height and lid profile. Compare small PET cups with larger PP dessert and fruit buckets.',
@@ -1454,600 +1219,294 @@ export const posts = {
     ]
   },
   'u-shape-pet-vs-pp-cups-comparison': {
-    title: 'U-Shape PET vs PP Cups: Rounded-Bottom Guide',
-    description: 'Compare U-shape PET and PP cups by clarity, rigidity and model-specific fit questions for boba and fruit tea packaging.',
-    date: '2026-09-12',
-    author: 'Claropack Sourcing Advisor',
-    excerpt: 'The "U-Shape" or "Fat Cup" has become the visual signature of premium bubble tea. Learn how to choose between crystal-clear thermoformed PET and rigid injection-molded PP for your rounded-bottom drink menu.',
+    title: "U-Shape PET vs PP Cups Comparison",
+    description: "Compare listed U-shape PET and injection PP models by dimensions, weight and carton count.",
+    date: "2026-09-12",
+    author: "Claropack Sourcing Advisor",
+    excerpt: "Compare like-sized U-shape models using their actual catalog dimensions and plan a closure trial for each material.",
     quickFacts: [
-      { label: 'PET U-Shape', value: 'Crystal clear, lightweight, 90/95mm' },
-      { label: 'PP U-Shape', value: 'Rigid wall, heavy-duty, 95mm' },
-      { label: 'Sealing', value: 'Compatible with standard machines' },
-      { label: 'Standard Caliber', value: '95 mm' }
+      {"label": "Example rim", "value": "90 mm"},
+      {"label": "Example capacity", "value": "500 ml"},
+      {"label": "Cartons", "value": "PET 1,000 pcs, PP 500 pcs"}
     ],
     content: [
-      {
-        type: 'text',
-        h2: 'Visual Signature of Premium Boba',
-        body: 'The U-shape cup has redefined the aesthetic of boba and fruit tea. Its rounded base allows boba pearls and layered syrups to settle naturally, creating the "Instagrammable" look that premium brands command. Choosing the right material for this format depends on your menu\u2019s temperature range and the tactile experience you want to provide.'
-      },
-      {
-        type: 'comparison',
-        h2: 'PET vs PP U-Shape Specification Comparison',
-        body: 'Both materials are available in the U-shape format. Use the table below to compare the technical differences before standardizing your menu.',
-        table: {
-          head: ['Feature', 'PET U-Shape', 'Injection PP U-Shape'],
-          rows: [
-            ['Transparency', 'Exceptional (Glass-like)', 'High (Slightly matte)'],
-            ['Heat Resistance', 'Cold only (<60\u00b0C)', 'Hot & Cold (<100\u00b0C)'],
-            ['Rigidity', 'Flexible', 'High / Non-deforming'],
-            ['Calibers', '90 mm / 95 mm', '95 mm']
-          ]
-        }
-      },
-      {
-        type: 'text',
-        h2: 'Operating and Sealing Planning',
-        body: 'Standardizing on the 95mm caliber for your U-shape program allows you to use one lid size and one sealing film type across both PET and PP lines. This simplifies store-level operations and reduces inventory holding costs for multi-unit chains.'
-      }
+      {"type": "text", "h2": "Compare the complete models", "body": "For a cold beverage program, the 90-500 U PET and 90-500 U PP provide a useful starting pair. Both list 500 ml and a 90 mm rim. Their dimensions differ, so check your carrier and dispenser using physical samples."},
+      {"type": "comparison", "h2": "Catalog comparison", "body": "The carton counts affect how many cartons you need for the same number of cups.", "table": {"head": ["Specification", "90-500 U PET", "90-500 U PP"], "rows": [["Height", "118 mm", "125 mm"], ["Base", "62 mm", "65 mm"], ["Listed weight", "13.5 g", "15 g"], ["Carton quantity", "1,000 pcs", "500 pcs"], ["Cartons for 5,000 cups", "5", "10"]]}},
+      {"type": "text", "h2": "Evaluate the drink presentation", "body": "For a fruit tea launch, fill both samples with the same recipe. Compare the appearance of fruit layers under your shop lighting and check the handling experience with condensation. Ask the supplier for the intended temperature conditions and relevant product documents for each model."},
+      {"type": "text", "h2": "Plan separate fit checks", "body": "A shared nominal rim does not establish a shared closure. Request the proposed lid or film for each cup and test it with your equipment. Compare landed cost using actual carton dimensions, freight and any printing requirements."}
     ],
     faqs: [
-      { q: 'Can I use the same lids for PET and PP U-shape cups?', a: 'Yes, as long as the caliber matches. Our 95mm PET U-shape and 95mm PP U-shape both fit standard 95mm dome or flat lids.' },
-      { q: 'Is the U-shape cup more expensive?', a: 'Typically, U-shape formats carry a small premium over traditional tapered cups due to the tooling and production speeds, but the ROI in brand positioning often justifies the cost.' },
-      { q: 'Which material is better for fruit tea?', a: 'For cold fruit teas where color visibility is the priority, PET is the standard. For warm fruit teas or boba, injection PP is required.' }
-    ]
+      {"q": "Which example has the shorter height?", "a": "The 90-500 U PET lists 118 mm, compared with 125 mm for the PP model."},
+      {"q": "Can both use one lid?", "a": "Confirm the exact rim profiles and test the proposed lid on each model."}
+    ],
+    dateModified: "2026-12-28"
   },
-  'pet-cup-printing-design-guide': {
 
-    title: 'PET Cup Printing Guide: 5 Design Tips to Avoid Distorted Logos',
-    description: 'Design clearer PET cup artwork with safe print margins, color contrast and artwork preparation questions for custom production.',
-    date: '2026-09-12',
-    author: 'Claropack Design Team',
-    excerpt: 'A great logo can look terrible if not adjusted for a curved, transparent cup. This guide shares 5 factory-verified tips for designing crisp, vibrant branded PET cups.',
+  'pet-cup-printing-design-guide': {
+    title: "PET Cup Artwork Guide for Clear Plastic Cups",
+    description: "Prepare artwork for a tapered PET cup. Review print width, contrast, seams and sample approval with your exact model and drink.",
+    date: "2026-09-12",
+    author: "Claropack Design Team",
+    excerpt: "Check a logo on a filled cup before approving the print. A mark that reads well over milk can disappear over iced coffee.",
     quickFacts: [
-      { label: 'Artwork Format', value: 'Vector (AI, PDF, EPS)' },
-      { label: 'Min Color MOQ', value: '1,000 pcs per size' },
-      { label: 'Max Colors', value: 'Up to 6 colors offset' },
-      { label: 'Print Area', value: 'Approx. 80% of cup height' }
+      {"label": "Source file", "value": "Vector artwork"},
+      {"label": "Layout", "value": "Model-specific template"},
+      {"label": "Test", "value": "Light and dark drinks"}
     ],
     content: [
-      {
-        type: 'text',
-        h2: 'Why Transparent Printing is Different',
-        body: 'Designing for a PET cup is not the same as designing for white paper. Because PET is crystal clear, the color of your drink becomes the background for your logo. A light yellow logo may disappear on orange juice, and a thin font might get lost against the condensation of a cold drink. Successful branding requires understanding these material-specific constraints.'
-      },
-      {
-        type: 'comparison',
-        h2: 'Design Checkpoints for PET Cups',
-        body: 'Follow these 5 verified checkpoints to ensure your brand translates perfectly from your screen to the physical cup.',
-        table: {
-          head: ['Checkpoint', 'Requirement', 'Why It Matters'],
-          rows: [
-            ['1. Vector Format', 'AI / EPS / Vector PDF', 'Ensures sharp edges at any scale'],
-            ['2. Color Opacity', 'High-density ink', 'Prevents "wash out" on clear plastic'],
-            ['3. Safe Margins', '15mm from rim/base', 'Avoids distortion from cup curvature'],
-            ['4. Text Size', 'Min. 6pt font', 'Keeps fine details legible after printing'],
-            ['5. Overlap', 'Limit color trap', 'Maintains alignment on high-speed lines']
-          ]
-        }
-      },
-      {
-        type: 'text',
-        h2: 'Accounting for Cup Curvature',
-        body: 'Every disposable cup is slightly tapered (wider at the top, narrower at the base). If you apply a perfectly straight rectangular design to a tapered cup, it will appear to "frown" or curve downwards. Our design team provides free layout templates that automatically compensate for this curvature, ensuring your logo looks perfectly level when the cup is full.'
-      },
-      {
-        type: 'text',
-        h2: 'Color Strategy for Clear Packaging',
-        body: 'When printing on PET, we recommend bold, solid colors. White under-printing is an option if you need your logo to stay opaque regardless of the drink color inside. For brands using our low 1,000-piece MOQ service, sticking to 1 or 2 spot colors is the most cost-effective way to get a premium, high-contrast look.'
-      }
+      {"type": "comparison", "h2": "How to prepare artwork for a tapered cup", "body": "Ask for the template for your exact cup model. The rim, taper and available print height determine the placement. Keep a copy of the editable artwork and send the supplier a reference PDF showing the intended appearance.", "table": {"head": ["Part of design", "What to send", "What to review"], "rows": [["Logo", "Vector file and width", "Front alignment"], ["Small type", "Outlined text", "Readability at actual size"], ["Wrap", "Seam location", "Gap or overlap"], ["Colors", "Reference swatches", "White backing and contrast"]]}},
+      {"type": "text", "h2": "Check curved text and the seam", "body": "Place a paper proof around a blank sample to review the approximate size and front position. Ask the printer to apply the required distortion correction. Compare the printed sample from the front, then rotate it to check where a wrap ends."},
+      {"type": "text", "h2": "Approve the filled sample", "body": "Check a light drink and a dark drink under the same lighting. Record the approved model, file version, position and colors with a photo of the signed sample. Confirm the cost of proofing and the minimum quantity per design before scheduling production."}
     ],
     faqs: [
-      { q: 'What is the best file type for my logo?', a: 'Always provide vector files (AI, EPS, or high-res PDF). Raster images (JPG/PNG) often result in blurry edges when scaled to fit the cup print area.' },
-      { q: 'Can you print full-wrap designs?', a: 'Yes. We support nearly 360-degree printing on both PET and PP cups. A small vertical gap is required for the machine registration mark.' },
-      { q: 'Do you provide a digital proof?', a: 'Yes. We provide a free digital mockup for every custom order. Production only begins once you have signed off on the print layout and color count.' }
-    ]
+      {"q": "Can I use a flat rectangular logo file?", "a": "Send the original vector logo and let the printer adapt it to the model template. Check the final proof on the actual cup."},
+      {"q": "Will white ink be needed?", "a": "Request a comparison with and without a white base where available. Judge the contrast over the intended beverage."}
+    ],
+    dateModified: "2026-12-28"
   },
+
   '90mm-injection-lid-selection-guide': {
-    title: '90mm Injection Lid Guide: Funnel, Switch, and Double-Hole Options',
-    description: 'Compare 90mm injection lid formats, including funnel, switch and double-hole options. Confirm the exact cup rim, fit and branding requirements before ordering.',
-    date: '2026-09-13',
-    author: 'Claropack Technical Team',
-    excerpt: 'The 90mm injection lid is the premium standard for modern beverage chains. We break down the functional differences between funnel lids and switch lids to help you pick the perfect seal.',
+    title: "90mm Injection Cup Lid Selection Guide",
+    description: "Select a closure for 90 mm injection PP cups by checking the exact rim, lid style and sample fit.",
+    date: "2026-09-13",
+    author: "Claropack Technical Team",
+    excerpt: "A 90 mm nominal rim helps identify candidates. Confirm the closure with the specific injection PP model and service setup.",
     quickFacts: [
-      { label: 'Compatible Caliber', value: '90 mm (Standard)' },
-      { label: 'Material', value: 'High-density PP (Injection)' },
-      { label: 'Weight Range', value: 'Approx. 5g - 9g' },
-      { label: 'MOQ', value: 'From 1,000 pcs for custom colors' }
+      {"label": "Example cup", "value": "90-500 Flat-Bottom PP"},
+      {"label": "Alternative", "value": "90-500 U PP"},
+      {"label": "Fit check", "value": "Physical cup and lid"}
     ],
     content: [
-      {
-        type: 'text',
-        h2: 'Why the 90mm Injection Lid is the Premium Choice',
-        body: 'Unlike thin thermoformed lids, injection-molded lids offer a rigid, secure fit that "snaps" onto the cup rim with high precision. This is critical for delivery-heavy brands. The 90mm caliber is the industry standard for both PET cold cups and hard PP injection cups, making these lids the most versatile accessory in your inventory.'
-      },
-      {
-        type: 'comparison',
-        h2: '90mm Injection Lid Types Compared',
-        body: 'Match your lid choice to your beverage type to prevent spills and improve the customer sipping experience.',
-        table: {
-          head: ['Lid Style', 'Best For', 'Functional Advantage'],
-          rows: [
-            ['Funnel Lid', 'Cream-top / Macchiato', 'Allows sipping cream and tea together'],
-            ['Switch / Heart Lid', 'Standard Milk Tea', 'Plug ensures zero leaks during transport'],
-            ['Double-Hole Lid', 'Iced Coffee / Bubble Tea', 'Accommodates both a straw and a sip-hole'],
-            ['U-Mouth Lid', 'Smoothies / Fruit Tea', 'Wider opening for chunky toppings']
-          ]
-        }
-      },
-      {
-        type: 'text',
-        h2: 'Functional Design for Delivery Reliability',
-        body: 'At Claropack, our 90mm injection lids are engineered with a secondary "Leak-Guard" inner ring. This creates a dual-seal barrier that prevents liquid from seeping through the rim-lid interface even if the cup is tilted during delivery. For boba shops, we recommend pairing these lids with our 90mm hard PP cups for a 100% leak-proof system.'
-      },
-      {
-        type: 'text',
-        h2: 'Customization: Beyond Just Black and White',
-        body: 'While black and white are the defaults, custom-colored lids (like translucent red, yellow, or pink) are a low-cost way to differentiate your brand. We can produce custom lid colors starting from 1,000 pieces. Adding a branded plug (such as a heart-shaped plug) further reinforces your brand identity with every sip.'
-      }
+      {"type": "text", "h2": "Identify the exact cup", "body": "The 90 mm injection PP range includes flat-bottom, U-shape and other formats. Give the supplier the full model name and drawing. A nominal rim diameter alone cannot establish whether a proposed lid will engage correctly."},
+      {"type": "comparison", "h2": "Compare cup samples", "body": "These two listed cups share a nominal rim and capacity. Check each with the proposed closure.", "table": {"head": ["Model", "Height", "Base", "Weight"], "rows": [["90-500 Flat-Bottom PP", "135 mm", "57 mm", "15 g"], ["90-500 U PP", "125 mm", "65 mm", "15 g"]]}},
+      {"type": "text", "h2": "Choose around the drinking method", "body": "A flat lid may suit a drink without raised toppings. A dome can provide space above the rim, while a sip opening may suit a strawless service. Ask which versions are available for your exact PP cup. The catalog also lists PET lids, so confirm material and fit for the selected item."},
+      {"type": "text", "h2": "Trial the full combination", "body": "Check engagement around the rim on filled samples and observe opening and handling during normal service. If you use sealing film, provide the machine model and request a confirmed film pairing. Record the approved cup and closure codes for repeat orders."}
     ],
     faqs: [
-      { q: 'Will these lids fit any 90mm cup?', a: 'Yes. They are designed to fit standard 90mm caliber PET thermoformed cups and 90mm injection PP cups. We always recommend a physical fit check with your specific cup model.' },
-      { q: 'Are injection lids recyclable?', a: 'Yes, they are made from PP (polypropylene, recycling code 5), which is widely recyclable alongside other plastic beverage containers.' },
-      { q: 'Do you offer strawless designs?', a: 'Many of our 90mm injection designs, like the funnel and U-mouth styles, are specifically built for strawless sipping to meet plastic-reduction goals.' }
-    ]
+      {"q": "Are all 90 mm lids interchangeable?", "a": "No. Confirm the rim profile and test each proposed lid with the exact cup."},
+      {"q": "Are 90 mm PP lids listed here?", "a": "Lid material and availability need confirmation for the selected cup. The catalog includes a 90 mm PET sip lid listing."}
+    ],
+    dateModified: "2026-12-28"
   },
+
   'starbucks-vs-dunkin-iced-cup-sizes': {
-    title: 'Starbucks vs Dunkin Iced Cup Sizes: A PET Sourcing Guide',
-    description: 'Compare Starbucks and Dunkin iced cup size names in oz and ml, then review 98mm and 107mm PET caliber questions for menu planning.',
-    date: '2026-09-13',
-    author: 'Claropack Sourcing Advisor',
-    excerpt: 'When sourcing for a coffee shop, matching the "look and feel" of Starbucks or Dunkin is often the benchmark. We break down their iced cup volumes and the PET calibers required to achieve them.',
+    title: "Starbucks vs Dunkin Iced Coffee Sizes in oz and mL",
+    description: "Compare US iced coffee sizes at Starbucks and Dunkin. Convert fluid ounces to mL and test an independent café recipe before choosing a takeaway cup.",
+    date: "2026-09-13",
+    author: "Claropack Sourcing Advisor",
+    excerpt: "Starbucks Grande and Dunkin Small both list 16 US fl oz for iced coffee. Measure the finished drink, including ice, before choosing a cup for your own menu.",
     quickFacts: [
-      { label: 'Starbucks Range', value: '12 oz (Tall) to 31 oz (Trenta)' },
-      { label: 'Dunkin Range', value: '16 oz (Small) to 32 oz (Large)' },
-      { label: 'Standard Caliber', value: '98 mm (US Market Default)' },
-      { label: 'Jumbo Caliber', value: '107 mm (Trenta / XL size)' }
+      {"label": "16 US fl oz", "value": "About 473 mL"},
+      {"label": "24 US fl oz", "value": "About 710 mL"},
+      {"label": "30 US fl oz", "value": "About 887 mL"},
+      {"label": "32 US fl oz", "value": "About 946 mL"}
     ],
     content: [
-      {
-        type: 'text',
-        h2: 'Why Coffee Shop Iced Sizes Differ from Boba',
-        body: 'In the North American coffee market, iced beverages are dominated by the 98mm caliber PET cup. Unlike the 95mm standard common in Asian boba shops, the 98mm width provides a wider profile that accommodates larger amounts of ice and fits universal US cup holders. Understanding how giants like Starbucks and Dunkin size their drinks is key to choosing your own inventory.'
-      },
-      {
-        type: 'comparison',
-        h2: 'Starbucks Iced Cup Sizes (oz to ml)',
-        body: 'Starbucks uses unique names for its volumes. If you want to offer a "Trenta" equivalent, you need our 107mm jumbo series.',
-        table: {
-          head: ['Name', 'oz', 'ml', 'Sourcing Equivalent'],
-          rows: [
-            ['Tall', '12 oz', '355 ml', '98-12oz (98mm)'],
-            ['Grande', '16 oz', '473 ml', '98-16oz (98mm)'],
-            ['Venti', '24 oz', '709 ml', '98-24oz (98mm)'],
-            ['Trenta', '31 oz', '916 ml', '107-10701 (32oz)']
-          ]
-        }
-      },
-      {
-        type: 'comparison',
-        h2: 'Dunkin Iced Cup Sizes (oz to ml)',
-        body: 'Dunkin sizes are typically larger than Starbucks at the "Small" and "Medium" tiers, favoring high-volume iced coffee drinkers.',
-        table: {
-          head: ['Name', 'oz', 'ml', 'Sourcing Equivalent'],
-          rows: [
-            ['Small', '16 oz', '473 ml', '98-16oz (98mm)'],
-            ['Medium', '24 oz', '709 ml', '98-24oz (98mm)'],
-            ['Large', '32 oz', '946 ml', '107-10701 (32oz)']
-          ]
-        }
-      },
-      {
-        type: 'text',
-        h2: 'Choosing the Right Caliber for Coffee',
-        body: 'If you are targeting the US or European coffee market, we recommend standardizing on the 98mm PET caliber. This allows you to use one lid size across 12oz, 16oz, and 24oz cups, significantly reducing storage needs. For premium "Trenta" or 32oz sharing sizes, the 107mm caliber (Model 107-10701) provides the necessary structural rigidity for heavy, ice-filled drinks.'
-      }
+      {"type": "comparison", "h2": "Which iced coffee sizes match?", "body": "The US menus share two volumes under different names. This comparison uses the published iced coffee sizes for each chain. Millilitres are rounded to the nearest whole number. Other drinks and markets can differ.", "table": {"head": ["US fl oz", "Approx. mL", "Starbucks", "Dunkin"], "rows": [["12", "355", "Tall", "—"], ["16", "473", "Grande", "Small"], ["24", "710", "Venti", "Medium"], ["30", "887", "Trenta", "—"], ["32", "946", "—", "Large"]]}},
+      {"type": "text", "h2": "How much room should I leave for the lid?", "body": "Start by measuring the entire drink with a standard scoop of ice and any foam. If the finished portion occupies 473 mL and you allow 20 mL of headspace for a trial, you need at least 493 mL by that measurement. Check a 500 mL sample with the chosen lid. The 20 mL allowance is an example and will vary by recipe."},
+      {"type": "text", "h2": "Which cup should I sample?", "body": "The 98-500 A PET and 98-500 B PET have the same listed volume but stand 126 and 121 mm tall. Try the shorter cup under a low dispenser. For a full 24 fl oz portion, even a 700 mL cup falls short before allowing any space under the lid. Check a larger model and its matching closure."},
+      {"type": "text", "h2": "How to specify your own order", "body": "Send your measured fill, lid choice, holder dimensions and quantity for each size. These menu comparisons provide volume references only. They do not identify the brands’ suppliers, tooling or cup designs."}
     ],
     faqs: [
-      { q: 'What is the most popular iced coffee size?', a: 'The 16oz (Grande/Medium) is the global standard, followed by the 24oz for iced lattes and cold brews.' },
-      { q: 'Does Claropack offer "Trenta" size cups?', a: 'Yes. Our 32oz PET cup (Model 107-10701) is the industry standard for XL promotional and sharing drinks.' },
-      { q: 'Can I use one lid for all coffee sizes?', a: 'Yes, if you use the 98mm series. It covers 12oz, 16oz, 20oz, and 24oz PET cups with a single 98mm flat or dome lid.' }
-    ]
+      {"q": "Is a Dunkin Medium the same volume as a Starbucks Grande?", "a": "For iced coffee in the US, Dunkin Medium is 24 fl oz and Starbucks Grande is 16 fl oz. Starbucks Venti iced coffee is the 24 fl oz comparison."},
+      {"q": "Can two 16 fl oz drinks use the same lid?", "a": "Check the cup model and rim profile. A serving size alone cannot establish lid fit."}
+    ],
+    sources: [["Starbucks US iced coffee sizes", "https://www.starbucks.com/menu/product/2123863/iced"], ["Dunkin US Original Blend iced coffee sizes", "https://www.dunkindonuts.com/menu/categories/iced-coffee-cold-brew-espresso/coffee/original-blend-iced-coffee/"]],
+    dateModified: "2026-12-28"
   },
+
   'custom-cup-printing-cost-guide': {
-    title: 'Custom Cup Printing Costs: Plates & Unit Prices',
-    description: 'Understand the cost factors behind custom PET and PP cup printing, including plate questions, unit-price drivers and quotation details to confirm.',
-    date: '2026-09-13',
-    author: 'Claropack Finance Team',
-    excerpt: 'The most common question from new brands is "How much does custom printing cost?" We pull back the curtain on factory pricing, from setup fees to bulk discounts.',
+    title: "How Much Does Custom Cup Printing Cost?",
+    description: "Compare two printed cup quotes by separating artwork setup, cup price, samples and delivery. See how the cost per cup changes on a repeat order.",
+    date: "2026-09-13",
+    author: "Claropack Finance Team",
+    excerpt: "Ask for setup costs separately from the printed unit price. The cheaper price per cup can cost more on a short run.",
     quickFacts: [
-      { label: 'Plate Fee', value: 'One-time fee per color' },
-      { label: 'Min Order', value: '1,000 pcs per size' },
-      { label: 'Price Drivers', value: 'Color count, quantity, cup size' },
-      { label: 'Sample Policy', value: 'Free stock samples available' }
+      {"label": "Order basis", "value": "Per design and size"},
+      {"label": "First run", "value": "Include setup and proofs"},
+      {"label": "Repeat order", "value": "Confirm reuse terms"}
     ],
     content: [
-      {
-        type: 'text',
-        h2: 'Breaking Down the Two Cost Components',
-        body: 'When you order custom-branded cups from Claropack, your invoice consists of two main parts: the One-Time Plate Fee and the Unit Price. Understanding these helps you plan your initial investment and ongoing operational costs.'
-      },
-      {
-        type: 'comparison',
-        h2: 'Cost Factors for Branded Packaging',
-        body: 'Here is what influences your final quotation when you move from plain stock to custom printing.',
-        table: {
-          head: ['Factor', 'Type', 'Impact on Cost'],
-          rows: [
-            ['Plate/Setup Fee', 'One-time', 'Charged per color; waived on re-orders'],
-            ['Color Count', 'Per Unit', 'More colors = higher ink & setup cost'],
-            ['Order Quantity', 'Per Unit', 'Higher volume significantly lowers unit cost'],
-            ['Cup Material', 'Per Unit', 'Injection PP is higher than Thermoformed PET'],
-            ['Packing Density', 'Logistics', 'Affects freight cost per individual cup']
-          ]
-        }
-      },
-      {
-        type: 'text',
-        h2: 'The Efficiency of the 1,000-Piece MOQ',
-        body: 'Many factories require 10,000+ pieces for custom printing. At Claropack, we have optimized our lines to support a 1,000-piece MOQ. While the unit price at 1,000 pieces is slightly higher than at 50,000 pieces, it drastically reduces your upfront cash outlay and storage requirements, making it perfect for seasonal promotions or new brand launches.'
-      },
-      {
-        type: 'text',
-        h2: 'How to Get the Best Price',
-        body: 'To maximize your ROI, we recommend standardizing your logo to 1 or 2 solid colors for your first run. This keeps your plate fees low. Additionally, printing your brand on sealing film rolls is extremely cost-effective as one roll covers thousands of cups across all sizes.'
-      }
+      {"type": "comparison", "h2": "How to compare two print quotes", "body": "For the same cup, artwork and delivery terms, add every quoted charge and divide by the number of usable cups. These hypothetical US dollar figures illustrate the calculation. They exclude lids, freight and taxes and do not represent a Claropack offer.", "table": {"head": ["Item", "Quote A", "Quote B"], "rows": [["Printed unit price", "$0.10", "$0.08"], ["Setup charge", "$40", "$100"], ["Total for 2,000 cups", "$240", "$260"], ["Total for 5,000 cups", "$540", "$500"]]}},
+      {"type": "text", "h2": "Where does the price change?", "body": "In this example the two quotes meet at 3,000 cups. Quote B saves two cents per cup but adds $60 in setup. That saving only covers the extra setup after 3,000 units. Check whether the supplier accepts the planned volume for each cup size."},
+      {"type": "text", "h2": "What to ask before a reorder", "body": "Request written terms for plate storage, artwork changes, changes in cup profile and the period for which the setup remains reusable. Ask for separate costs for a digital proof, a printed sample and delivery."},
+      {"type": "text", "h2": "Prepare a comparable request", "body": "Attach one artwork file with the target print width and colors. List quantities separately for each cup model. Ask for the same sample requirements, packing and delivery destination on both quotes."}
     ],
     faqs: [
-      { q: 'Do I have to pay plate fees every time?', a: 'No. Plate fees are a one-time setup cost. As long as your logo design remains the same, you only pay for the cups on subsequent orders.' },
-      { q: 'Is there a discount for bulk orders?', a: 'Yes. Our pricing scales significantly with volume. Orders for full containers (20ft/40ft) receive our most competitive factory-direct pricing.' },
-      { q: 'Can I see a sample before paying plate fees?', a: 'We provide free stock samples so you can verify the cup quality first. Digital layouts are free, and physical custom samples can be produced for a nominal fee.' }
-    ]
+      {"q": "Are repeat orders free of setup charges?", "a": "Confirm reuse and storage terms with the supplier. A change of artwork, process or cup size can require new setup."},
+      {"q": "Can I combine different designs for the minimum quantity?", "a": "Ask for the minimum by model and artwork. Get written confirmation before combining quantities."}
+    ],
+    dateModified: "2026-12-28"
   },
+
   'pet-cup-recycling-sustainability-guide': {
-    title: 'PET Cup Recycling Guide: Code 1 & Market Checks',
-    description: 'Review PET recycling code 1, food-contact documentation and market-specific sustainability questions before choosing a PET packaging option.',
-    date: '2026-09-14',
-    author: 'Claropack Sustainability Team',
-    excerpt: 'Sustainability is no longer optional. We break down the recyclability of PET cups, global labeling requirements, and why PET remains the most circular plastic for the drink industry.',
+    title: "PET Cup Recycling and What Code 1 Tells Buyers",
+    description: "Check local acceptance of PET drink cups and lids before approving artwork. Learn what to request when you compare recycled-content options.",
+    date: "2026-09-14",
+    author: "Claropack Sustainability Team",
+    excerpt: "PET resin code 1 identifies the plastic. Before adding disposal instructions to a cup, check whether the local collector takes that particular cup format.",
     quickFacts: [
-      { label: 'Recycling Code', value: '1 (PETE)' },
-      { label: 'Circularity', value: 'Most widely recycled plastic globally' },
-      { label: 'Compliance', value: 'FDA / CE Food-Grade Resin' },
-      { label: 'Eco-Alternative', value: 'Compostable PLA available' }
+      {"label": "Cup", "value": "Check the exact format"},
+      {"label": "Lid", "value": "Review separately"},
+      {"label": "Artwork", "value": "Confirm the collection route"}
     ],
     content: [
-      {
-        type: 'text',
-        h2: 'The Circularity of PET Packaging',
-        body: 'PET (Polyethylene Terephthalate) is recognized globally as the most recycled plastic. Unlike multi-layer materials, clear PET cups can be easily sorted and processed back into food-grade rPET resin or other high-value industrial materials. For beverage brands, using PET represents a commitment to an established circular economy, provided the infrastructure exists in their target market.'
-      },
-      {
-        type: 'comparison',
-        h2: 'Global Plastic Regulation Checklist',
-        body: 'If you are exporting drinks to these regions, ensure your PET cup sourcing aligns with local labeling and recycled-content laws.',
-        table: {
-          head: ['Region', 'Regulation Focus', 'Claropack Compliance'],
-          rows: [
-            ['EU (SUP Directive)', 'Single-use plastic reduction & sipper lids', 'Strawless lids & PLA options available'],
-            ['North America (FDA)', 'Food-contact material safety', '100% Virgin Food-Grade PET Resin'],
-            ['UK (Plastic Tax)', 'Tax on packaging with <30% rPET', 'rPET sourcing support upon request'],
-            ['Global', 'Recycling symbol (Code 1) visibility', 'Clear embossed recycling marks on cup base']
-          ]
-        }
-      },
-      {
-        type: 'text',
-        h2: 'Labeling and Consumer Perception',
-        body: 'Beyond technical recyclability, consumer perception is driven by clear labeling. Our standard PET series (from 74mm to 107mm) features an embossed "Recycle Code 1" on the base. This ensures customers know the material is recyclable and helps municipal sorting facilities identify the resin type accurately.'
-      }
+      {"type": "comparison", "h2": "Can customers recycle the cup locally?", "body": "The US Environmental Protection Agency advises checking which plastics the local program accepts. Ask about the type of container as well as the resin. A list of accepted beverage bottles may leave open the question of clear cold cups.", "table": {"head": ["Component", "What to identify", "Question for the collector"], "rows": [["Drink cup", "Resin and cup format", "Are these cups accepted here?"], ["Lid", "Material and shape", "Should the lid stay on or come off?"], ["Sleeve or label", "Material and adhesive", "Must it be removed?"], ["Film", "Flexible seal", "Is separate collection available?"]]}},
+      {"type": "text", "h2": "Check the actual place of disposal", "body": "For a café chain, confirm how the waste contractor handles the bins at each location. A customer carrying a drink home may use a different local service. Keep a record of the accepted items and the date of the check before approving regional artwork."},
+      {"type": "text", "h2": "How to ask about recycled content", "body": "Request the proposed material grade and the documented recycled fraction for the exact model. Specify whether the percentage refers to the cup body or the whole pack. Check the supporting evidence for intended food contact separately and confirm availability and commercial terms."}
     ],
     faqs: [
-      { q: 'Are your PET cups BPA-free?', a: 'Yes. Our cups are manufactured from virgin food-grade PET resin which is naturally BPA-free and tested for food-contact safety under FDA and CE standards.' },
-      { q: 'Can PET cups be composted?', a: 'No. PET is highly recyclable but not compostable. If your market requires compostable packaging, we recommend our clear PLA cold cup line.' },
-      { q: 'Do you offer rPET (Recycled PET) options?', a: 'Yes. For brands targeting markets with recycled-content mandates, we can produce cups using certified rPET. Please note that availability and pricing depend on the current rPET resin market.' }
-    ]
+      {"q": "Does code 1 guarantee curbside collection?", "a": "No. Ask the local recycling provider whether it accepts this type of cup."},
+      {"q": "Can I order a recycled-content version?", "a": "Send your target percentage, destination and cup specification. Request written confirmation of the material and supporting records before approving a claim."}
+    ],
+    sources: [["US EPA guidance on recycling common plastics", "https://www.epa.gov/recycle/how-do-i-recycle-common-recyclables"]],
+    dateModified: "2026-12-28"
   },
+
   '80mm-caliber-high-foot-injection-cups': {
-    title: 'The 80mm Caliber Injection Cup: Engineering High-Foot Elegance',
-    description: 'A technical review of the 80mm high-foot injection PP series. Compare 360ml (12.5g) and 500ml (18.5g) specifications directly from the Richpack factory catalog.',
-    date: '2026-09-14',
-    author: 'Claropack Engineering',
-    excerpt: 'The 80mm "high-foot" or "slim" injection cup is becoming the choice for premium specialty teas. We break down the precise grammage and height specs that make this series stand out.',
+    title: "80mm Injection PP Cups for Drink Service and Counter Clearance",
+    description: "Compare 80mm injection PP cup dimensions for counter clearance, sample handling and drink service.",
+    date: "2026-09-14",
+    dateModified: "2026-12-28",
+    author: "Claropack Engineering",
+    excerpt: "The 80mm injection PP models have different heights and bases. Use their dimensions to check counter clearance and handling with your actual serving setup.",
     quickFacts: [
-      { label: 'Standard Caliber', value: '80 mm' },
-      { label: '360ml Weight', value: '12.5g ± 0.5g' },
-      { label: '500ml Weight', value: '18.5g ± 0.5g' },
-      { label: 'Material', value: 'High-clarity/Frosted PP' }
+      {"label": "Rim", "value": "80 mm"},
+      {"label": "Listed heights", "value": "123 and 161 mm"},
+      {"label": "Carton quantity", "value": "500 pcs per model"}
     ],
     content: [
-      {
-        type: 'text',
-        h2: 'Why the 80mm High-Foot Format?',
-        body: 'In an industry dominated by 90mm and 95mm cups, the 80mm high-foot series offers a slimmer, more elegant silhouette. This format is specifically engineered for specialty drinks like matcha lattes and fruit smoothies where a vertical, layered presentation is key. Because these are injection-molded, they maintain a rigid wall that feels like premium glassware.'
-      },
-      {
-        type: 'comparison',
-        h2: '80mm Series Catalog Specifications',
-        body: 'The following data is transcribed from the 2026 Richpack official product registry.',
-        table: {
-          head: ['Model', 'Capacity', 'Height', 'Weight', 'Base'],
-          rows: [
-            ['RP-80-360', '360 ml', '123 mm', '12.5 g', '52 mm'],
-            ['RP-80-500', '500 ml', '170 mm', '18.5 g', '52 mm']
-          ]
-        }
-      }
+      {"type": "text", "h2": "Check Space Around the Cup", "body": "For a narrow counter or a dispenser, measure the opening and the vertical space available for placing and removing a cup. Include the lid height and the movement of your hand. The taller option needs more vertical clearance. Check your equipment drawing and try a physical sample before setting the workstation layout."},
+      {"type": "comparison", "h2": "80mm Models for Clearance Planning", "body": "The catalog lists injection PP models at this caliber. Confirm the final drawing for any foot profile or tooling detail needed for your application.", "table": {"head": ["Model", "Capacity", "Rim × height × base", "Weight", "Carton"], "rows": [["80-360 Injection PP", "360 ml", "80 × 123 × 52 mm", "13 g", "500 pcs"], ["80-500 Injection PP", "500 ml", "80 × 161 × 57 mm", "20 g", "500 pcs"]]}},
+      {"type": "text", "h2": "Trial the Menu and Carrier", "body": "For a tea or layered drink, prepare the intended recipe in each sample and check the fill line, topping space and lid seating. Compare the base with the carrier opening and observe how the filled cup sits during a carry trial. Ask for the exact lid pairing, available finish and written temperature limits for your use. Include the equipment model, order quantity and any drawing requirements in the inquiry."},
+      {"type": "text", "h2": "Record the Clearance Measurements", "body": "Measure from the counter surface to the lowest obstruction and allow room for lifting the filled cup out. Check the opening width at the point where the rim passes through. Record the equipment model and a photo of the trial position so the supplier can review the same setup."}
     ],
     faqs: [
-      { q: 'Is the 80mm caliber compatible with standard lids?', a: 'The 80mm caliber requires specific 80mm injection lids. We supply matching clear and frosted lids for the entire high-foot series.' },
-      { q: 'Can I order these in a frosted finish?', a: 'Yes. Both the 360ml and 500ml models are available in high-clarity and premium frosted PP finishes.' }
+      {"q": "Are these listed as high-foot models?", "a": "The catalog names them Injection PP. Request a drawing to confirm the base profile if a high-foot shape is required."},
+      {"q": "Can I use the same lid on both?", "a": "Confirm the rim profile and test the selected lid on both samples before ordering."}
     ]
   },
+
   '78mm-pet-cups-5-5oz-8oz-selection-guide': {
-    title: '78mm PET Cups: How to Choose Between 5.5oz and 8oz Models',
-    description: 'Compare the 78mm PET 5.5oz and 8oz cup models by capacity, height, base diameter, weight and carton quantity using Claropack catalog specifications.',
-    date: '2026-09-15',
-    author: 'Claropack Sourcing Advisor',
-    excerpt: 'The 78mm PET series includes both 5.5oz and 8oz models. Use this side-by-side specification guide to align cup height and serving volume with your menu.',
+    title: "78mm PET Cups for 5.5oz to 8oz Menus",
+    description: "Check a 78 mm PET cup reference against drawings and measured servings, with practical guidance for small cold drink and dessert menus.",
+    date: "2026-09-15",
+    author: "Claropack Sourcing Advisor",
+    excerpt: "If your existing packaging says 78 mm, verify the rim and fill volume before sourcing. A nominal size alone cannot establish a replacement.",
     quickFacts: [
-      { label: 'Shared Caliber', value: '78 mm' },
-      { label: 'Model A', value: '5.5 oz / 54 mm height / 52 mm base' },
-      { label: 'Model B', value: '8 oz / 80 mm height / 48 mm base' },
-      { label: 'Catalog Weight', value: '6 g for both listed models' }
+      {"label": "Reference rim", "value": "78 mm"},
+      {"label": "Menu range", "value": "5.5 to 8oz"},
+      {"label": "Catalog check", "value": "78 mm unverified"},
+      {"label": "Sample check", "value": "Rim and fill line"}
     ],
     content: [
-      {
-        type: 'text',
-        h2: 'Why the Same 78mm Caliber Has Two Formats',
-        body: 'A cup caliber describes the rim diameter, not the full serving volume. In the Claropack PET catalog, the 78mm series includes a shorter 5.5oz model and a taller 8oz model. Both are listed at 6g, but their height and base dimensions differ, so buyers should select by menu volume and shelf presentation rather than caliber alone.'
-      },
-      {
-        type: 'comparison',
-        h2: '78mm PET Cup Specification Comparison',
-        body: 'Use the following catalog values to prepare a like-for-like inquiry. Confirm final drawings and packing details with the factory before production.',
-        table: {
-          head: ['Model', 'Caliber', 'Capacity', 'Height', 'Base', 'Weight', 'Carton Quantity'],
-          rows: [
-            ['5.5-7801', '78 mm', '5.5 oz', '54 mm', '52 mm', '6 g', '1,000 pcs'],
-            ['8oz-7802', '78 mm', '8 oz', '80 mm', '48 mm', '6 g', '1,000 pcs']
-          ]
-        }
-      },
-      {
-        type: 'text',
-        h2: 'When the 5.5oz Model Makes More Sense',
-        body: 'Choose the 5.5oz format when the menu needs a compact serving profile and a shorter 54mm cup height. Its 52mm base is also different from the 8oz model, so the cup holder, carrier and display footprint should be checked against the actual model rather than inferred from the shared 78mm rim.'
-      },
-      {
-        type: 'text',
-        h2: 'When to Specify the 8oz Model',
-        body: 'The 8oz model is the taller option in this 78mm pair, with an 80mm height and 48mm base listed in the catalog. It may suit menus that need a larger listed volume while keeping the same rim caliber, but the final lid, carrier and sealing setup should be confirmed against the selected cup drawing.'
-      },
-      {
-        type: 'text',
-        h2: 'What to Confirm Before Ordering',
-        body: 'Include the model code, capacity, 78mm caliber, height, base diameter and carton quantity in the inquiry. Printing requirements, artwork tolerances, lid matching and any destination-specific documentation are not specified in the catalog excerpt used for this guide and remain pending factory confirmation.'
-      }
+      {"type": "text", "h2": "Verify the original cup", "body": "Measure the outer rim across the top and record the base and height. Check whether the stated ounces refer to fluid volume. The current catalog reviewed here does not list a 78 mm PET model, so request confirmation before specifying that size."},
+      {"type": "comparison", "h2": "Small cup reference points", "body": "These listed 90 mm models illustrate capacity choices only. They are not verified replacements for a 78 mm cup.", "table": {"head": ["Model", "Rim", "Capacity", "Height"], "rows": [["90-260 PET", "90 mm", "260 ml", "79 mm"], ["90-300 PET", "90 mm", "300 ml", "89 mm"]]}},
+      {"type": "text", "h2": "Check the serving format", "body": "For a small fruit portion, measure the fruit and liquid together. For a cold beverage, record ice and the fill line. If an existing lid must be retained, send its drawing or sample and request a fit check."},
+      {"type": "text", "h2": "Prepare the inquiry", "body": "Include the original cup photo, dimensions, target volume and order quantity. Ask for the exact model drawing and a sample of the proposed closure before committing to a run."}
     ],
     faqs: [
-      { q: 'Are the 5.5oz and 8oz models the same height?', a: 'No. The catalog lists 54mm for the 5.5oz model and 80mm for the 8oz model.' },
-      { q: 'Do both 78mm models have the same weight?', a: 'The listed catalog weight is 6g for both models. Confirm production tolerance with the factory before placing a bulk order.' },
-      { q: 'Can I use the same lid because both cups are 78mm?', a: 'The shared 78mm caliber suggests the same rim standard, but final lid fit should be confirmed with the supplier using the selected model and drawing.' }
-    ]
+      {"q": "Is a 78 mm PET cup listed here?", "a": "The current catalog does not verify a 78 mm PET model. Ask for confirmation of the exact specification."}
+    ],
+    dateModified: "2026-12-28"
   },
+
   '93mm-pet-cups-9oz-12oz-selection-guide': {
-    title: '93mm PET Cups: Choosing Between 9oz and 12oz Models',
-    description: 'Compare the 93mm PET 9oz and 12oz cup models by capacity, height, base diameter, weight and carton quantity using Claropack catalog specifications.',
-    date: '2026-09-17',
-    author: 'Claropack Sourcing Advisor',
-    excerpt: 'The 93mm PET range includes a compact 9oz model and a taller 12oz model. Compare the listed dimensions before selecting a cup for your menu.',
+    title: "93mm PET Cups for 9oz to 12oz Selection",
+    description: "Verify a 93 mm PET cup reference for 9oz to 12oz cold servings and compare listed nearby sizes for planning only.",
+    date: "2026-09-17",
+    author: "Claropack Sourcing Advisor",
+    excerpt: "A 93 mm reference needs a drawing and measured capacity. The listed 92 mm examples below help frame a volume discussion and require separate fit verification.",
     quickFacts: [
-      { label: 'Shared Caliber', value: '93 mm' },
-      { label: '9oz Model', value: '71 mm height / 55 mm base / 8 g' },
-      { label: '12oz Model', value: '108 mm height / 58 mm base / 11 g' },
-      { label: 'Carton Quantity', value: '1,000 pcs for both listed models' }
+      {"label": "Reference rim", "value": "93 mm"},
+      {"label": "Menu range", "value": "9 to 12oz"},
+      {"label": "Catalog check", "value": "93 mm unverified"},
+      {"label": "Listed example", "value": "92 mm"}
     ],
     content: [
-      {
-        type: 'text',
-        h2: 'What the 93mm Caliber Tells You',
-        body: 'The 93mm caliber identifies the cup rim diameter, while the capacity and vertical profile determine how the drink presents. Claropack lists two 93mm PET models: 93-9oz for a shorter serving format and 9301 for a taller 12oz format. Buyers should compare the complete row rather than choosing by rim size alone.'
-      },
-      {
-        type: 'comparison',
-        h2: '93mm PET Cup Specification Comparison',
-        body: 'The values below are taken from the PET cold cup category specification table. Confirm final drawings and any custom configuration with the factory before production.',
-        table: {
-          head: ['Model', 'Caliber', 'Capacity', 'Height', 'Base', 'Weight', 'Carton Quantity'],
-          rows: [
-            ['93-9oz', '93 mm', '9 oz', '71 mm', '55 mm', '8 g', '1,000 pcs'],
-            ['9301', '93 mm', '12 oz', '108 mm', '58 mm', '11 g', '1,000 pcs']
-          ]
-        }
-      },
-      {
-        type: 'text',
-        h2: 'When to Select the 9oz Model',
-        body: 'The 9oz model is the shorter option, listed at 71mm high with a 55mm base and 8g weight. It fits menus that need a smaller listed volume while retaining the 93mm rim standard. Check the actual cup holder, carrier and filling setup against the 71mm height before ordering.'
-      },
-      {
-        type: 'text',
-        h2: 'When the 12oz Model Is the Better Match',
-        body: 'The 12oz 9301 model is listed at 108mm high, with a 58mm base and 11g weight. Its taller profile may better suit a 12oz drink presentation, but the final choice should follow the menu volume and the operating equipment used at the filling, sealing and delivery stages.'
-      },
-      {
-        type: 'text',
-        h2: 'Create a Complete 93mm Inquiry',
-        body: 'Include the model code, 93mm caliber, capacity, height, base, weight and carton quantity in the sourcing request. Printing specifications, artwork tolerances, exact lid model and destination documentation are not included in the category table and remain pending factory confirmation.'
-      }
+      {"type": "text", "h2": "Identify the rim first", "body": "The catalog reviewed here does not list a 93 mm PET model. Measure the outer rim of the original cup and check its drawing. A one millimetre difference can matter to a closure. Keep the original lid specification with the sample."},
+      {"type": "comparison", "h2": "Capacity references only", "body": "The 92 mm catalog examples show distinct volumes and heights. They are not confirmed substitutes for a 93 mm cup.", "table": {"head": ["Model", "Capacity", "Height", "Base"], "rows": [["92-260 PET", "260 ml", "71 mm", "55 mm"], ["92-340 PET", "340 ml", "91 mm", "58 mm"], ["92-350 PET", "350 ml", "80 mm", "67 mm"]]}},
+      {"type": "text", "h2": "Choose a serving target", "body": "Prepare the 9oz and 12oz recipes separately. Note the volume of ice, fruit or syrup and the space needed beneath the lid. Compare the base with your carrier opening."},
+      {"type": "text", "h2": "Request a matched sample", "body": "Send the measured rim, original lid and target fill line to the supplier. Ask for written confirmation of the model and closure pairing before placing a bulk order."}
     ],
     faqs: [
-      { q: 'Are the 93mm 9oz and 12oz cups the same height?', a: 'No. The catalog lists 71mm for the 9oz model and 108mm for the 12oz model.' },
-      { q: 'What is the listed weight of the 93mm 9oz model?', a: 'The 93-9oz row lists 8g. Confirm production tolerance with the factory before a bulk order.' },
-      { q: 'Do both 93mm models have the same carton quantity?', a: 'Both listed rows show 1,000 pcs. Confirm the final carton configuration if the product is customized.' }
-    ]
+      {"q": "Will a 92 mm lid fit a 93 mm cup?", "a": "Fit is unverified. Check the actual rim profiles and test the intended cup and lid together."}
+    ],
+    dateModified: "2026-12-28"
   },
+
   'pet-cup-size-comparison-78mm-93mm': {
-    title: 'PET Cup Size Comparison: 78mm vs 93mm Models for Beverage Menus',
-    description: 'Compare four listed PET cup models across 78mm and 93mm calibers by capacity, height, base diameter, weight and carton quantity before standardizing a beverage menu.',
-    date: '2026-09-17',
-    author: 'Claropack Sourcing Advisor',
-    excerpt: 'A 78mm or 93mm rim is only one part of the specification. Compare four catalog PET models to see how capacity, height, base and weight change together.',
+    title: "78mm vs 93mm PET Cup Size Comparison",
+    description: "Compare 78 mm and 93 mm PET cup references for menu planning, including measurements to verify and catalog size limitations.",
+    date: "2026-09-17",
+    author: "Claropack Sourcing Advisor",
+    excerpt: "Rim references help organize a size comparison. Confirm both original drawings before assigning capacities or ordering lids.",
     quickFacts: [
-      { label: '78mm Models', value: '5.5 oz and 8 oz' },
-      { label: '93mm Models', value: '9 oz and 12 oz' },
-      { label: 'Listed Weight Range', value: '6 g to 11 g' },
-      { label: 'Listed Carton Quantity', value: '1,000 pcs for all four models' }
+      {"label": "First reference", "value": "78 mm"},
+      {"label": "Second reference", "value": "93 mm"},
+      {"label": "Difference", "value": "15 mm nominal"},
+      {"label": "Catalog status", "value": "Both unverified"}
     ],
     content: [
-      {
-        type: 'text',
-        h2: 'Why Compare Caliber, Capacity and Profile Together',
-        body: 'A PET cup comparison is more useful when it includes the rim caliber, capacity, height, base diameter and weight. The 78mm and 93mm rows in the Claropack catalog show that a larger listed capacity is accompanied by changes in the vertical profile, base and grammage. Use the full row when checking a menu, carrier or filling setup.'
-      },
-      {
-        type: 'comparison',
-        h2: '78mm vs 93mm PET Catalog Reference',
-        body: 'All values below are copied from the PET cold cup category specification table. The table is a sourcing reference, not a final quotation or production drawing.',
-        table: {
-          head: ['Model', 'Caliber', 'Capacity', 'Height', 'Base', 'Weight', 'Carton Quantity'],
-          rows: [
-            ['5.5-7801', '78 mm', '5.5 oz', '54 mm', '52 mm', '6 g', '1,000 pcs'],
-            ['8oz-7802', '78 mm', '8 oz', '80 mm', '48 mm', '6 g', '1,000 pcs'],
-            ['93-9oz', '93 mm', '9 oz', '71 mm', '55 mm', '8 g', '1,000 pcs'],
-            ['9301', '93 mm', '12 oz', '108 mm', '58 mm', '11 g', '1,000 pcs']
-          ]
-        }
-      },
-      {
-        type: 'text',
-        h2: 'How the 78mm Pair Fits a Smaller Menu Tier',
-        body: 'The 78mm rows cover 5.5oz and 8oz. The 5.5oz model is listed at 54mm high with a 52mm base, while the 8oz model is 80mm high with a 48mm base. Because the base and height are not identical, confirm the selected model against the carrier, holder and filling equipment rather than assuming one footprint.'
-      },
-      {
-        type: 'text',
-        h2: 'How the 93mm Pair Extends the Menu',
-        body: 'The 93mm rows cover 9oz and 12oz. The 9oz model is listed at 71mm high, 55mm base and 8g; the 12oz model is 108mm high, 58mm base and 11g. This gives buyers a larger-volume comparison set, but the exact lid model and sealing arrangement still need to be checked against the selected cup.'
-      },
-      {
-        type: 'text',
-        h2: 'What to Put in the Supplier Request',
-        body: 'State the model code first, then caliber, capacity, height, base, weight and carton quantity. Printing details, final drawings, exact lid fit, production tolerance and destination documentation are not contained in this catalog table and remain pending factory confirmation.'
-      }
+      {"type": "text", "h2": "Compare the actual samples", "body": "Neither rim is verified as a current PET catalog model in the material reviewed here. Measure outer rim, height and base on both samples. Record brim capacity and practical fill volume separately."},
+      {"type": "comparison", "h2": "What to record", "body": "Use this worksheet when discussing the two references with your supplier.", "table": {"head": ["Check", "78 mm reference", "93 mm reference"], "rows": [["Outer rim", "Measure sample", "Measure sample"], ["Height and base", "Record both", "Record both"], ["Serving volume", "Measure recipe", "Measure recipe"], ["Closure", "Identify lid code", "Identify lid code"]]}},
+      {"type": "text", "h2": "Plan the menu range", "body": "For a small portion and a larger iced drink, make each recipe and record the filled weight and headspace. A wider opening can change the portion appearance. Check whether each cup fits the same carrier and dispensing area."},
+      {"type": "text", "h2": "Use catalog examples carefully", "body": "The listed 90-260 PET is 260 ml with a 90 mm rim. It can inform a discussion of capacity, but it has no verified fit with either reference. Request model-specific drawings and matching closures."}
     ],
     faqs: [
-      { q: 'Are all four models packed at the same carton quantity?', a: 'The listed PET catalog rows show 1,000 pcs for all four models. Confirm the final carton configuration for any customized order.' },
-      { q: 'Does a 93mm cup always have a larger base than a 78mm cup?', a: 'Not necessarily. The listed 8oz 78mm model has a 48mm base, while the listed 9oz and 12oz 93mm models have 55mm and 58mm bases. Compare the exact model row.' },
-      { q: 'Can I choose a lid from the caliber alone?', a: 'Use caliber as the starting point, but confirm exact lid fit with the selected model and supplier drawing before bulk production.' }
-    ]
+      {"q": "Can both sizes use one lid?", "a": "Do not assume shared fit. The nominal rim references differ by 15 mm and each closure needs verification."}
+    ],
+    dateModified: "2026-12-28"
   },
+
   '95mm-pet-cups-16oz-22oz-selection-guide': {
-    title: '95mm PET Cups: How to Choose Between 16oz and 22oz Models',
-    description: 'Compare the 95mm PET 16oz and 22oz cup models by capacity, height, base diameter, weight and carton quantity using Claropack catalog specifications.',
-    date: '2026-09-18',
-    author: 'Claropack Sourcing Advisor',
-    excerpt: 'The 95mm PET series pairs two menu sizes with one rim caliber. Compare the listed 16oz and 22oz dimensions before choosing a cup for bubble tea, iced coffee or smoothies.',
+    title: "95mm PET Cups for 16oz to 22oz Cold Drinks",
+    description: "Compare 95 mm PET cold cup models at 500, 600 and 700 ml for a 16oz to 22oz menu, with height and carton planning details.",
+    date: "2026-09-18",
+    author: "Claropack Sourcing Advisor",
+    excerpt: "The 95 mm PET range includes 500, 600 and 700 ml examples. Match the actual recipe and closure clearance to the chosen model.",
     quickFacts: [
-      { label: 'Shared Caliber', value: '95 mm' },
-      { label: '16oz Model', value: '123 mm height / 66 mm base / 14 g' },
-      { label: '22oz Model', value: '146 mm height / 66 mm base / 16 g' },
-      { label: 'Carton Quantity', value: '1,000 pcs for both listed models' }
+      {"label": "Rim", "value": "95 mm"},
+      {"label": "Listed volumes", "value": "500 to 700 ml"},
+      {"label": "Height range", "value": "126 to 157 mm"},
+      {"label": "Carton", "value": "1,000 pcs"}
     ],
     content: [
-      {
-        type: 'text',
-        h2: 'Why 95mm Is a Useful Menu Pairing',
-        body: 'The PET category lists both 16oz and 22oz models at a shared 95mm rim caliber. That makes the two capacities a practical comparison for buyers planning a core and large drink tier, but the shared rim does not mean the cups have the same vertical profile or weight.'
-      },
-      {
-        type: 'comparison',
-        h2: '95mm PET Cup Specification Comparison',
-        body: 'The following values are taken directly from the PET cold cup category table. Confirm final drawings and any custom configuration with the factory before production.',
-        table: {
-          head: ['Model', 'Caliber', 'Capacity', 'Height', 'Base', 'Weight', 'Carton Quantity'],
-          rows: [
-            ['95-9507', '95 mm', '16 oz', '123 mm', '66 mm', '14 g', '1,000 pcs'],
-            ['95-9508', '95 mm', '22 oz', '146 mm', '66 mm', '16 g', '1,000 pcs']
-          ]
-        }
-      },
-      {
-        type: 'text',
-        h2: 'When to Choose the 16oz Model',
-        body: 'The 16oz 95-9507 model is listed at 123mm high, with a 66mm base and 14g weight. It fits a regular or medium menu tier when the drink program needs a 95mm rim. Check the actual carrier, cup holder and filling clearance against the 123mm height before ordering.'
-      },
-      {
-        type: 'text',
-        h2: 'When to Specify the 22oz Model',
-        body: 'The 22oz 95-9508 model is the taller option, listed at 146mm high with the same 66mm base and a 16g weight. Its height should be checked against delivery bags, carriers and sealing equipment; these operating-fit details are not specified in the category table.'
-      },
-      {
-        type: 'text',
-        h2: 'What to Confirm Before Ordering',
-        body: 'Include the model code, 95mm caliber, capacity, height, base, weight and carton quantity in the inquiry. Exact lid model, printing specifications, artwork tolerances, production tolerance and destination documentation are not included in the category table and remain pending factory confirmation.'
-      }
+      {"type": "text", "h2": "Start with the recipe", "body": "For a 16oz to 22oz menu, measure the finished drink including ice and toppings. Confirm whether the menu size describes the fill or the nominal cup. Leave space for the selected lid and test the drink at the pickup station."},
+      {"type": "comparison", "h2": "Three 95 mm PET options", "body": "All three examples list the same rim size. Their heights and bases vary.", "table": {"head": ["Model", "Capacity", "Height", "Base", "Weight"], "rows": [["95-500 PET", "500 ml", "126 mm", "60 mm", "13.5 g"], ["95-600 PET", "600 ml", "144 mm", "63 mm", "16 g"], ["95-700 PET", "700 ml", "157 mm", "64 mm", "16.5 g"]]}},
+      {"type": "text", "h2": "Check the counter", "body": "The 700 ml cup is 31 mm taller than the 500 ml model. Measure dispenser clearance and try the base in your carrier. Confirm lid fit with the exact model even when rim markings match."},
+      {"type": "text", "h2": "Order by model", "body": "Each listed model packs 1,000 pieces per carton. Split your forecast by size and request matching lid quantities. Record approved samples and model codes for repeat orders."}
     ],
     faqs: [
-      { q: 'Do the 95mm 16oz and 22oz models use the same rim caliber?', a: 'Yes. Both listed PET models use a 95mm caliber, while their heights and weights differ.' },
-      { q: 'Are the 95mm 16oz and 22oz cups the same height?', a: 'No. The catalog lists 123mm for the 16oz model and 146mm for the 22oz model.' },
-      { q: 'Do both 95mm models have the same base diameter?', a: 'Yes. Both listed rows show a 66mm base. Confirm the production drawing for the final order.' }
-    ]
+      {"q": "Is 500 ml suitable for 16oz?", "a": "It is a useful sample starting point for a 16oz menu. Verify the intended fluid measure, ice and closure headspace with your recipe."}
+    ],
+    dateModified: "2026-12-28"
   },
+
   '95mm-pet-pp-menu-planning-guide': {
-    title: '95mm PET vs PP Cups: A Same-Caliber Menu Planning Guide',
-    description: 'Compare listed 95mm PET and injection PP cup models by material, capacity, height, base and weight before building a mixed cold and hot beverage menu.',
-    date: '2026-09-20',
-    author: 'Claropack Sourcing Advisor',
-    excerpt: 'A shared 95mm rim does not make PET and PP cups interchangeable. Compare the listed models and keep material, capacity and operating use separate in your purchase plan.',
+    title: "95mm PET and PP Cups for Menu Planning",
+    description: "Compare 95 mm PET and injection PP catalog examples for cold drink menus, including dimensions, weights and sample checks.",
+    date: "2026-09-20",
+    author: "Claropack Sourcing Advisor",
+    excerpt: "Choose a model for each recipe and confirm the closure separately for PET and PP. The 500 ml examples differ in height and base.",
     quickFacts: [
-      { label: 'PET Models', value: '16 oz and 22 oz' },
-      { label: 'PP Models', value: '500 ml and 700 ml U-shape' },
-      { label: 'Shared Caliber', value: '95 mm' },
-      { label: 'Listed Weight Range', value: '14 g to 21 g' }
+      {"label": "PET example", "value": "95-500 PET"},
+      {"label": "PP example", "value": "95-500 U PP"},
+      {"label": "Shared rim", "value": "95 mm"},
+      {"label": "Closure", "value": "Verify by model"}
     ],
     content: [
-      {
-        type: 'text',
-        h2: 'Why Same-Caliber Planning Needs a Material Check',
-        body: 'The category data lists both PET and injection PP cups at 95mm, but the material and model rows are different. A menu planner should record material, model code, capacity, height, base and weight together instead of treating every 95mm cup as the same product.'
-      },
-      {
-        type: 'comparison',
-        h2: '95mm PET and Injection PP Reference Table',
-        body: 'The following values are transcribed from the PET cold cup and injection PP category tables. Keep the rows as separate specifications and confirm the final use case with the factory.',
-        table: {
-          head: ['Material', 'Model', 'Caliber', 'Capacity', 'Height', 'Base', 'Weight'],
-          rows: [
-            ['PET', '95-9507', '95 mm', '16 oz', '123 mm', '66 mm', '14 g'],
-            ['PET', '95-9508', '95 mm', '22 oz', '146 mm', '66 mm', '16 g'],
-            ['Injection PP', 'PP-95U', '95 mm', '500 ml (U)', '112 mm', '70 mm', '14.5 g'],
-            ['Injection PP', 'PP-95U', '95 mm', '700 ml (U)', '155 mm', '70 mm', '21 g']
-          ]
-        }
-      },
-      {
-        type: 'text',
-        h2: 'Use the PET Rows for the Listed 16oz and 22oz Sizes',
-        body: 'The PET table lists model 95-9507 at 16oz, 123mm high, with a 66mm base and 14g weight. Model 95-9508 is listed at 22oz, 146mm high, with the same 66mm base and 16g weight. Keep these as the PET options in the menu plan and confirm the final lid and sealing setup for the selected model.'
-      },
-      {
-        type: 'text',
-        h2: 'Use the PP Rows for the Listed U-Shape Formats',
-        body: 'The injection PP table lists two PP-95U rows at the same 95mm caliber and 70mm base: 500ml (U) at 112mm and 14.5g, and 700ml (U) at 155mm and 21g. The catalog identifies these as injection PP models, so keep their model code and material visible in the purchasing sheet rather than grouping them with the PET rows.'
-      },
-      {
-        type: 'text',
-        h2: 'What to Confirm Before a Mixed-Material Order',
-        body: 'State the material, model code, caliber, capacity, height, base and weight for every line item. Exact lid compatibility, sealing-film material, beverage temperature, artwork, production tolerance and destination documentation are not fully specified in the category tables and remain pending factory confirmation.'
-      }
+      {"type": "text", "h2": "Map materials to recipes", "body": "For a cold drink menu, record the desired appearance, serving volume and closure method. Review the technical specification for the selected material and intended use. For any warm filling, request written temperature guidance."},
+      {"type": "comparison", "h2": "500 ml model comparison", "body": "The two examples share a nominal rim. Their geometry and carton quantities differ.", "table": {"head": ["Specification", "95-500 PET", "95-500 U PP"], "rows": [["Height", "126 mm", "112 mm"], ["Base", "60 mm", "70 mm"], ["Weight", "13.5 g", "15 g"], ["Carton", "1,000 pcs", "500 pcs"]]}},
+      {"type": "text", "h2": "Trial the service process", "body": "Place filled samples in your carrier and check clearance under the machine. For film sealing, provide the cup model, film specification and machine details. Confirm settings with the supplier and trial the seal."},
+      {"type": "text", "h2": "Budget by menu item", "body": "For 2,000 cups the listed PET model represents two cartons and the PP model four. Request prices on the same piece quantity and include closure costs and freight in the comparison."}
     ],
     faqs: [
-      { q: 'Are the PET and PP rows the same product because both use 95mm?', a: 'No. The catalog lists them as different materials and model series. Use the complete row, including material and model code.' },
-      { q: 'Do the listed PET 16oz and PP 500ml rows have the same height?', a: 'No. The PET 16oz row is listed at 123mm, while the PP-95U 500ml (U) row is listed at 112mm.' },
-      { q: 'Do the PET and PP rows have the same base diameter?', a: 'No. The PET rows list a 66mm base, while the PP-95U rows list a 70mm base.' }
-    ]
+      {"q": "Can PET and PP use the same film?", "a": "Confirm the film and cup material pairing with the supplier and run a sample trial."}
+    ],
+    dateModified: "2026-12-28"
   },
+
   '74mm-pet-dessert-cups-sourcing-guide': {
     title:'74 mm PET Dessert Cup 74-7401: 3 oz Drawing Checks',
     description:'Check the historical 74-7401 PET tasting cup reference and the dimensions, lid code and packing details to reconfirm before a repeat order.',
@@ -2116,105 +1575,58 @@ export const posts = {
     ]
   },
   '107mm-pet-jumbo-cups-30oz-32oz-guide': {
-    title: '107mm PET Jumbo Cups: 30oz/32oz Specs & Lid Fit',
-    description: 'Compare the 107mm jumbo PET cup models by capacity, height, base diameter, weight and carton quantity using Claropack catalog specifications.',
-    date: '2026-09-23',
-    author: 'Claropack Sourcing Advisor',
-    excerpt: 'The 107mm PET series represents the largest format in our cold cup catalog. Compare the listed 30oz and 32oz dimensions before finalizing your jumbo drink or dessert menu.',
+    title: "107mm PET Jumbo Cups for 30oz and 32oz Menus",
+    description: "Compare the two 107 mm, 1,000 ml PET cup profiles and check fill volume, base fit and closure before ordering jumbo cold cups.",
+    date: "2026-09-23",
+    author: "Claropack Sourcing Advisor",
+    excerpt: "A 107 mm rim can frame a large cold drink or dessert. The two listed 1,000 ml profiles have different bases, so check your holder and closure with samples.",
     quickFacts: [
-      { label: 'Jumbo Format', value: '107 mm Caliber PET' },
-      { label: '30oz Model', value: '162 mm height / 63 mm base / 19 g' },
-      { label: '32oz Model', value: '178 mm height / 20 g weight' },
-      { label: 'Carton Quantity', value: '600 pcs for both jumbo models' }
+      {"label": "Listed capacity", "value": "1,000 ml"},
+      {"label": "Rim", "value": "107 mm"},
+      {"label": "Base options", "value": "72 or 63 mm"},
+      {"label": "Carton", "value": "600 pcs"}
     ],
     content: [
-      {
-        type: 'text',
-        h2: 'The Largest Format in the PET Catalog',
-        body: 'For brands serving jumbo milkshakes, oversized iced coffees, or family-sized desserts, the 107mm caliber is the definitive choice. The 30oz and 32oz models offer a significant volume increase over standard 16oz or 22oz cups. Using these larger formats requires specific consideration of vertical shelf clearance, filling equipment reach, and carrier weight limits.'
-      },
-      {
-        type: 'comparison',
-        h2: '107mm Jumbo PET Cup Catalog Reference',
-        body: 'The following values are transcribed directly from the PET cold cup category table. Confirm final drawings and any custom configuration with the factory.',
-        table: {
-          head: ['Model', 'Caliber', 'Capacity', 'Height', 'Base', 'Weight', 'Carton Quantity'],
-          rows: [
-            ['107-10703', '107 mm', '30 oz', '162 mm', '63 mm', '19 g', '600 pcs'],
-            ['107-10701', '107 mm', '32 oz', '178 mm', '\u2014', '20 g', '600 pcs']
-          ]
-        }
-      },
-      {
-        type: 'text',
-        h2: 'Planning for Jumbo Logistics',
-        body: 'The 107mm models are packed at 600 pieces per carton, reflecting their significantly larger individual volume compared to the standard 1,000-piece cartons used for 95mm cups. Buyers should adjust their storage footprints and replenishment logic to account for this lower carton density.'
-      },
-      {
-        type: 'text',
-        h2: 'What to Put in the Supplier Request',
-        body: 'State the model codes 107-10703 or 107-10701 first, then the 107mm caliber, capacity, height, base, weight and 600-count carton quantity. Precise 107mm lid model compatibility, printing specifications, artwork tolerances and destination documentation remain pending factory confirmation.'
-      }
+      {"type": "text", "h2": "Size the finished drink", "body": "For a 30oz or 32oz menu, establish whether the label refers to liquid served or the cup size. Ice, fruit and toppings occupy space. Measure your recipe in millilitres and leave room for the closure. The listed 1,000 ml size is a starting point for a sample trial."},
+      {"type": "comparison", "h2": "Two 107 mm profiles", "body": "Both catalog profiles have the same height and listed weight. Their bases differ by 9 mm.", "table": {"head": ["Model", "Height", "Base", "Weight"], "rows": [["107-1000 PET A", "178 mm", "72 mm", "20.5 g"], ["107-1000 PET B", "178 mm", "63 mm", "20.5 g"]]}},
+      {"type": "text", "h2": "Check the serving station", "body": "Measure the opening of your carrier and the clearance under the dispenser. Place filled samples in the holder and check stability during normal handling. Request the matching closure for the exact model and confirm the rim profile."},
+      {"type": "text", "h2": "Plan the order", "body": "At 600 pieces per carton, 3,000 cups represent five cartons before any allowance for samples or waste. Confirm carton dimensions and the quantity of matching lids when requesting a quote."}
     ],
     faqs: [
-      { q: 'Is the 107mm cup suitable for standard drink carriers?', a: 'Because the 107mm rim and the cup height (up to 178mm) are larger than standard beverage sizes, verify your carrier dimensions and structural weight capacity before ordering.' },
-      { q: 'Do you offer a matching lid for the 107mm caliber?', a: 'Yes. We supply specific lids matched to the 107mm rim. Lids are typically available in flat or dome formats; confirm the exact model with the supplier.' },
-      { q: 'What is the weight difference between the 30oz and 32oz models?', a: 'The catalog lists the 30oz model at 19g and the 32oz model at 20g. Confirm production tolerance with the factory.' }
-    ]
+      {"q": "Does 107 mm identify the capacity?", "a": "It identifies the nominal rim size. Both listed examples have a 1,000 ml capacity."}
+    ],
+    dateModified: "2026-12-28"
   },
+
   '95mm-round-injection-pp-cups-selection-guide': {
-    title: '95mm Round PP Cups: 500ml, 650ml & 750ml',
-    description: 'Compare the 95mm round injection-molded PP cup models by capacity, height, base diameter and weight using Claropack catalog specifications.',
-    date: '2026-09-24',
-    author: 'Claropack Sourcing Advisor',
-    excerpt: 'The 95mm round PP series offers three listed capacities for different beverage menus. Compare the complete specification rows before selecting a model for sampling or production.',
+    title: "95mm Round Injection PP Cups Selection Guide",
+    description: "Compare 95 mm round injection PP cup formats, dimensions and carton counts for beverage sourcing.",
+    date: "2026-09-24",
+    author: "Claropack Sourcing Advisor",
+    excerpt: "The 95 mm PP range includes flat-bottom and U-shape formats. Compare the complete model rows before selecting a sample.",
     quickFacts: [
-      { label: 'Format', value: '95 mm Round Injection PP' },
-      { label: 'Listed Capacities', value: '500 ml / 650 ml / 750 ml' },
-      { label: 'Height Range', value: '120 mm / 151 mm / 161 mm' },
-      { label: 'Weight Range', value: '14 g / 18 g / 22 g' }
+      {"label": "Rim reference", "value": "95 mm"},
+      {"label": "500 ml formats", "value": "Flat-bottom and U-shape"},
+      {"label": "Carton reference", "value": "500 pcs for listed models"}
     ],
     content: [
-      {
-        type: 'text',
-        h2: 'One Caliber, Three Round Cup Sizes',
-        body: 'A shared 95mm caliber does not make every cup interchangeable. The listed round PP series uses the same nominal rim size across three capacities, while height, base diameter and weight change by model. Put the complete row in your purchasing sheet so sampling, lid matching and production discussions refer to the same specification.'
-      },
-      {
-        type: 'comparison',
-        h2: '95mm Round PP Catalog Reference',
-        body: 'The following values are transcribed directly from the injection PP category table. Confirm final drawings and any custom configuration with the factory.',
-        table: {
-          head: ['Model', 'Caliber', 'Capacity', 'Height', 'Base', 'Weight'],
-          rows: [
-            ['PP-95', '95 mm', '500 ml', '120 mm', '58 mm', '14 g'],
-            ['PP-95', '95 mm', '650 ml', '151 mm', '60 mm', '18 g'],
-            ['PP-95', '95 mm', '750 ml', '161 mm', '64 mm', '22 g']
-          ]
-        }
-      },
-      {
-        type: 'text',
-        h2: 'Compare Height and Base Alongside Capacity',
-        body: 'The listed 500ml model is 120mm high with a 58mm base, the 650ml model is 151mm high with a 60mm base, and the 750ml model is 161mm high with a 64mm base. Use these fields when checking cup holders, carriers, shelf clearance and filling equipment. Final fit remainspending factory confirmation.'
-      },
-      {
-        type: 'text',
-        h2: 'What to Put in the Supplier Request',
-        body: 'State PP-95 and the selected capacity first, then copy the caliber, height, base and weight from the matching row. Confirm finish, lid or sealing-film compatibility, carton quantity, printing specifications, artwork tolerances and destination documentation with the factory; missing fields remain pending factory confirmation.'
-      }
+      {"type": "text", "h2": "Start with the cup format", "body": "For a drinks program using a 95 mm nominal rim, compare the shape and available space on your counter. The 95-500 Flat-Bottom PP and 95-500 U PP both list 500 ml. Their heights and base dimensions differ, which matters when checking a carrier or dispenser."},
+      {"type": "comparison", "h2": "Compare the catalog rows", "body": "Use these listed dimensions and weights to shortlist samples. Confirm the final drawing before ordering.", "table": {"head": ["Model", "Height", "Base", "Weight"], "rows": [["95-500 Flat-Bottom PP", "120 mm", "60 mm", "14.5 g"], ["95-500 U PP", "112 mm", "70 mm", "15 g"], ["95-650 Flat-Bottom PP", "150 mm", "60 mm", "18 g"], ["95-750 Flat-Bottom PP", "162 mm", "65 mm", "22 g"]]}},
+      {"type": "text", "h2": "Check the service setup", "body": "Fill a sample to your recipe line with the intended ice and toppings. Check the lid opening, rim engagement and carrier clearance during a normal handoff. For film sealing, share the machine model and request a trial with the selected cup and film."},
+      {"type": "text", "h2": "Prepare the purchase request", "body": "The listed models pack 500 pieces per carton. For a trial of 5,000 cups, that suggests ten cartons before any packing changes. Confirm carton dimensions, printing, minimum order quantity and intended temperature conditions with the supplier."}
     ],
     faqs: [
-      { q: 'Do all three listed round models use a 95mm caliber?', a: 'Yes. The three PP-95 rows are listed at 95mm, but their capacity, height, base and weight differ. Confirm the exact matching lid and sealing setup for the selected model.' },
-      { q: 'Which listed round PP model has the smallest base?', a: 'The 500ml PP-95 row lists a 58mm base. Confirm production tolerance and final drawing dimensions with the factory.' },
-      { q: 'Is carton quantity listed for these three PP models?', a: 'Carton quantity is not included in the visible specification rows for these PP models. Mark the carton configuration aspending factory confirmation for the exact order.' }
-    ]
+      {"q": "Does every 95 mm lid fit?", "a": "Confirm the rim profile and test the selected lid on the exact cup."},
+      {"q": "Which model has the wider base?", "a": "The 95-500 U PP lists a 70 mm base and the 95-500 Flat-Bottom PP lists 60 mm."}
+    ],
+    dateModified: "2026-12-28"
   },
+
   '117mm-pet-cup-sizes-330ml-1000ml': {
     title: '117mm PET Cup Size Chart: 330ml to 1,000ml | Claropack',
     description: 'Compare six listed 117mm PET cup models by capacity, dimensions, weight and carton quantity. Use the catalog rows to plan samples and confirm lid fit.',
     date: '2026-10-08',
-    dateModified: '2026-10-08',
+    dateModified: '2026-12-28',
     author: 'Claropack Sourcing Advisor',
     excerpt: 'Six 117mm PET catalog rows span 330ml to 1,000ml. Compare their dimensions and weights before requesting drawings and matching-lid samples.',
     quickFacts: [
@@ -2264,6 +1676,7 @@ export const posts = {
     ]
   },
   '90mm-flat-bottom-injection-pp-cup-size-chart': {
+    dateModified: "2026-12-28",
     title: '90mm Flat-Bottom Injection PP Cup Size Chart | Claropack',
     description: 'Compare six 90mm flat-bottom injection PP cup models from 360ml to 1,000ml using catalog dimensions, weight and carton counts. Confirm final fit before ordering.',
     date: '2026-10-08',
@@ -2316,6 +1729,7 @@ export const posts = {
     ]
   },
   '119mm-pp-cup-size-chart-700ml-1000ml': {
+    dateModified: "2026-12-28",
     title: '119mm PP Cup Size Chart: 700ml and 1,000ml Formats | Claropack',
     description: 'Compare four listed 119mm PP cup models by format, capacity, dimensions, weight and carton quantity. Use the catalog rows to plan samples and confirm fit.',
     date: '2026-10-10',
@@ -2366,6 +1780,7 @@ export const posts = {
     ]
   },
   '109mm-pp-fruit-bucket-torch-cup-size-chart': {
+    dateModified: "2026-12-28",
     title: '109mm PP Cup Chart: Fruit Bucket & Torch Models',
     description: 'Compare four listed 109mm PP rows by format, capacity, dimensions, weight and carton quantity. Confirm the Torch row with a final drawing before ordering.',
     date: '2026-10-10',
@@ -2416,6 +1831,7 @@ export const posts = {
     ]
   },
   '85mm-anti-scald-screw-lid-pp-cup-chart': {
+    dateModified: "2026-12-28",
     title: '85mm PP Cup Chart: Anti-Scald & Screw-Lid Models',
     description: 'Compare three listed 85mm PP cup models by format, capacity, dimensions, weight and carton quantity. Confirm use, lid fit and final documents before ordering.',
     date: '2026-10-11',
@@ -2465,6 +1881,7 @@ export const posts = {
     ]
   },
   '108mm-1000ml-injection-pp-cup-guide': {
+    dateModified: "2026-12-28",
     title: '108mm 1,000ml Injection PP Cup Size Guide | Claropack',
     description: 'Review the listed 108mm 1,000ml injection PP cup specification, including catalog dimensions, weight and carton quantity, before requesting samples.',
     date: '2026-10-11',
@@ -2512,6 +1929,7 @@ export const posts = {
     ]
   },
   '105mm-dessert-bucket-pp-cup-guide': {
+    dateModified: "2026-12-28",
     title: '105mm Dessert Bucket PP Cups: 400ml, 500ml & 700ml',
     description: 'Compare three listed 105mm Dessert Bucket PP cup models by capacity, dimensions, weight and carton quantity before requesting samples.',
     date: '2026-10-12',
@@ -2610,6 +2028,7 @@ export const posts = {
     ]
   },
   '90mm-straight-pp-cup-size-chart': {
+    dateModified: "2026-12-28",
     title: '90mm Straight PP Cups: 500ml and 700ml Size Chart',
     description: 'Compare the listed 90mm Straight PP cup models by capacity, dimensions, weight and carton quantity before requesting a matched sample.',
     date: '2026-10-14',
@@ -2658,6 +2077,7 @@ export const posts = {
     ]
   },
   '90mm-high-foot-pp-cup-size-chart': {
+    dateModified: "2026-12-28",
     title: '90mm High-Foot PP Cups: 400ml to 700ml Size Chart',
     description: 'Compare six listed 90mm High-Foot PP cup models by capacity, dimensions, weight and carton quantity before requesting samples.',
     date: '2026-10-20',
@@ -2710,6 +2130,7 @@ export const posts = {
     ]
   },
   '90mm-wide-foot-pp-cup-size-chart': {
+    dateModified: "2026-12-28",
     title: '90mm Wide-Foot PP Cups: 360ml, 500ml and 700ml',
     description: 'Compare three listed 90mm Wide-Foot PP cup models by capacity, dimensions, weight and carton quantity before requesting samples.',
     date: '2026-10-21',
@@ -2759,6 +2180,7 @@ export const posts = {
     ]
   },
   '92mm-pet-cup-size-chart-200ml-500ml': {
+    dateModified: "2026-12-28",
     title: '92mm PET Cups: 200ml to 500ml Catalog Size Chart',
     description: 'Compare seven listed 92mm PET cup models by capacity, catalog dimensions, weight and carton quantity; check lid fit against the selected model.',
     date: '2026-10-23',
@@ -2812,6 +2234,7 @@ export const posts = {
     ]
   },
   '90mm-u-shape-pp-cup-size-chart': {
+    dateModified: "2026-12-28",
     title: '90mm U-Shape PP Cups: 260ml to 700ml Size Chart',
     description: 'Compare six listed 90mm U-Shape PP cup models by capacity, catalog dimensions, weight and carton quantity before requesting a matched sample.',
     date: '2026-10-25',
@@ -2867,7 +2290,7 @@ export const posts = {
     title: '90mm PET Cups: 260ml to 600ml Catalog Size Chart',
     description: 'Compare six 90mm PET cup models from 260ml to 600ml by catalog dimensions, listed weight and carton quantity. Confirm final fit before ordering.',
     date: '2026-11-11',
-    dateModified: '2026-11-11',
+    dateModified: '2026-12-28',
     author: 'Claropack Sourcing Advisor',
     excerpt: 'The PET catalog lists six 90mm models from 260ml to 600ml. Compare each complete row before requesting a drawing, matched lid sample or quotation.',
     quickFacts: [
@@ -2922,6 +2345,7 @@ export const posts = {
     ]
   },
   '80mm-injection-pp-cup-size-chart': {
+    dateModified: "2026-12-28",
     title: '80mm Injection PP Cups: 360ml and 500ml Catalog Size Chart',
     description: 'Compare the two listed 80mm Injection PP cup models by capacity, catalog dimensions, weight and carton quantity before requesting a matched sample.',
     date: '2026-11-20',
@@ -2973,7 +2397,7 @@ export const posts = {
     title: '90mm U-Shape PET Cups: 300ml to 700ml Catalog Size Chart',
     description: 'Compare six listed 90mm U-shape PET cup models from 300ml to 700ml by catalog dimensions, weight and carton quantity. Confirm final fit before ordering.',
     date: '2026-11-21',
-    dateModified: '2026-11-21',
+    dateModified: '2026-12-28',
     author: 'Claropack Sourcing Advisor',
     excerpt: 'The PET catalog lists six 90mm U-shape models from 300ml to 700ml. Compare each complete row before requesting a drawing, matched lid sample or quotation.',
     quickFacts: [
@@ -3031,7 +2455,7 @@ export const posts = {
     title: '90mm High-Foot PP Cups: Carton Planning by Model',
     description: 'Compare six 90mm high-foot injection PP cup models from 400ml to 700ml by catalog dimensions, listed weight and carton quantity.',
     date: '2026-11-26',
-    dateModified: '2026-11-26',
+    dateModified: '2026-12-28',
     author: 'Claropack Sourcing Advisor',
     excerpt: 'The high-foot PP catalog includes six 90mm models with different capacities, dimensions and listed weights. Use the full row to plan samples and cartons before ordering.',
     quickFacts: [
@@ -3089,7 +2513,7 @@ export const posts = {
     title: '95mm U-Shape PP Cups: Model Dimensions and Weights',
     description: 'Compare the two listed 95mm U-shape injection PP cup models by capacity, catalog dimensions, weight and carton quantity before requesting a matched sample.',
     date: '2026-12-27',
-    dateModified: '2026-12-27',
+    dateModified: '2026-12-28',
     author: 'Claropack Sourcing Advisor',
     excerpt: 'Compare the 500 ml model with the taller 95-700 U PP, whose capacity needs confirmation. Compare their complete rows before confirming the final cup and closure setup.',
     quickFacts: [

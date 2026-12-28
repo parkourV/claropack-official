@@ -1,6 +1,8 @@
+import { charts, sceneNotes } from './guideVisuals.js'
 // Reviewed, locally hosted assets. Serving scenes never identify individual SKUs.
 const scene = name => '/assets/scenes/' + name + '.webp'
 export const fallbackImages = {
+  seal: scene('seal-trial'), carry: scene('carry-trial'), smoothie: scene('smoothie-trial'),
   pet: scene('pet-range'), pp: scene('pp-range'), lids: scene('lid-range'),
   paper: scene('paper-plain'), coffee: scene('iced-lattes-plain'), boba: scene('boba-drinks-plain'),
   dessert: scene('fruit-desserts'), bowls: scene('kraft-meal'), bags: scene('cup-bags'),
@@ -9,6 +11,9 @@ export const blogCovers = {
   printing: scene('print-study'), sustainability: scene('sustainability'), logistics: scene('logistics'),
 }
 const captions = {
+  seal: 'A milk tea cup with clear film sealed around the rim',
+  carry: 'Two iced coffees with flat lids in a molded drink carrier',
+  smoothie: 'Berry and mango smoothies with domed lids',
   pet: 'Clear cold cups in different sizes',
   pp: 'Clear, frosted and square drink cups',
   lids: 'Flat and dome lids beside a clear cup',
@@ -27,18 +32,29 @@ export const imageAltFor = url => imageAlts.get(url) || ''
 export const getImage = (url, fallback) => imageAlts.has(url) ? url : fallback
 
 export function getBlogImage(slug = '') {
-  const img = fallbackImages
-  if (/paper-bowl/.test(slug)) return img.bowls
-  if (/carrier/.test(slug)) return img.bags
-  if (/dessert|fruit-bucket/.test(slug)) return img.dessert
-  if (/print|artwork/.test(slug)) return blogCovers.printing
-  if (/sustainab|recycl|compost|vs-pla/.test(slug)) return blogCovers.sustainability
-  if (/import|carton|shipping|freight/.test(slug)) return blogCovers.logistics
-  if (/lid|sealing|closure|accessor/.test(slug)) return img.lids
-  if (/paper|hot-drink/.test(slug)) return img.paper
-  if (/boba|bubble-tea|milk-tea/.test(slug)) return img.boba
-  if (/coffee|oz-to-ml/.test(slug)) return img.coffee
-  if (/(^|-)pp(-|$)|injection|square|frosted/.test(slug)) return img.pp
-  return img.pet
+  if (charts[slug]) return '/assets/guides/' + slug + '.webp'
+  const key = sceneNotes[slug]?.[0]
+  return fallbackImages[key] || blogCovers[key] || fallbackImages.pet
 }
-export const getBlogAlt = slug => imageAltFor(getBlogImage(slug))
+
+export const getBlogAlt = slug => charts[slug]
+  ? charts[slug][0] + ' – ' + charts[slug][1].toLowerCase() + ' comparison'
+  : imageAltFor(getBlogImage(slug))
+
+export function guideTopic(slug) {
+  if (/print|branding/.test(slug)) return 'Custom printing'
+  if (/dessert|fruit-bucket|bowl/.test(slug)) return 'Food packaging'
+  if (/lid|film|carrier|accessor|caliber-standard/.test(slug)) return 'Lids & delivery'
+  if (/import|carton|moq|cost|cold-chain|cafe-cup/.test(slug)) return 'Purchasing'
+  if (/sustainab|recycl|vs-|grade|frosted|paper|hot-drink/.test(slug)) return 'Materials'
+  return 'Cup sizes'
+}
+
+export function inquiryCategory(slug) {
+  if (/cup-accessories|carriers|lid-selection|cup-lid|strawless|sealing-film/.test(slug)) return 'lids'
+  if (/paper|hot-drink/.test(slug)) return 'paper'
+  if (/pet-pp|pet-vs|vs-pp|pet-dessert|injection-vs|cup-sizes-guide|oz-to-ml/.test(slug)) return 'mixed'
+  if (/pet|starbucks/.test(slug)) return 'pet'
+  if (/pp|injection|u-shape/.test(slug)) return 'pp'
+  return 'mixed'
+}

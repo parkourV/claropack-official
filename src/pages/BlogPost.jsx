@@ -2,7 +2,9 @@ import React from 'react'
 import { Link, useParams, Navigate } from 'react-router-dom'
 import { useSEO, useJsonLd } from '../seo.jsx'
 import { posts } from '../data/posts.jsx'
-import { getBlogImage, getBlogAlt } from '../data/verifiedImages.js'
+import { categories } from '../data/categories.jsx'
+import { charts, chartData, sceneNotes } from '../data/guideVisuals.js'
+import { getBlogImage, getBlogAlt, guideTopic, inquiryCategory } from '../data/verifiedImages.js'
 import { CupPlanner } from './CupPlanner.jsx'
 import CapacityFinder from './CapacityFinder.jsx'
 import './guide-quote.css'
@@ -26,6 +28,7 @@ const sampleOptions = {
 
 function sampleLink(slug, option = {}) {
   const params = new URLSearchParams()
+  if (!option.item && !option.model && !option.category && slug !== 'pe-vs-pla-lined-paper-bowls') params.set('category',inquiryCategory(slug))
   if (slug==='74mm-pet-dessert-cups-sourcing-guide') params.set('category','pet')
   if (option.item || slug==='pe-vs-pla-lined-paper-bowls') params.set('item',option.item || 'bowls')
   if (option.model) params.set('model', option.model)
@@ -37,7 +40,7 @@ function sampleLink(slug, option = {}) {
 
 function GuideSamples({ slug }) {
   if (slug==='plastic-cup-oz-to-ml-chart') return <CapacityFinder />
-  const options = sampleOptions[slug] || [{ label: 'Request samples' }]
+  const options = sampleOptions[slug] || charts[slug]?.[2].map(model => ({model, label:model})) || [{ label: 'Request samples' }]
   return (
     <aside className="guide-samples" aria-label="Request samples">
       <div className="guide-samples__copy">
@@ -82,13 +85,19 @@ const relatedGuides = {
 export default function BlogPost() {
   const { slug } = useParams()
   const post = posts[slug]
+  const chart = chartData(slug, categories)
+  const scene = sceneNotes[slug]
+  const showSamplesWithTable = chart || sampleOptions[slug] || slug === 'plastic-cup-oz-to-ml-chart'
+  const firstTable = post?.content.findIndex(block => block.table) ?? -1
+  const category = inquiryCategory(slug)
+  const modified = post?.dateModified || post?.date
 
   useSEO({
     title: post ? post.title : 'Blog — Claropack',
     description: post ? post.description : '',
     type: 'article',
     image: getBlogImage(slug),
-    imageAlt: getBlogAlt(slug),
+    imageAlt: chart?.alt || getBlogAlt(slug),
   })
 
   useJsonLd(
@@ -145,17 +154,25 @@ export default function BlogPost() {
           <nav className="breadcrumb" aria-label="Breadcrumb">
             <Link to="/">Home</Link> <span aria-hidden="true">/</span> <Link to="/blog/">Blog</Link> <span aria-hidden="true">/</span> <span aria-current="page">{post.title}</span>
           </nav>
-          <div style={{ fontSize: '0.9rem', color: '#64748B', marginBottom: 12 }}>{`${post.date} • By ${post.author}`}</div>
+          <div className="guide-dates"><span>{guideTopic(slug)}</span><span>Published <time dateTime={post.date}>{post.date}</time></span>
+            {modified !== post.date && <span>Updated <time dateTime={modified}>{modified}</time></span>}
+            <span>By {post.author}</span>
+          </div>
           <h1 style={{ maxWidth: 800 }}>{post.title}</h1>
-          {post.intro && <p className="buyer-copy">{post.intro}</p>}
+          <p className="buyer-copy">{post.intro || post.excerpt}</p>
           {plannerGuides.has(slug) && <a href="#carton-planner" className="text-link">Compare cup models and calculate cartons ↓</a>}
         </div>
       </section>
 
       <article className={post.intro ? 'section buyer-guide' : 'section'}>
         <div className="container" style={{ maxWidth: 800 }}>
-          {(!post.intro || slug === 'pet-dessert-cups-sourcing-guide') && <img src={getBlogImage(slug)} alt={getBlogAlt(slug)} width="800" height="450" style={{ width: '100%', height: 'auto', aspectRatio: '16 / 9', objectFit: 'cover', borderRadius: '12px', marginBottom: 40 }} />}
-          
+          <figure className={chart ? 'guide-figure is-chart' : 'guide-figure'}>
+            <img src={getBlogImage(slug)} alt={chart?.alt || getBlogAlt(slug)} width="1200" height="675" fetchpriority="high" />
+            <figcaption>
+              <strong>{chart ? 'Catalog comparison' : 'Application example'}</strong>
+              {chart?.note || scene?.[1]}
+            </figcaption>
+          </figure>
           {post.quickFacts && (
             <div className="quick-facts" style={{ marginBottom: 40, padding: '24px', background: '#F0F9FF', borderRadius: '12px', border: '1px solid #BAE6FD' }}>
               <h3 style={{ fontSize: '1.1rem', color: '#0C4A6E', marginBottom: 16 }}>Article Quick Facts</h3>
@@ -191,14 +208,14 @@ export default function BlogPost() {
                   </div>
                 )}
                 {block.table && slug==='bubble-tea-cup-sizes-guide' && <Link className="text-link" to="/blog/plastic-cup-oz-to-ml-chart/#cup-finder">Convert another size and find a sample →</Link>}
-                {block.table && (sampleOptions[slug] || slug==='plastic-cup-oz-to-ml-chart') && i === post.content.findIndex(item => item.table) && <GuideSamples slug={slug} />}
+                {block.table && showSamplesWithTable && i === firstTable && <GuideSamples slug={slug} />}
               </div>
             ))}
           </div>
 
           {plannerGuides.has(slug) && <CupPlanner key={slug} source={slug} />}
-          <div style={{ marginTop: 60, padding: 40, background: '#F8FAFC', borderRadius: '12px', border: '1px solid #E2E8F0' }}>
-            <h3 style={{ marginBottom: 20 }}>Article FAQs</h3>
+          <div style={{ marginTop: 60, padding: 'clamp(18px, 4vw, 40px)', background: '#F8FAFC', borderRadius: '12px', border: '1px solid #E2E8F0' }}>
+            <h2 style={{ marginBottom: 20, fontSize: '1.5rem' }}>Frequently asked questions</h2>
             {post.faqs.map((f, i) => (
               <div key={i} style={{ marginBottom: 20 }}>
                 <strong style={{ display: 'block', marginBottom: 8, color: '#0F172A' }}>{f.q}</strong>
@@ -208,7 +225,7 @@ export default function BlogPost() {
           </div>
 
           {post.sources && <aside className="guide-sources"><strong>References</strong>{post.sources.map(([label,url])=><a key={url} href={url}>{label}</a>)}</aside>}
-          {!sampleOptions[slug] && slug!=='plastic-cup-oz-to-ml-chart' && <GuideSamples slug={slug} />}
+          {(!showSamplesWithTable || firstTable < 0) && <GuideSamples slug={slug} />}
 
           {slug!=='pe-vs-pla-lined-paper-bowls' && <aside style={{ marginTop: 40, padding: '28px', background: '#F8FAFC', borderRadius: '12px', border: '1px solid #E2E8F0' }}>
             <h3 style={{ marginBottom: 14 }}>Related product specifications</h3>
@@ -224,7 +241,7 @@ export default function BlogPost() {
           <aside style={{ marginTop: 24, padding: '28px', borderTop: '1px solid #E2E8F0' }}>
             <h3 style={{ marginBottom: 14 }}>Continue reading</h3>
             <ul style={{ display: 'grid', gap: '8px', paddingLeft: '20px', color: '#0C4A6E' }}>
-              {(relatedGuides[slug] || ['bubble-tea-cup-sizes-guide', 'cup-lid-compatibility-guide', 'pet-vs-pp-cups', 'paper-vs-pla-cups-guide'])
+              {(relatedGuides[slug] || Object.keys(posts).filter(key=>guideTopic(key)===guideTopic(slug)).sort((a,b)=>Number(inquiryCategory(b)===category)-Number(inquiryCategory(a)===category)))
                 .filter((relatedSlug) => relatedSlug !== slug && posts[relatedSlug])
                 .slice(0, 3)
                 .map((relatedSlug) => (
@@ -254,7 +271,7 @@ export default function BlogPost() {
         <div className="container">
           <h2>Planning a packaging order?</h2>
           <p>Send your target quantity and destination for a model-specific quote.</p>
-          <Link to={'/contact/?from='+slug+(slug==='pe-vs-pla-lined-paper-bowls'?'&item=bowls':'')} className="btn btn-primary">Request a Custom Quote</Link>
+          <Link to={'/contact/?from='+slug+(slug==='pe-vs-pla-lined-paper-bowls'?'&item=bowls':'&category='+category)} className="btn btn-primary">Request a Custom Quote</Link>
         </div>
       </section>
     </>

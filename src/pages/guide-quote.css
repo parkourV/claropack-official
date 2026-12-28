@@ -47,3 +47,34 @@
     flex: 1 1 auto;
   }
 }
+
+.guide-figure { margin: 0 0 32px; }
+.guide-figure img { display:block; width:100%; height:auto; aspect-ratio:16 / 9; object-fit:cover; border-radius:14px; }
+.guide-figure figcaption { font-size:.97rem; color:#345366; line-height:1.65; margin:16px 0 0; padding-left:16px; border-left:3px solid #2096a6; }
+.guide-figure figcaption strong { display:block; font-size:.84rem; letter-spacing:.045em; text-transform:uppercase; color:#0b536a; }
+.guide-dates { display:flex; gap:6px 18px; flex-wrap:wrap; font-size:.9rem; color:#466078; margin-bottom:14px; }
+.guide-dates span:first-child { color:#036985; font-weight:700; }
+.guide-index { margin:28px 0 20px; }
+.guide-picks,.guide-search { display:flex; flex-wrap:wrap; align-items:center; gap:9px; margin:14px 0; }
+.guide-search label { color:#123d59; font-size:1.35rem; font-weight:700; margin-right:auto; }
+.guide-search input { width:min(100%,380px); min-width:0; border:1px solid #91adbf; border-radius:9px; font:inherit; padding:10px 14px; }
+.guide-picks button { background:#fff; border:1px solid #bdd3dd; border-radius:24px; color:#194964; font:inherit; font-size:.94rem; padding:9px 15px; cursor:pointer; }
+.guide-picks button[aria-pressed=true] { background:#0b516b; color:white; border-color:#0b516b; }
+.guide-index p { font-size:.9rem; color:#415c72; }
+.guide-index p button { border:0; background:none; color:#075876; text-decoration:underline; margin-left:14px; font:inherit; cursor:pointer; }
+.guide-grid .cat-card .cat-art { padding:0; aspect-ratio:16 / 9; }
+.guide-grid .cat-card { display:flex; flex-direction:column; }
+.guide-grid .cat-card .cat-body { display:flex; flex-direction:column; flex:1; gap:7px; }
+.guide-grid .cat-card h2 { font-size:1.15rem; line-height:1.35; margin:0; letter-spacing:normal; color:#103c56; }
+.guide-grid .cat-card p { margin:0 0 10px; }
+.guide-grid .cat-card .text-link { color:#086883 !important; }
+@media(max-width:560px) {
+  .guide-picks { gap:7px; }
+  .guide-picks button { font-size:.88rem; padding:8px 11px; }
+  .guide-samples__links { flex-direction:column; }
+}
+
+@media (max-width: 640px) {
+  main:has(.guide-figure, .guide-index) ~ .wa-float { display:none; }
+  article.section:has(.guide-figure) { padding-top:18px; }
+}

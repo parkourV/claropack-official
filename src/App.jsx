@@ -91,7 +91,7 @@ function Footer() {
               <li><Link to="/blog/paper-cup-wall-types-guide/">Paper Cup Wall Types</Link></li>
               <li><Link to="/blog/u-shape-fat-cup-guide/">U-Shape Fat Cup Guide</Link></li>
               <li><Link to="/blog/strawless-sipper-lids-guide/">Strawless &amp; Sipper Lids</Link></li>
-              <li><Link to="/blog/us-standard-98mm-pet-cups-guide/">98mm US Standard</Link></li>
+              <li><Link to="/blog/us-standard-98mm-pet-cups-guide/">98 mm PET Cup Guide</Link></li>
               <li><Link to="/blog/pet-cups-cold-chain-performance/">PET Cold-Chain Guide</Link></li>
               <li><Link to="/blog/hot-drink-cup-selection-guide/">Hot Drink Cup Guide</Link></li>
               <li><Link to="/blog/cup-custom-printing-methods-guide/">Custom Printing Guide</Link></li>

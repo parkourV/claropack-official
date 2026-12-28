@@ -1,13 +1,15 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useSEO, useJsonLd } from '../seo.jsx'
 import { posts } from '../data/posts.jsx'
-import { getBlogImage, getBlogAlt } from '../data/verifiedImages.js'
+import { getBlogImage, getBlogAlt, guideTopic } from '../data/verifiedImages.js'
 
 const SITE = 'https://claropack.com'
 const toAbsoluteUrl = (value) => value.startsWith('http') ? value : `${SITE}${value}`
 
 export default function BlogList() {
+  const [topic,setTopic] = useState('All guides')
+  const [query,setQuery] = useState('')
   useSEO({
     title: 'Cup Size Charts, Lids and Packaging Guides | Claropack',
     description: 'Compare bubble tea cup sizes, PET and PP materials, cup lid fit and paper/PLA options with practical beverage packaging guides.',
@@ -17,6 +19,14 @@ export default function BlogList() {
     slug,
     ...data
   }))
+
+  const topics = ['All guides','Cup sizes','Materials','Lids & delivery','Custom printing','Food packaging','Purchasing']
+  const visible = postList.filter(post =>
+    (topic === 'All guides' || topic === guideTopic(post.slug)) &&
+    query.trim().toLowerCase().split(/\s+/).every(word =>
+      [post.title,post.excerpt,post.slug].join(' ').toLowerCase().replace(/(\d) mm/g, '$1mm').includes(word)
+    )
+  )
 
   useJsonLd({
     '@context': 'https://schema.org',
@@ -38,6 +48,7 @@ export default function BlogList() {
           headline: post.title,
           description: post.description,
           datePublished: post.date,
+          dateModified: post.dateModified || post.date,
           image: toAbsoluteUrl(getBlogImage(post.slug)),
           url: `${SITE}/blog/${post.slug}/`,
         })),
@@ -66,15 +77,27 @@ export default function BlogList() {
             <Link to="/blog/plastic-cup-oz-to-ml-chart/">How many mL?</Link>
             <Link to="/blog/pe-vs-pla-lined-paper-bowls/">Which bowl lining?</Link>
           </nav>
-          <div className="cat-grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(min(300px, 100%), 1fr))' }}>
-            {postList.map((post) => (
+          <div className="guide-index">
+            <div className="guide-search">
+              <label htmlFor="find-guide">Find a guide</label>
+              <input id="find-guide" type="search" placeholder="Try 95 mm, PET or printing" value={query} onChange={event=>setQuery(event.target.value)} />
+            </div>
+            <div className="guide-picks" role="group" aria-label="Guide topics">
+              {topics.map(t=><button key={t} type="button" aria-pressed={topic===t} onClick={()=>setTopic(t)}>{t}</button>)}
+            </div>
+            <p role="status">{visible.length} of {postList.length} guides
+              {(query || topic!=='All guides') && <button type="button" onClick={()=>{setQuery('');setTopic('All guides')}}>Clear filters</button>}
+            </p>
+          </div>
+          <div className="cat-grid guide-grid"  style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(min(300px, 100%), 1fr))' }}>
+            {visible.map((post) => (
               <Link to={`/blog/${post.slug}/`} className="cat-card" key={post.slug}>
-                <div className="cat-art" style={{ height: 200 }}>
+                <div className="cat-art">
                   <img src={getBlogImage(post.slug)} alt={getBlogAlt(post.slug)} width="800" height="450" style={{ width: '100%', height: '100%', aspectRatio: '16 / 9', objectFit: 'cover', borderRadius: '12px 12px 0 0' }} loading="lazy" />
                 </div>
                 <div className="cat-body">
-                  <div style={{ fontSize: '0.8rem', color: '#64748B', marginBottom: 8 }}>{`${post.date} • ${post.author}`}</div>
-                  <h3>{post.title}</h3>
+                  <div style={{ fontSize: '0.8rem', color: '#64748B', marginBottom: 8 }}>{guideTopic(post.slug)} · {post.dateModified && post.dateModified!==post.date ? 'Updated ' + post.dateModified : post.date}</div>
+                  <h2>{post.title}</h2>
                   <p>{post.excerpt}</p>
                   <span className="text-link" style={{ marginTop: 'auto', display: 'inline-block', fontWeight: 500, color: '#0EA5E9' }}>Read Guide →</span>
                 </div>
@@ -86,8 +109,8 @@ export default function BlogList() {
 
       <section className="cta-band">
         <div className="container">
-          <h2>Need professional advice on cup materials?</h2>
-          <p>Our experts help brands choose the perfect caliber and material for their menu.</p>
+          <h2>Need help choosing a cup?</h2>
+          <p>Share the serving size, closure and order volume to compare samples for your menu.</p>
           <Link to="/contact/" className="btn btn-primary">Talk to an Expert</Link>
         </div>
       </section>
