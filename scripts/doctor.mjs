@@ -257,6 +257,10 @@ async function run() {
         { path: 'blog/95mm-u-shape-pp-cup-size-chart/index.html', route: '/blog/95mm-u-shape-pp-cup-size-chart' }
     ];
 
+    for (const [, href] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+        const route = new URL(href).pathname.replace(/\/$/, '') || '/'
+        if (!checks.some(item=>item.route===route)) checks.push({path:route.slice(1)+'/index.html',route})
+    }
     let allPassed = true;
     for (const check of checks) {
         const fullPath = path.join(DIST_DIR, check.path);

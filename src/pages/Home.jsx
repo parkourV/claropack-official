@@ -6,7 +6,7 @@ import { useSEO, useJsonLd } from '../seo.jsx'
 import { posts } from '../data/posts.jsx'
 import { fallbackImages, getBlogAlt, getBlogImage, getImage } from '../data/verifiedImages.js'
 
-const featuredGuides = ['cup-custom-printing-methods-guide', 'plastic-cup-oz-to-ml-chart', 'pe-vs-pla-lined-paper-bowls', 'us-standard-98mm-pet-cups-guide']
+const featuredGuides = [Object.keys(posts)[0], 'plastic-cup-oz-to-ml-chart', 'pe-vs-pla-lined-paper-bowls', 'us-standard-98mm-pet-cups-guide']
 
 function verifiedArt(src, fallback, alt) {
   return <img src={getImage(src, fallback)} alt={alt} width="800" height="800" style={{ width: '100%', height: '100%', objectFit: 'contain' }} loading="lazy" />

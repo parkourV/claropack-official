@@ -9,9 +9,11 @@ const processSpecs = [
   ...categories['pet-cold-cups'].specs.rows.filter(row=>['95-500 PET','95-700 PET'].includes(row[0])),
   ...ppSelection
 ].map(([model,rim,capacity,,weight])=>[model.includes('PET')?'Thermoformed PET':'Injection PP',model,rim,capacity,weight])
+import { dailyPosts } from './daily.js'
 import { buyerGuides } from './buyerGuides.js'
 
 export const posts = {
+  ...dailyPosts,
   ...buyerGuides,
   'pet-vs-pp-cups': {
     dateModified: "2026-12-28",
@@ -2513,7 +2515,7 @@ export const posts = {
     title: '95mm U-Shape PP Cups: Model Dimensions and Weights',
     description: 'Compare the two listed 95mm U-shape injection PP cup models by capacity, catalog dimensions, weight and carton quantity before requesting a matched sample.',
     date: '2026-12-27',
-    dateModified: '2026-12-28',
+    dateModified: '2026-12-29',
     author: 'Claropack Sourcing Advisor',
     excerpt: 'Compare the 500 ml model with the taller 95-700 U PP, whose capacity needs confirmation. Compare their complete rows before confirming the final cup and closure setup.',
     quickFacts: [
@@ -2526,7 +2528,7 @@ export const posts = {
       {
         type: 'text',
         h2: 'What the 95mm U-Shape PP Rows Show',
-        body: 'The injection PP category data lists two 95mm U-shape models: 95-500 U PP and 95-700 U PP. They share the nominal caliber and listed carton quantity, but their capacity, catalog dimensions and listed weight differ. Use the exact model row in a sourcing request rather than selecting by the 95mm label alone.'
+        body: 'The injection PP category data lists two 95mm U-shape models: 95-500 U PP and 95-700 U PP. Both have a nominal 95 mm rim and pack 500 pieces per carton. The taller model is 155 mm high and weighs 22 g. Its capacity is pending factory confirmation. Ask for the drawing and a filled sample by model code.'
       },
       {
         type: 'comparison',

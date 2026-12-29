@@ -20,6 +20,7 @@ export default function BlogList() {
     ...data
   }))
 
+  postList.sort((a,b)=>b.date.localeCompare(a.date))
   const topics = ['All guides','Cup sizes','Materials','Lids & delivery','Custom printing','Food packaging','Purchasing']
   const visible = postList.filter(post =>
     (topic === 'All guides' || topic === guideTopic(post.slug)) &&
@@ -65,6 +66,7 @@ export default function BlogList() {
           </nav>
           <h1>Cup Size Charts & Food Packaging Guides</h1>
           <p>Start with serving volume, compare materials or check a lid before ordering samples.</p>
+          <a href="/feed.xml" className="text-link">Subscribe to new guides via RSS</a>
         </div>
       </section>
 

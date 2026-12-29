@@ -152,6 +152,13 @@ async function run() {
       imageUrls.push('<url><loc>'+loc+'</loc>'+entries.join('')+'</url>')
     }
     await fs.writeFile(path.join(DIST_DIR,'sitemap-images.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'+imageUrls.join('\n')+'\n</urlset>\n')
+    const blog=pages.find(([file])=>file===path.join(DIST_DIR,'blog','index.html'))[1]
+    const graph=JSON.parse(blog.match(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/)[1])['@graph']
+    const list=graph.find(x=>x['@type']==='Blog').blogPost
+    if(list.length!==routes.filter(route=>route.startsWith('/blog/')).length || list.some(p=>!routes.includes(new URL(p.url).pathname.slice(0,-1)))) throw Error('Blog, sitemap and article counts disagree')
+    const escape=value=>value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+    const items=list.slice(0,30).map(post=>'<item><title>'+escape(post.headline)+'</title><link>'+post.url+'</link><guid>'+post.url+'</guid><description>'+escape(post.description)+'</description><pubDate>'+new Date(post.datePublished+'T00:00:00Z').toUTCString()+'</pubDate></item>')
+    await fs.writeFile(path.join(DIST_DIR,'feed.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Claropack packaging guides</title><link>https://claropack.com/blog/</link><description>Buying guides for plastic cups, lids and food packaging</description><language>en-US</language>\n'+items.join('\n')+'\n</channel></rss>\n')
     // Keep the SPA shell unchanged until all routes have been rendered.
     for (const [filePath,html] of pages) {
       await fs.mkdir(path.dirname(filePath), { recursive: true });

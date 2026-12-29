@@ -1,0 +1,127 @@
+{
+  "date": "2026-12-29",
+  "title": "How Many 16 oz Iced Coffee Cups and Lids Should You Order?",
+  "description": "Calculate a café’s 16 oz iced coffee cup order from daily sales, stock on hand and case packs. Work out flat and dome lid quantities separately.",
+  "topic": "Purchasing",
+  "category": "pet",
+  "scene": "coffee",
+  "caption": "Two iced drinks can use the same cup but need different lids. Count each lid style separately when you order.",
+  "keyword": "how many iced coffee cups to order",
+  "excerpt": "A two-week café order worked out from 120 daily sales, with separate stock counts for cups, flat lids and dome lids.",
+  "intro": "A café selling 120 iced coffees a day for 14 days needs 1,680 cups before reserve stock. With a 10% buffer and 260 cups already on the shelf, the shortfall is 1,588 cups. For the 95-500 PET, that means two full cartons. The lids need a separate count.",
+  "purchase": [
+    "/products/pet-cold-cups/#iced-coffee",
+    "Compare 16 oz iced coffee cups and select a lid to test"
+  ],
+  "samples": [
+    "95-500 PET",
+    "98-500 B PET"
+  ],
+  "related": [
+    "us-standard-98mm-pet-cups-guide",
+    "cup-lid-compatibility-guide",
+    "pet-cup-capacity-carton-planning-guide"
+  ],
+  "content": [
+    {
+      "h2": "Start with one line from your sales report",
+      "body": "Filter the register report to drinks that actually leave in this cup. Exclude reusable mugs and hot drinks sold under the same menu size. Count iced teas or lemonades if they use the exact same cup. Divide by the number of days the shop was open, then multiply by the trading days the next delivery must cover."
+    },
+    {
+      "h2": "Work out the shortfall before rounding to cases",
+      "body": "For each item, multiply expected use by your reserve factor, round up to a whole piece, then subtract usable stock and confirmed arrivals due before you need them. If the result is negative, order zero. Divide the shortfall by the pieces in one case and round up once more.",
+      "table": {
+        "head": [
+          "16 oz cup calculation",
+          "Result"
+        ],
+        "rows": [
+          [
+            "120 drinks × 14 open days",
+            "1,680 drinks"
+          ],
+          [
+            "1,680 × 1.10",
+            "1,848 cups with reserve"
+          ],
+          [
+            "1,848 − 260 usable cups",
+            "1,588 cups to buy"
+          ],
+          [
+            "1,588 ÷ 1,000 per carton",
+            "2 cartons of 95-500 PET"
+          ],
+          [
+            "260 + 2,000 − 1,680",
+            "580 cups left at expected sales"
+          ]
+        ]
+      }
+    },
+    {
+      "h2": "Split flat lids and dome lids before you order",
+      "body": "Suppose four out of five drinks use a flat lid and the rest have whipped cream under a dome. Apply the same reserve to each group. In this example the supplier packs each lid style in cases of 500. Substitute your supplier’s confirmed lid pack count. The cup carton tells you nothing about the lid case.",
+      "table": {
+        "head": [
+          "Lid style",
+          "Target with reserve",
+          "Usable stock",
+          "Shortfall",
+          "Cases of 500"
+        ],
+        "rows": [
+          [
+            "Flat",
+            "1,479",
+            "520",
+            "959",
+            "2"
+          ],
+          [
+            "Dome",
+            "370",
+            "210",
+            "160",
+            "1"
+          ]
+        ]
+      }
+    },
+    {
+      "body": "The lid targets add up to 1,849 because each style rounds up independently. Ordering the 1,119 missing lids as one line could leave you without domes even if the total piece count looks right."
+    },
+    {
+      "h2": "Check which stock you can actually use",
+      "body": "A 16 US fl oz serving occupies about 473 mL. The 95-500 PET and 98-500 B PET both list 500 mL, but their rims are 95 and 98 mm. Keep those stocks separate. Use the same drink, ice scoop and topping when you test the lid on a filled sample. Check how much room remains and whether the closed cup fits your carrier."
+    },
+    {
+      "h2": "What to send for a comparable wholesale quote",
+      "body": "Send the cup model, the exact lid codes you tested, the shortfall for each item, the delivery city and the date you need stock on the shelf. Ask for prices by case, minimum quantities and the earliest dispatch date. For this example, request two cartons of 95-500 PET and separate quotes for at least 959 flat lids and 160 dome lids. Confirm the final lid quantities after you receive the pack counts."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Does a case of 1,000 cups include 1,000 lids?",
+      "a": "The listed carton quantity for 95-500 PET counts cups. Ask the seller to list each lid code, pack quantity and price separately unless the quotation explicitly describes a bundle."
+    },
+    {
+      "q": "Should every café keep a 10% reserve?",
+      "a": "The 10% figure is a planning example. Compare recent peak weeks, storage space and the time between deliveries before choosing a buffer. Count spoiled or damaged stock separately."
+    },
+    {
+      "q": "Can two shops combine their orders?",
+      "a": "Add the shortfalls by exact item code if the shops can share cases. When each location needs sealed cases delivered separately, round up for each destination and compare the extra units and freight."
+    }
+  ],
+  "sources": [
+    [
+      "Claropack cup specifications and carton counts",
+      "https://claropack.com/claropack-cup-specs.csv"
+    ],
+    [
+      "NIST conversion factors for US fluid ounces",
+      "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8"
+    ]
+  ]
+}

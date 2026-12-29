@@ -1,3 +1,4 @@
+import {dailyPosts} from './daily.js'
 import { charts, sceneNotes } from './guideVisuals.js'
 // Reviewed, locally hosted assets. Serving scenes never identify individual SKUs.
 const scene = name => '/assets/scenes/' + name + '.webp'
@@ -40,7 +41,7 @@ export const getImage = (url, fallback) => imageAlts.has(url) ? url : fallback
 
 export function getBlogImage(slug = '') {
   if (charts[slug]) return '/assets/guides/' + slug + '.webp'
-  const key = sceneNotes[slug]?.[0]
+  const key = dailyPosts[slug]?.scene || sceneNotes[slug]?.[0]
   return fallbackImages[key] || blogCovers[key] || fallbackImages.pet
 }
 
@@ -49,6 +50,7 @@ export const getBlogAlt = slug => charts[slug]
   : imageAltFor(getBlogImage(slug))
 
 export function guideTopic(slug) {
+  if(dailyPosts[slug]) return dailyPosts[slug].topic
   if (/print|branding/.test(slug)) return 'Custom printing'
   if (/dessert|fruit-bucket|bowl/.test(slug)) return 'Food packaging'
   if (/lid|film|carrier|accessor|caliber-standard/.test(slug)) return 'Lids & delivery'
@@ -58,6 +60,7 @@ export function guideTopic(slug) {
 }
 
 export function inquiryCategory(slug) {
+  if(dailyPosts[slug]) return dailyPosts[slug].category
   if (/cup-accessories|carriers|lid-selection|cup-lid|strawless|sealing-film/.test(slug)) return 'lids'
   if (/paper|hot-drink/.test(slug)) return 'paper'
   if (/pet-pp|pet-vs|vs-pp|pet-dessert|injection-vs|cup-sizes-guide|oz-to-ml/.test(slug)) return 'mixed'

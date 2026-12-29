@@ -1,6 +1,7 @@
 import React from 'react'
 import { Link, useParams, Navigate } from 'react-router-dom'
 import { useSEO, useJsonLd } from '../seo.jsx'
+import {dailyPosts} from '../data/daily.js'
 import { posts } from '../data/posts.jsx'
 import {catalogLink,modelView} from '../data/modelViews.js'
 import {DetailWindow} from './ModelView.jsx'
@@ -70,7 +71,7 @@ function sampleLink(slug, option = {}) {
 
 function GuideSamples({ slug }) {
   if (slug==='plastic-cup-oz-to-ml-chart') return <CapacityFinder />
-  const options = sampleOptions[slug] || charts[slug]?.[2].map(model => ({model, label:model})) || [{ label: 'Request samples' }]
+  const options = dailyPosts[slug]?.samples?.map(model=>({model,label:model})) || sampleOptions[slug] || charts[slug]?.[2].map(model => ({model, label:model})) || [{ label: 'Request samples' }]
   return (
     <aside className="guide-samples" aria-label="Request samples">
       <div className="guide-samples__copy">
@@ -116,12 +117,12 @@ export default function BlogPost() {
   const post = posts[slug]
   const chart = chartData(slug, categories)
   const scene = sceneNotes[slug]
-  const showSamplesWithTable = chart || sampleOptions[slug] || slug === 'plastic-cup-oz-to-ml-chart'
+  const showSamplesWithTable = post?.samples || chart || sampleOptions[slug] || slug === 'plastic-cup-oz-to-ml-chart'
   const firstTable = post?.content.findIndex(block => block.table) ?? -1
   const firstBody = post?.content.findIndex(block => block.body) ?? -1
   const clearCupLink = clearCupLinks[slug]
-  const isPrintGuide = printGuides.has(slug)
-  const purchaseStep = isPrintGuide ? printStep : purchaseSteps[slug]
+  const isPrintGuide = printGuides.has(slug) || post?.topic==='Custom printing'
+  const purchaseStep = post?.purchase || (isPrintGuide ? printStep : purchaseSteps[slug])
   const category = inquiryCategory(slug)
   const modified = post?.dateModified || post?.date
 
@@ -203,13 +204,13 @@ export default function BlogPost() {
             <img src={getBlogImage(slug)} alt={chart?.alt || getBlogAlt(slug)} width="1200" height="675" fetchpriority="high" />
             <figcaption>
               <strong>{chart ? 'Catalog comparison' : 'Application example'}</strong>
-              {chart?.note || scene?.[1]}
+              {chart?.note || post.caption || scene?.[1]}
             </figcaption>
           </figure>
-          {chart && chart.rows.some(r=>modelView(r.code)) && <aside className="photo-links">
+          {((chart && chart.rows.some(r=>modelView(r.code))) || post.samples?.some(modelView)) && <aside className="photo-links">
             <h2>Check the cup dimensions</h2>
             <p>Choose a model to see the catalog measurements and request a sample.</p>
-            <div>{chart.rows.filter(r=>modelView(r.code)).map(({code})=>
+            <div>{(chart?.rows || post.samples.map(code=>({code}))).filter(r=>modelView(r.code)).map(({code})=>
               <Link key={code} to={catalogLink(code)}>
                 <span className="sku-inset"><DetailWindow name={code} alt={code+' size detail'}/></span>
                 <span>{code} →</span>
@@ -286,7 +287,7 @@ export default function BlogPost() {
           <aside style={{ marginTop: 24, padding: '28px', borderTop: '1px solid #E2E8F0' }}>
             <h3 style={{ marginBottom: 14 }}>Continue reading</h3>
             <ul style={{ display: 'grid', gap: '8px', paddingLeft: '20px', color: '#0C4A6E' }}>
-              {(relatedGuides[slug] || Object.keys(posts).filter(key=>guideTopic(key)===guideTopic(slug)).sort((a,b)=>Number(inquiryCategory(b)===category)-Number(inquiryCategory(a)===category)))
+              {(post.related || relatedGuides[slug] || Object.keys(posts).filter(key=>guideTopic(key)===guideTopic(slug)).sort((a,b)=>Number(inquiryCategory(b)===category)-Number(inquiryCategory(a)===category)))
                 .filter((relatedSlug) => relatedSlug !== slug && posts[relatedSlug])
                 .slice(0, 3)
                 .map((relatedSlug) => (
