@@ -30,6 +30,8 @@ const printGuides = new Set([
   'square-injection-pp-cups-branding',
 ])
 const purchaseSteps = {
+  'strawless-sipper-lids-guide': ['/products/lids-sealing-films/#strawless','See the 90 mm PET sip lid specification'],
+  'cup-sealing-film-machine-guide': ['/bubble-tea-cups/#boba-fit','Check a cup against your sealer'],
   '95mm-pet-pp-menu-planning-guide': ['/bubble-tea-cups/#boba-models','Compare PET and PP cups with your lid or film'],
   '95mm-u-shape-pp-cup-size-chart': ['/bubble-tea-cups/#boba-fit','Check your boba cup sealer before ordering'],
   'cafe-cup-buying-guide': ['/products/pet-cold-cups/#iced-coffee','Compare four iced coffee sizes with lids'],
@@ -42,7 +44,13 @@ const purchaseSteps = {
   'bubble-tea-cup-sizes-guide': ['/bubble-tea-cups/#boba-models', 'Compare bubble tea cup models'],
 }
 const printStep = ['/custom-printed-cups/#print-brief', 'Choose a cup and enter quantities by design']
+const closureSamples = {
+  'strawless-sipper-lids-guide': 'Strawless lid',
+  'cup-sealing-film-machine-guide': 'Sealing film'
+}
 const sampleOptions = {
+  'strawless-sipper-lids-guide': [{ label:'Request a strawless lid sample', category:'lids' }],
+  'cup-sealing-film-machine-guide': [{ label:'Request a film trial', category:'lids' }],
   '82mm-square-pp-cup-size-chart': [{label:'520 mL square',model:'82-520 Square PP'},{label:'700 mL square',model:'82-700 Square PP'}],
   '92mm-square-injection-pp-cups-selection-guide': [{label:'500 mL square',model:'92-500 Square PP'},{label:'760 mL square',model:'92-760 Square PP'},{label:'960 mL square',model:'92-960 Square PP'}],
   'pet-dessert-cups-sourcing-guide': [{label:'400 mL dessert bucket',model:'400 Dessert Bucket PP'},{label:'500 mL fruit bucket',model:'109-500 Fruit Bucket PP'}],
@@ -62,6 +70,10 @@ function sampleLink(slug, option = {}) {
   if (!option.item && !option.model && !option.category && slug !== 'pe-vs-pla-lined-paper-bowls') params.set('category',inquiryCategory(slug))
   if (slug==='74mm-pet-dessert-cups-sourcing-guide') params.set('category','pet')
   if (option.item || slug==='pe-vs-pla-lined-paper-bowls') params.set('item',option.item || 'bowls')
+  if (closureSamples[slug]) {
+    params.set('category','lids')
+    params.set('closure',closureSamples[slug])
+  }
   if (option.model) params.set('model', option.model)
   if (option.category) params.set('category', option.category)
   params.set('from', slug)

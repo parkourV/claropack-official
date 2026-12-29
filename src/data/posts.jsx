@@ -221,25 +221,25 @@ export const posts = {
   },
 
   'cup-sealing-film-machine-guide': {
-    title: "Cup Sealing Film and Machine Selection Guide",
-    description: "Prepare a cup sealing trial with the right cup model, film specification and machine details.",
+    title: 'Will My Cup Work With a Sealing Machine? PET vs PP Film',
+    description: 'Check a custom cup against your sealer insert and film roll. Compare 95 mm PET and PP cups and see what to send for a matched film sample.',
     date: "2026-08-18",
-    dateModified: "2026-12-28",
+    dateModified: "2026-12-29",
     author: "Claropack Technical Team",
-    excerpt: "Film selection depends on the cup material, rim and sealer setup. Gather the details needed for a supplier-confirmed trial.",
+    excerpt: 'To check a custom cup for a sealing machine, match the rim to the machine insert and the film’s sealing layer to the cup material. Two cups with the same 95 mm rim can need different films.',
     quickFacts: [
       {"label": "Cup input", "value": "Exact model and material"},
       {"label": "Machine input", "value": "Make, model and tooling"},
       {"label": "Film specification", "value": "Confirm with supplier"}
     ],
     content: [
-      {"type": "text", "h2": "Gather the setup details", "body": "Start with the exact cup code and material. Send the rim drawing, sealer make and model, tooling details and intended drink conditions to the supplier. Request the film specification and recommended operating settings for the proposed combination."},
+      {"type": "text", "h2": "What should I send for a cup and sealing film trial?", "body": "Send the cup code, rim drawing, sealer make and model, a photo of the cup holder and the current roll label. Include the roll width and, for printed film, the repeat length. Ask for a trial with the exact cup and film before approving the print run."},
       {"type": "comparison", "h2": "What to verify in a trial", "body": "Use the supplier guidance and machine instructions when planning the trial. Record the results for future orders.", "table": {"head": ["Item", "Example input", "Check"], "rows": [["Cup", "95-500 U PP", "Confirm rim drawing"], ["Alternative cup", "95-500 PET", "Confirm material and film separately"], ["Film", "Proposed roll specification", "Confirm width, repeat and material"], ["Machine", "Make and model", "Confirm tooling and settings"]]}},
       {"type": "text", "h2": "Run a representative service check", "body": "After the supplier confirms the setup, follow the machine instructions for a sample run. Inspect the seal around the full rim and check opening behavior with the intended drink. Record the settings and any failures so the supplier can review the results."},
       {"type": "text", "h2": "Confirm the order details", "body": "Ask about roll dimensions, artwork requirements, minimum quantity and carton configuration. Film thickness and printing availability require confirmation for the selected film. Keep an approved sample and specification with the purchase record."}
     ],
     faqs: [
-      {"q": "Can PET and PP use the same film?", "a": "Confirm the film specification for each cup material and test the proposed pairing."},
+      {"q": "Can PET and PP use the same film?", "a": "Only use a shared roll if the film supplier confirms both materials and both cup samples pass the sealing trial. A 95 mm rim alone cannot establish compatibility."},
       {"q": "What settings should I use?", "a": "Request recommended settings for the exact film, cup and machine combination."}
     ]
   },
@@ -539,30 +539,30 @@ export const posts = {
   },
 
   'strawless-sipper-lids-guide': {
-    dateModified: "2026-12-28",
-    title: 'Strawless and Sipper Lids: Meeting Plastic-Reduction Rules',
-    description: 'How sipper and half-open lids support strawless service in plastic-reduction markets. Compare listed PET sipper and dome lid options by caliber and weight.',
+    dateModified: "2026-12-29",
+    title: 'What Is a Strawless Lid? 90 mm Sip Lid vs Flat and Dome Lids',
+    description: 'Compare a 90 mm PET sip lid with flat and dome lids for iced coffee, foam and toppings. Check the drinking opening, cup rim and sample fit.',
     date: '2026-09-01',
     author: 'Claropack Technical Team',
-    excerpt: 'As more markets restrict single-use straws, sipper and half-open lids let customers drink straw-free. Here are the verified sipper lid specifications and where they fit.',
+    excerpt: 'A strawless lid has a sip opening so you can drink directly from the cup. For iced coffee, check how the drink flows past the ice. For thick foam or large toppings, check the space above the fill line and the size of the opening.',
     quickFacts: [
       { label: 'Sip / Strawless Lid', value: '90 mm, PET, 3.2 g' },
       { label: 'Dome / Half-Round', value: '90-98 mm, PET, 3.5 g' },
       { label: 'Flat Lid', value: '90-98 mm, PET, 2.2 g' },
-      { label: 'Best Markets', value: 'Plastic-reduction regions' }
+      { label: 'Sample check', value: 'Sip opening and rim grip' }
     ],
     content: [
       {
         type: 'text',
-        h2: 'Why Strawless Lids Matter Now',
-        body: 'Plastic-reduction rules in the EU and parts of the US increasingly restrict single-use straws. A sipper or half-open lid lets customers drink directly from the cup, removing the straw from the service entirely. The listed lid range includes a sip/strawless option so brands can adapt without changing their whole cup program.'
+        h2: 'When does a sip lid work better than a dome lid?',
+        body: 'Try a sip lid on an iced latte served below the rim. If whipped cream rises above the rim, compare a dome lid for headroom. For boba, check whether the pearls can pass through the opening or whether the drink needs a wide straw and matching closure.'
       },
       {
         type: 'comparison',
-        h2: 'Strawless-Friendly Lid Options',
-        body: 'The table below uses the lid type, fit caliber, material and weight fields from the lids and sealing films category.',
+        h2: 'Sip, flat and dome lids compared',
+        body: 'The ranges below cover different lid sizes. Choose one exact lid for each rim and test the pair together.',
         table: {
-          head: ['Lid Type', 'Fits Caliber', 'Material', 'Weight', 'Best For'],
+          head: ['Lid Type', 'Nominal rim', 'Material', 'Weight', 'Best For'],
           rows: [
             ['Sip / strawless lid', '90 mm', 'PET', '3.2 g', 'Strawless service'],
             ['Dome / half-round', '90-98 mm', 'PET', '3.5 g', 'Whipped-cream, desserts'],
@@ -577,13 +577,13 @@ export const posts = {
       },
       {
         type: 'text',
-        h2: 'A Phased Move to Strawless',
-        body: 'Many brands adopt strawless service gradually, starting with drinks that do not need a straw for toppings. Keep flat and dome lids for drinks that still require a straw or topping clearance, and introduce the sipper lid where it improves the experience. This keeps the change practical while meeting plastic-reduction expectations.'
+        h2: 'How to compare samples on the counter',
+        body: 'Use the same cup and recipe for each trial. Press around the rim, carry the cup by its body and look for drips around the edge. Record any liquid coming through the sip hole separately. An open sip hole can spill even if the rim is secure.'
       }
     ],
     faqs: [
       { q: 'What caliber is the listed sipper lid?', a: 'The listed sip/strawless lid is a 90mm PET lid weighing 3.2 g. Align the cup caliber to 90mm for strawless drinks and confirm the exact cup model fit.' },
-      { q: 'Are strawless lids required by law?', a: 'Requirements vary by market. The EU and parts of the US have restricted single-use straws, which is driving strawless adoption. Confirm the current rules for your destination market.' },
+      { q: 'Will a 90 mm strawless lid fit a 95 mm cup?', a: 'No. Ask for a lid designed for the 95 mm rim and confirm the exact profile with a sample.' },
       { q: 'Can I offer both straw and strawless options?', a: 'Yes. Many brands keep flat and dome lids for straw-based or topping-heavy drinks and add the 90mm sipper lid where it suits the drink. Match each lid to the exact cup rim.' }
     ]
   },
