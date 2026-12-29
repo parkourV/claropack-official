@@ -22,3 +22,5 @@
 .quote-area [role=alert]{margin-top:14px;color:#862d0e;background:#fff4e5;padding:12px}
 @media(max-width:850px){.quote-area .contact-grid{grid-template-columns:minmax(0,1fr);gap:12px}.quote-area{padding-top:18px}.quote-hint{display:none}.quote-direct{margin:10px 0;padding:10px 0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.88rem}.quote-direct strong{display:none}.quote-area .inquiry-form{padding:16px}.quote-intro h1{margin:8px 0}.quote-area .form-row{gap:0 14px}}
 
+
+.brief-hint{font-size:.9rem;color:#28516a;margin:0 0 14px;padding-left:12px;border-left:3px solid #b3dcee}

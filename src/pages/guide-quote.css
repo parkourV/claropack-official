@@ -85,3 +85,10 @@
   main:has(.guide-figure, .guide-index) ~ .wa-float { display:none; }
   article.section:has(.guide-figure) { padding-top:18px; }
 }
+
+.guide-purchase-step {
+  color: #0b536a;
+  font-weight: 600;
+  margin: 0 0 20px;
+  line-height: 1.6;
+}

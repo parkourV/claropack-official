@@ -16,7 +16,7 @@ export function DetailWindow({name, alt, eager=false}) {
   </span>
 }
 
-function Dimensions({row}) {
+export function Dimensions({row}) {
   const values = row[3].replace(' mm','').split(' × ').map(Number)
   const largest = Math.max(...values)
   if(!largest) return null

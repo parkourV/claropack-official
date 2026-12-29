@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Routes, Route, NavLink, Link } from 'react-router-dom'
+import { Routes, Route, NavLink, Link, useLocation } from 'react-router-dom'
 import { Menu, MessageCircle } from 'lucide-react'
 import { PrintedCups, BobaCups } from './pages/Buying.jsx'
 import CupMix from './pages/CupMix.jsx'
@@ -122,16 +122,32 @@ function Footer() {
   )
 }
 
+const salesTopics={
+  'custom-printed-cups':'custom printed cups, quantities per design and a print proof',
+  'bubble-tea-cups':'95 mm boba cups and a matching lid or sealing film',
+  'products/pet-cold-cups':'PET cold cups and compatible lids for iced drinks',
+  'products/injection-pp-cups':'injection PP cup models and sample options',
+  'products/lids-sealing-films':'lids and film for my current cup',
+  'products/paper-pla-cups':'paper and PLA cups for my menu',
+  'food-packaging':'food packaging sizes and samples',
+  'products':'wholesale cups and food packaging',
+}
 function WhatsAppFloat() {
+  const path=useLocation().pathname.replace(/^\/|\/$/g,'')
+  const topic=Object.hasOwn(salesTopics,path)?salesTopics[path]:''
+  const url='https://wa.me/8618102511685'
+  const message=topic ? 'Hello Claropack, please help me with '+topic+'. https://claropack.com/'+path+'/' : ''
+
   return (
     <a
       className="wa-float"
       data-component="whatsapp-anchor"
-      href="https://wa.me/8618102511685"
+      aria-label="Ask Claropack on WhatsApp"
+      href={message ? url+'?text='+encodeURIComponent(message) : url}
       target="_blank"
       rel="noreferrer"
     >
-      <MessageCircle size={18} /> WhatsApp
+      <MessageCircle size={18} /> <span>WhatsApp</span>
     </a>
   )
 }

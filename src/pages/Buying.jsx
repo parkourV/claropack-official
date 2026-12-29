@@ -1,9 +1,13 @@
 import React, { useState } from 'react'
 import { ArrowDown, ArrowRight } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { categories } from '../data/categories.jsx'
 import { blogCovers, fallbackImages } from '../data/verifiedImages.js'
 import { useJsonLd, useSEO } from '../seo.jsx'
+import {catalogLink,modelView} from '../data/modelViews.js'
+import {DetailWindow,Dimensions} from './ModelView.jsx'
+import {closureChoices} from '../data/buyerGuides.js'
+import PrintRuns,{printPlan} from './PrintRuns.jsx'
 import './buying.css'
 
 const printOrigin = 'custom-printed-cups'
@@ -97,24 +101,59 @@ function ResourceLinks({ title, links }) {
   )
 }
 
+const printFAQ=[
+  ['What determines the minimum order for custom plastic cups?', 'Ask for the minimum per cup model and artwork. Two designs on the same cup can require separate setups. Request separate figures for the cup, print run, proof, packing and delivery.'],
+  ['Can I print the same logo on 16 oz and 20 oz cups?', 'Start with the same vector logo and request a layout for each model. The 98-500 A PET and 98-630 PET have the same listed rim, but their bases are 62 mm and 71 mm. Check how the taper changes the artwork before approving both.'],
+  ['What files should I send for a printed cup sample?', 'Send a vector logo if available, the desired print colors and a placement reference. Ask for the printable area of the chosen model before sizing wraparound artwork. Attach files to the email or WhatsApp draft after it opens.']
+]
+const bobaFAQ=[
+  ['Which 500 mL bubble tea cup fits a shorter machine?', 'The 95-500 U PP is 112 mm tall and the 95-500 PET is 126 mm tall. The PP base is 70 mm wide, compared with 60 mm for the PET cup. Check both the machine height and the holder opening.'],
+  ['Can I use one sealing film on both PET and PP boba cups?', 'Check the film specification for both cup materials. A 95 mm rim describes the cup diameter. It does not identify the seal layer, roll width or settings. Test each material on the intended machine.'],
+  ['Does a 700 mL cup hold a full 24 oz drink?', 'A 24 US fl oz serving is about 710 mL before clearance for the closure. For a 95 mm rim, ask about the 95-750 Flat-Bottom PP and verify the machine clearance, lid or seal with a sample.']
+]
+function Questions({questions,heading}){
+  return <section className="container buying-answers">
+    <h2>{heading}</h2>
+    {questions.map(([q,a])=><details className="faq-item" key={q}><summary>{q}</summary><p>{a}</p></details>)}
+  </section>
+}
+function buyerSchema(page,questions,label){
+  return {'@context':'https://schema.org','@graph':[
+    page,
+    {'@type':'BreadcrumbList',itemListElement:[['Home','https://claropack.com/'],['Plastic cups','https://claropack.com/products/'],[label,page.url]].map(([name,item],i)=>({'@type':'ListItem',position:i+1,name,item}))},
+    {'@type':'FAQPage',mainEntity:questions.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))}
+  ]}
+}
+function SizePhoto({row}){
+  return <Link className="buying-size-photo" target="_blank" rel="noopener" to={catalogLink(row[0])} aria-label={'Open '+row[0]+' catalog entry in a new tab'}>
+    {modelView(row[0]) ? <span className="sku-inset"><DetailWindow name={row[0]} alt={row[0]+' size chart, '+row[3]}/></span> : <Dimensions row={row}/>}
+  </Link>
+}
+const printChoices=[petCatalog,ppCatalog].map(catalog=>categories[catalog].specs.rows.filter(row=>!row[0].includes('Bucket') && /^\d/.test(row[2])))
+
 export function PrintedCups() {
+  const guide=useLocation().state?.guide
+  const [runs,setRuns]=useState([''])
+  const batch=printPlan(runs)
+  const blocked=!batch.valid && !batch.empty
   const [print, setPrint] = useState('unsure')
   const [model, setModel] = useState('')
   const title = 'Wholesale Custom Printed Plastic Cups with Logo | Claropack'
   const description = 'Compare branded plastic cups for iced coffee and boba. Select a PET or PP model, specify quantities per design and request a wholesale quote and print proof.'
   const imageAlt = 'Clear plastic cups with example color artwork'
-  const quote = (code) => inquiry(printOrigin, 'print', code ? { model: code, print } : { print })
+  const chosen=printChoices.flat().find(row=>row[0]===model)
+  const quote = (code) => inquiry(printOrigin,'print',{...(code?{model:code}:{}),print,...batch.query,...(guide?{guide}:{})})
 
   useSEO({ title, description, image: blogCovers.printing, imageAlt })
-  useJsonLd({
-    '@context': 'https://schema.org',
+  useJsonLd(buyerSchema({
     '@type': 'Service',
+    image:'https://claropack.com'+blogCovers.printing,
     name: 'Custom printed plastic cups with your logo',
     serviceType: 'Custom plastic cup printing inquiry',
     description,
     url: 'https://claropack.com/custom-printed-cups/',
     provider: { '@type': 'Organization', name: 'Claropack', url: 'https://claropack.com/' },
-  })
+  },printFAQ,'Custom printed cups'))
 
   return (
     <div className="buying-page">
@@ -134,7 +173,12 @@ export function PrintedCups() {
           <div className="buying-brief">
             <div className="buying-section-copy">
               <h2 id="print-brief-title">What would you like to print?</h2>
-              <p>Choose the closest match. Your selections carry over to the inquiry, where you can add the quantity per design and delivery destination.</p>
+              <p>Choose a cup for a print feasibility check and enter up to four designs. Leave the quantity blank if you need help deciding. You can edit the breakdown before sending.</p>
+              {chosen ? <div className="print-selected">
+                <SizePhoto row={chosen}/>
+                <strong>{chosen[0]} · {chosen[2]}</strong>
+                <p>{chosen[3]} · {chosen[5]} per carton</p>
+              </div> : <p className="buying-fit-note">For a new logo, ask for the printable area, setup charges and a physical proof. For a repeat order, include your previous model and any artwork changes.</p>}
             </div>
             <div className="buying-controls">
               <fieldset>
@@ -152,12 +196,14 @@ export function PrintedCups() {
               <label className="buying-model-label" htmlFor="print-model">Cup model</label>
               <select id="print-model" value={model} onChange={(event) => setModel(event.target.value)}>
                 <option value="">Help me choose a model</option>
-                {printModels.map(({ model: code, catalog }) => (
-                  <option value={code} key={code}>{code} ({catalogRow(catalog, code)[2]})</option>
-                ))}
+                {printChoices.map((rows,i)=><optgroup key={i} label={i?'Injection PP cups':'PET cold cups'}>
+                  {rows.map(([name,,capacity])=><option value={name} key={name}>{name} ({capacity})</option>)}
+                </optgroup>)}
               </select>
+              <PrintRuns runs={runs} setRuns={setRuns} pack={chosen?.[5]}/>
               <div className="buying-actions">
-                <Link className="btn btn-primary" to={quote(model)}>Request a print quote <ArrowRight size={17} aria-hidden="true" /></Link>
+                {blocked ? <button className="btn btn-primary" disabled>Request a print quote</button> :
+                  <Link className="btn btn-primary" to={quote(model)}>Request a print quote <ArrowRight size={17} aria-hidden="true" /></Link>}
               </div>
             </div>
           </div>
@@ -175,13 +221,14 @@ export function PrintedCups() {
               const [, rim, capacity] = catalogRow(catalog, code)
               return (
                 <article className="buying-print-model" key={code}>
+                  <SizePhoto row={catalogRow(catalog,code)}/>
                   <div className="buying-model-info">
                     <h3>{code}</h3>
                     <p className="buying-model-size">{style} · {capacity} · {rim} rim</p>
                     <p>{note}</p>
-                    <Link className="buying-text-link" to={quote(code)} aria-label={`Request a print quote for ${code}`}>
+                    {blocked ? <a className="buying-text-link" href="#print-brief">Check quantities ↑</a> : <Link className="buying-text-link" to={quote(code)} aria-label={`Request a print quote for ${code}`}>
                       Quote this model <ArrowRight size={16} aria-hidden="true" />
-                    </Link>
+                    </Link>}
                   </div>
                 </article>
               )
@@ -194,7 +241,7 @@ export function PrintedCups() {
         <div className="container buying-instructions">
           <div className="buying-section-copy">
             <h2 id="print-order-title">How many cups per design?</h2>
-            <p>A café ordering 20,000 cups with two logos might need 15,000 of one and 5,000 of the other. List both runs so the supplier can check the minimum and setup cost for each. These are example quantities.</p>
+            <p>For a 20,000-cup order, a café might split two logos into runs of 15,000 and 5,000. List both runs so the supplier can check the minimum and setup cost for each. These are example quantities.</p>
             <Link className="buying-text-link" to="/blog/custom-cup-printing-cost-guide/">Compare printing costs and setup charges →</Link>
           </div>
           <BuyingSteps steps={[
@@ -218,6 +265,7 @@ export function PrintedCups() {
         </div>
       </section>
 
+      <Questions questions={printFAQ} heading="Before you order printed cups"/>
       <div className="container">
         <ResourceLinks title="Printing guides and cup catalogs" links={[
           ['/products/pet-cold-cups/', 'Iced coffee cups and lids'],
@@ -235,16 +283,24 @@ export function BobaCups() {
   const title = 'Wholesale Bubble Tea Cups | 95 mm PET & PP | Claropack'
   const description = 'Compare 95 mm PET and U-shape injection PP bubble tea cups by catalog model. Request samples to test rim, lid, film and your sealing machine before ordering.'
   const imageAlt = 'Bubble tea and fruit drinks served in clear cups'
-  const sample = (options) => inquiry(bobaOrigin, 'sample', options)
+  const guide=useLocation().state?.guide
+  const [closure,setClosure]=useState('Help me match a closure')
+  const request=(options,intent='sample')=>inquiry(bobaOrigin,intent,{closure,...options,...(guide?{guide}:{})})
+  const sample = (options) => request(options)
+  const models=bobaModels.flatMap(group=>group.models.map(code=>catalogRow(group.catalog,code)))
 
   useSEO({ title, description, image: fallbackImages.boba, imageAlt })
-  useJsonLd({
-    '@context': 'https://schema.org',
+  useJsonLd(buyerSchema({
     '@type': 'CollectionPage',
+    image:'https://claropack.com'+fallbackImages.boba,
+    mainEntity:{'@type':'ItemList',numberOfItems:models.length,itemListElement:models.map(([name,rim,ml,dims,,pack],i)=>({
+      '@type':'ListItem',position:i+1,name,url:'https://claropack.com'+catalogLink(name),
+      description:[rim,ml,dims,pack+' per carton'].join(' · ')
+    }))},
     name: 'Wholesale bubble tea cups',
     description,
     url: 'https://claropack.com/bubble-tea-cups/',
-  })
+  },bobaFAQ,'Bubble tea cups'))
 
   return (
     <div className="buying-page buying-boba">
@@ -270,24 +326,41 @@ export function BobaCups() {
             <h2 id="boba-models-title">Compare 95 mm PET and PP cup models</h2>
             <p>Both series include a listed 500 ml model. For a 700 ml requirement, the 95-700 PET has a listed capacity of 700 ml. Ask the factory to confirm the capacity of the 95-700 U PP.</p>
           </div>
+          <div className="closure-pick buying-controls">
+            <div><label htmlFor="boba-lid" className="buying-model-label">Which closure do you need?</label>
+            <select id="boba-lid" value={closure} onChange={e=>setClosure(e.target.value)}>
+              {closureChoices.map(name=><option key={name}>{name}</option>)}
+            </select></div>
+            <p aria-live="polite">{closure==='Sealing film' ? 'Your request will include sealing film. Add the machine model and film roll details on the next screen.' :
+              closure==='Dome lid' ? 'Measure the height of your toppings above the rim and check the opening against your boba straw.' :
+              closure==='Flat lid' ? 'Check the straw slot with your widest straw before approving the lid.' :
+              closure==='Strawless lid' ? 'Check the sip opening against your toppings. Large pearls may need a wide straw.' :
+              'Choose a lid or film to include it with a cup sample or quote. Test your own recipe and equipment before ordering.'}</p>
+          </div>
           <div className="buying-boba-models">
             {bobaModels.map(({ title: groupTitle, catalog, models }) => (
               <div className="buying-model-group" key={catalog}>
                 <h3>{groupTitle}</h3>
                 {models.map((model) => {
-                  const [, rim, capacity, dimensions, weight] = catalogRow(catalog, model)
+                  const [, rim, capacity, dimensions, weight,pack] = catalogRow(catalog, model)
                   return (
                     <article className="buying-boba-model" key={model}>
+                      <SizePhoto row={catalogRow(catalog,model)}/>
                       <h4>{model}</h4>
                       <dl>
                         <div><dt>Capacity</dt><dd>{capacity}</dd></div>
                         <div><dt>Nominal rim</dt><dd>{rim}</dd></div>
                         <div><dt>Catalog dimensions</dt><dd>{dimensions}</dd></div>
                         <div><dt>Weight</dt><dd>{weight}</dd></div>
+                        <div><dt>Cups per carton</dt><dd>{pack}</dd></div>
                       </dl>
-                      <Link className="buying-text-link" to={sample({ model })} aria-label={`Request a sample of ${model}`}>
-                        Request this sample <ArrowRight size={16} aria-hidden="true" />
+                      <div className="boba-actions">
+                      <Link className="btn btn-primary" to={sample({ model })} aria-label={`Request a sample of ${model}`}>
+                        Request sample <ArrowRight size={16} aria-hidden="true" />
                       </Link>
+                      <Link className="buying-text-link" to={request({model},'bulk')}>Bulk quote</Link>
+                      <Link className="buying-text-link" to={request({model},'print')}>Add a logo</Link>
+                      </div>
                     </article>
                   )
                 })}
@@ -316,8 +389,10 @@ export function BobaCups() {
         </div>
       </section>
 
+      <Questions questions={bobaFAQ} heading="Boba cup sizing and sealing questions"/>
       <div className="container">
         <ResourceLinks title="Bubble tea cup and closure guides" links={[
+          [catalogLink('95-750 Flat-Bottom PP'),'Check the 750 mL flat-bottom PP cup'],
           ['/products/#carton-planner', 'Calculate cartons for a cup order'],
           ['/blog/bubble-tea-cup-sizes-guide/', 'Bubble tea cup size guide'],
           ['/custom-printed-cups/', 'Custom boba cups with your logo'],

@@ -9,6 +9,7 @@ import { posts } from '../data/posts.jsx'
 import { reviewRim, orderSize, cartonPlan } from '../data/cartons.js'
 import {mixSource,readMix,mixPlan,mixDescription,format} from '../data/cupMix.js'
 import {MixFields,MixTotal} from './CupMix.jsx'
+import PrintRuns, {printPlan,readPrintRuns} from './PrintRuns.jsx'
 import './quote.css'
 
 const address = 'jackygary6666@gmail.com'
@@ -55,7 +56,9 @@ function defaults(search) {
   const referredBy=guide && Object.hasOwn(posts,guide) ? 'Guide: '+guide : ''
   if(mix && mixPlan(mix).valid) return {mix,code,from,referredBy,kind,print,brief:'',closure:'',quantity:''}
   if(from===mixSource && !model && code==='pet' && kind===types[1]) brief='Please recommend a 98 mm PET cup and lid sample set for a 12, 16 and 20 oz menu.'
-  return {model,code,item,from,kind,print,planner,brief,closure,quantity:qty ? String(qty) : ''}
+  const runs=from==='custom-printed-cups' && kind===types[2] ? readPrintRuns(params.get('runs')) : null
+  if(from==='custom-printed-cups' && !model && kind===types[2]) brief='Please suggest a printable cup and quote setup, proof and production separately.'
+  return {model,code,item,from,kind,print,planner,brief,closure,referredBy,runs,quantity:qty ? String(qty) : ''}
 }
 
 export default function Contact() {
@@ -71,11 +74,13 @@ export default function Contact() {
 function QuoteForm({preset}) {
   const [mix,setMix]=useState(preset.mix)
   const order=mix && mixPlan(mix)
-  const incomplete=order && !order.valid
   const mixText=order?.valid ? mixDescription(order.lines) : ''
   const [code,setCode]=useState(preset.code)
   const [model,setModel]=useState(preset.model)
   const [kind,setKind]=useState(preset.kind)
+  const [runs,setRuns]=useState(preset.runs)
+  const batch=kind===types[2] && runs ? printPlan(runs,model?.pack) : null
+  const incomplete=Boolean((order && !order.valid) || (batch && !batch.empty && !batch.valid))
   const [print,setPrint]=useState(preset.print)
   const [briefFields,setBriefFields]=useState({artworkCount:'',perDesign:'',artworkState:'',rim:'',machine:''})
   const updateBrief=e=>{
@@ -99,8 +104,8 @@ function QuoteForm({preset}) {
   }
   const item=code==='food' && preset.item
   const plan=model && cartonPlan(values.quantity,model.pack)
-  const packing=plan ? 'Full-carton estimate: '+plan.cartons.toLocaleString('en-US')+' × '+model.pack+' ('+plan.extra.toLocaleString('en-US')+' extra). Confirm before ordering.' : ''
-  const via=preset.planner ? 'Via cup carton calculator' : mix ? preset.referredBy : ''
+  const packing=batch ? batch.packing : plan ? 'Full-carton estimate: '+plan.cartons.toLocaleString('en-US')+' × '+model.pack+' ('+plan.extra.toLocaleString('en-US')+' extra). Confirm before ordering.' : ''
+  const via=[preset.planner && model && 'Via cup carton calculator',preset.referredBy].filter(Boolean).join('\n')
   const [closure,setClosure]=useState(()=>preset.closure)
   const closureLine=['pet','pp','lids'].includes(code) && closure ? 'Closure: '+closure : ''
   const showRim=!mix && ['pet','pp','lids'].includes(code) && (Boolean(closure) || code==='lids')
@@ -109,8 +114,8 @@ function QuoteForm({preset}) {
   const detail=(label,value)=>clean(value) ? label+': '+clean(value) : ''
   const briefLines=[
     ...(kind===types[2] ? [
-      detail('Number of artworks',briefFields.artworkCount),
-      detail('Quantity per design',briefFields.perDesign),
+      batch?.valid ? 'Number of artworks: '+runs.length : detail('Number of artworks',briefFields.artworkCount),
+      batch?.valid ? 'Quantity per design: '+batch.counts.map((qty,i)=>'Design '+(i+1)+' = '+qty.toLocaleString('en-US')).join(', ') : detail('Quantity per design',briefFields.perDesign),
       artworkStates[briefFields.artworkState] && 'Artwork status: '+artworkStates[briefFields.artworkState]
     ] : []),
     showRim && detail('Measured cup rim (mm)',briefFields.rim),
@@ -119,7 +124,7 @@ function QuoteForm({preset}) {
   const directOnly=import.meta.env.VITE_QUOTE_BACKEND === 'direct'
   const needsDescription=!mix && !model && !item && !closureLine && !briefLines && !directOnly
   const subject=kind+' • '+(mix ? '98 mm PET cups by size' : model?.name||item||lines[code])
-  const quantity=order?.valid ? String(order.total) : values.quantity
+  const quantity=order?.valid ? String(order.total) : batch?.valid ? String(batch.total) : values.quantity
   const message=[mixText||model?.details||item||lines[code],via,packing,closureLine,printLine,briefLines,values.message.trim(), 'Source: '+preset.from].filter(Boolean).join('\n')
   const overLimit=message.length>1500
   const draft=['Hello Claropack,',subject,mixText||model?.details,via,packing,closureLine,printLine,briefLines,values.message.trim(),quantity && 'Quantity: '+quantity,values.country && 'Destination: '+values.country,values.name,values.company,values.email,'Source: '+preset.from].filter(Boolean).join('\n')
@@ -195,17 +200,17 @@ function QuoteForm({preset}) {
             <button type="button" onClick={()=>{setMix(null);setNote('')}}>Remove cup list</button>
           </div>}
           <div className="form-row">
-            <label className="form-field">Product line<select name="category" value={code} onChange={e=>{setCode(e.target.value);setMix(null);setClosure('');setModel(null);setBriefFields(v=>({...v,rim:'',machine:''}));setNote('')}}>
+            <label className="form-field">Product line<select name="category" value={code} onChange={e=>{setCode(e.target.value);setMix(null);setRuns(null);setValues(v=>v.message===preset.brief?{...v,message:''}:v);setClosure('');setModel(null);setBriefFields(v=>({...v,rim:'',machine:''}));setNote('')}}>
               {Object.entries(lines).map(([k,n])=><option key={k} value={k}>{n}</option>)}</select></label>
             <label className="form-field">I need<select name="inquiry_type" value={kind} onChange={e=>setKind(e.target.value)}>{types.map(t=><option key={t}>{t}</option>)}</select></label>
           </div>
           {kind===types[2] && <label className="form-field">Printing preference<select value={print} name="print" onChange={e=>{setPrint(e.target.value);setNote('')}}>{Object.entries(prints).map(([key,label])=><option key={key} value={key}>{label}</option>)}</select></label>}
           {kind===types[2] && <fieldset className="quote-brief">
             <legend>Artwork details (optional)</legend>
-            <div className="form-row">
+            {batch ? <PrintRuns runs={runs} setRuns={next=>{setRuns(next);setNote('')}} pack={model?.pack}/> : <div className="form-row">
               <label className="form-field">Number of artworks<input name="artworkCount" inputMode="numeric" pattern="[0-9]+" maxLength={4} placeholder="e.g. 2" value={briefFields.artworkCount} onChange={updateBrief}/></label>
               <label className="form-field">Quantity per design<input name="perDesign" maxLength={40} placeholder="e.g. 10,000 pcs" value={briefFields.perDesign} onChange={updateBrief}/></label>
-            </div>
+            </div>}
             <label className="form-field">Artwork status<select name="artworkState" value={briefFields.artworkState} onChange={updateBrief}>
               <option value="">Select if known</option>
               {Object.entries(artworkStates).map(([key,label])=><option key={key} value={key}>{label}</option>)}
@@ -219,16 +224,18 @@ function QuoteForm({preset}) {
           {showRim && <label className="form-field">Measured cup rim in mm (optional)
             <input name="rim" maxLength={40} placeholder="e.g. 95 mm outer rim" value={briefFields.rim} onChange={updateBrief}/>
           </label>}
+          {showMachine && <p className="brief-hint">Include your film material and roll width below if known. Send a photo of the roll label or machine plate by email or WhatsApp.</p>}
           {showMachine && <label className="form-field">Sealing machine brand / model (optional)
             <input name="machine" maxLength={80} placeholder="e.g. brand and model on nameplate" value={briefFields.machine} onChange={updateBrief}/>
           </label>}
+          {kind===types[2] && <p className="brief-hint">For a print proof, attach your artwork in your email or WhatsApp app. This form sends text only.</p>}
           <label className="form-field">What should we quote?{needsDescription ? ' *' : ''}
             <textarea name="message" rows="3" maxLength="1000" required={needsDescription} value={values.message} onChange={change} placeholder={code==='food'?'Food type, portion size, closure and other items…':'Size, lid or film, logo printing and any other packaging…'}/></label>
           <div className="form-row">
-            {!mix && <label className="form-field">Order quantity<input name="quantity" maxLength="60" placeholder="e.g. 20,000 pcs" value={values.quantity} onChange={change}/></label>}
+            {!mix && !batch && <label className="form-field">Order quantity<input name="quantity" maxLength="60" placeholder="e.g. 20,000 pcs" value={values.quantity} onChange={change}/></label>}
             <label className="form-field">Ship to<input name="country" autoComplete="country-name" maxLength="90" placeholder="Country or port" value={values.country} onChange={change}/></label>
           </div>
-          {packing && <p className="packing-note" role="status">{packing}</p>}
+          {packing && !batch && <p className="packing-note" role="status">{packing}</p>}
           {!directOnly && <><div className="form-row">
             <label className="form-field">Name *<input required name="name" autoComplete="name" maxLength="100" value={values.name} onChange={change}/></label>
             <label className="form-field">Email *<input required name="email" autoComplete="email" type="email" maxLength="160" value={values.email} onChange={change}/></label>

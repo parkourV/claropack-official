@@ -65,11 +65,33 @@
 }
 
 .iced-coffee-guide { background: #f0f9ff; }
-.iced-coffee-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.iced-coffee-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .iced-coffee-card { background: #fff; border: 1px solid #bae6fd; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 10px; }
 .iced-coffee-card p { color: #475569; }
-.iced-coffee-card .text-link { margin-top: auto; }
+.iced-coffee-image { container-type: size; display: flex; justify-content: center; align-items: center; height: 155px; background: #010203; border-radius: 8px; padding: 8px; overflow: hidden; }
+.iced-coffee-card-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 4px 10px; }
+.iced-coffee-card-heading h3 { margin: 0; }
+.iced-coffee-card-heading span { color: #36566a; font-size: .88rem; }
+.iced-coffee-card .iced-coffee-target { color: #075e88; font-weight: 600; }
+.iced-coffee-specs { display: grid; gap: 5px; margin: 0; font-size: .85rem; }
+.iced-coffee-specs > div { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 2px 8px; }
+.iced-coffee-specs dt { color: #52697b; }
+.iced-coffee-specs dd { margin: 0; color: #173e55; }
+.iced-coffee-closure { display: grid; gap: 5px; margin-top: auto; color: #334155; font-size: .9rem; font-weight: 600; }
+.iced-coffee-closure select { width: 100%; min-width: 0; min-height: 42px; padding: 6px; background: white; border: 1px solid #cbd5e1; border-radius: 6px; color: #1e293b; font: inherit; }
+.iced-coffee-card .text-link { font-size: .9rem; }
+.iced-coffee-compare { margin-top: 20px; padding: 20px; border: 1px solid #bae6fd; background: white; border-radius: 12px; }
+.iced-coffee-compare > p { margin: 8px 0 14px; color: #475569; }
+.iced-coffee-compare-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.iced-coffee-compare-grid > div { padding: 12px; background: #f0f9ff; border-radius: 8px; }
+.iced-coffee-compare-grid p { color: #36566a; font-size: .9rem; }
 .iced-coffee-links { margin-top: 18px; }
-@media (max-width: 760px) {
-  .iced-coffee-grid { grid-template-columns: 1fr; }
+@media (max-width: 1050px) {
+  .iced-coffee-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+@media (max-width: 600px) {
+  .iced-coffee-grid { grid-template-columns: 1fr; }
+  .iced-coffee-compare-grid { grid-template-columns: 1fr; }
+}
+
+.iced-coffee-card .btn-primary {align-self:stretch;justify-content:center;min-height:44px}

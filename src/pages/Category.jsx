@@ -4,6 +4,7 @@ import { reviewRim } from '../data/cartons.js'
 import './catalog.css'
 import {anchorFor, modelView, seriesImages} from '../data/modelViews.js'
 import ModelSummary from './ModelSummary.jsx'
+import IcedCoffee from './IcedCoffee.jsx'
 import { Link, useParams, useLocation, Navigate } from 'react-router-dom'
 import { useSEO, useJsonLd } from '../seo.jsx'
 import { categories, lidClosure } from '../data/categories.jsx'
@@ -93,27 +94,7 @@ export default function Category() {
         </div>
       </section>
 
-      {slug === 'pet-cold-cups' && <section className="section iced-coffee-guide">
-        <div className="container">
-          <div className="section-head">
-            <h2>Iced coffee cups with lids</h2>
-            <p>Start with the finished drink volume, including ice. These examples allow 20 mL for the lid and round up to the next mL. Check your actual fill line with a sample.</p>
-          </div>
-          <div className="iced-coffee-grid">
-            {[[16, '95-500 PET'], [20, '95-700 PET'], [24, '117-750 PET']].map(([oz, model]) => {
-              const [,rim,capacity]=rows.find(row=>row[0]===model)
-              return <article className="iced-coffee-card" key={model}>
-              <h3>{oz} US fl oz · {model}</h3>
-              <p>Minimum target {Math.ceil(oz*mlPerOz+20)} mL · {capacity} listed · {rim} rim</p>
-              <p>{oz===24 ? 'This is a wide format. Confirm lid availability and cup holder clearance before ordering.' : oz===20 ? 'A 600 mL cup falls short with this allowance. Check the extra height of a 700 mL sample in your dispenser.' : 'Check the 95 mm rim profile with a flat lid sample. If you add whipped cream, ask about a dome lid.'}</p>
-              <Link className="text-link" to={'/contact/?' + new URLSearchParams({
-                model, from: 'pet-cold-cups', intent: 'sample', closure: 'Help me match a closure', oz: String(oz), space: '20',
-              }).toString()}>Request cup and lid samples →</Link>
-            </article>})}
-          </div>
-          <p className="iced-coffee-links"><Link className="text-link" to="/blog/plastic-cup-oz-to-ml-chart/#cup-finder">Check another drink size</Link> · <Link className="text-link" to="/custom-printed-cups/">Custom printed cups</Link></p>
-        </div>
-      </section>}
+      {slug === 'pet-cold-cups' && <IcedCoffee rows={rows} />}
       <section className="section">
         <div className="container about-grid">
           <div className="sol-art" style={{ background: '#fff' }}>

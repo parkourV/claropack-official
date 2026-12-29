@@ -21,6 +21,26 @@ const clearCupLinks = {
   'pet-cup-capacity-carton-planning-guide': ['For a 12, 16 and 20 US fl oz menu, ', 'request a multi-size PET cup and lid quote', ' to review carton counts for your target quantities.'],
   'starbucks-vs-dunkin-iced-cup-sizes': ['For your own iced coffee menu, ', 'request a 98 mm PET cup and lid quote', ' with separate quantities for the 12, 16 and 20 US fl oz sizes you plan to use.'],
 }
+const printGuides = new Set([
+  'custom-printed-cups-guide',
+  'cup-custom-printing-methods-guide',
+  'pet-cup-printing-design-guide',
+  'custom-cup-printing-cost-guide',
+  'square-injection-pp-cups-branding',
+])
+const purchaseSteps = {
+  '95mm-pet-pp-menu-planning-guide': ['/bubble-tea-cups/#boba-models','Compare PET and PP cups with your lid or film'],
+  '95mm-u-shape-pp-cup-size-chart': ['/bubble-tea-cups/#boba-fit','Check your boba cup sealer before ordering'],
+  'cafe-cup-buying-guide': ['/products/pet-cold-cups/#iced-coffee','Compare four iced coffee sizes with lids'],
+  '95mm-pet-cups-16oz-22oz-selection-guide': ['/products/pet-cold-cups/#iced-coffee','Compare 95 and 98 mm cups for a 16 oz iced drink'],
+  'pet-cups-cold-chain-performance': ['/products/pet-cold-cups/#iced-coffee','Select an iced drink cup and lid to trial'],
+  '105mm-dessert-bucket-pp-cup-guide': ['/food-packaging/#bucket-catalog','Check dessert bucket drawings and carton quantities'],
+  '109mm-pp-fruit-bucket-torch-cup-size-chart': ['/food-packaging/#bucket-catalog','Compare handled fruit buckets by height'],
+  '119mm-pp-cup-size-chart-700ml-1000ml': ['/food-packaging/#bucket-catalog','Choose a 1,000 mL fruit bucket profile'],
+  'pet-dessert-cups-sourcing-guide': ['/food-packaging/#bucket-catalog','Compare PP alternatives for fruit and desserts'],
+  'bubble-tea-cup-sizes-guide': ['/bubble-tea-cups/#boba-models', 'Compare bubble tea cup models'],
+}
+const printStep = ['/custom-printed-cups/#print-brief', 'Choose a cup and enter quantities by design']
 const sampleOptions = {
   '82mm-square-pp-cup-size-chart': [{label:'520 mL square',model:'82-520 Square PP'},{label:'700 mL square',model:'82-700 Square PP'}],
   '92mm-square-injection-pp-cups-selection-guide': [{label:'500 mL square',model:'92-500 Square PP'},{label:'760 mL square',model:'92-760 Square PP'},{label:'960 mL square',model:'92-960 Square PP'}],
@@ -58,9 +78,8 @@ function GuideSamples({ slug }) {
         {slug==='pet-vs-pla-cold-cups' && <nav className="guide-menu"><Link to="/products/pet-cold-cups/">PET catalog</Link><Link to="/products/paper-pla-cups/">PLA options</Link></nav>}
         <strong style={{display:'block'}}>{slug==='74mm-pet-dessert-cups-sourcing-guide' ? 'Check current availability' : 'Request a matched sample'}</strong>
         {slug==='cup-lid-compatibility-guide' && <Link className="text-link" style={{display:'block'}} to="/products/lids-sealing-films/#strawless">Check the 90 mm strawless lid listing →</Link>}
-        {['bubble-tea-cup-sizes-guide','cup-lid-compatibility-guide','cup-sealing-film-machine-guide','pet-vs-pp-cups'].includes(slug) &&
-          <Link className="text-link" to="/bubble-tea-cups/">Compare 95 mm PET and PP cups for bubble tea →</Link>}
-        {slug.includes('print') && <Link className="text-link" to="/custom-printed-cups/">Choose a cup and logo print option →</Link>}
+        {['cup-lid-compatibility-guide','cup-sealing-film-machine-guide','pet-vs-pp-cups'].includes(slug) &&
+          <Link className="text-link" to="/bubble-tea-cups/#boba-models" state={{guide:slug}}>Compare 95 mm PET and PP cups for bubble tea →</Link>}
         {slug==='us-standard-98mm-pet-cups-guide' && <Link className="text-link" to="/products/pet-cold-cups/#98mm">Compare two 98 mm PET cup heights →</Link>}
         <p>{slug==='pe-vs-pla-lined-paper-bowls' ? 'Tell us the recipe, portion, fill temperature and delivery time.' : 'Share your cup, closure and intended use so we can confirm the specification.'}</p>
       </div>
@@ -101,6 +120,8 @@ export default function BlogPost() {
   const firstTable = post?.content.findIndex(block => block.table) ?? -1
   const firstBody = post?.content.findIndex(block => block.body) ?? -1
   const clearCupLink = clearCupLinks[slug]
+  const isPrintGuide = printGuides.has(slug)
+  const purchaseStep = isPrintGuide ? printStep : purchaseSteps[slug]
   const category = inquiryCategory(slug)
   const modified = post?.dateModified || post?.date
 
@@ -214,6 +235,7 @@ export default function BlogPost() {
               <div key={i} style={{ marginBottom: 40 }}>
                 {block.h2 && <h2 style={{ fontSize: '1.75rem', marginBottom: 20 }}>{block.h2}</h2>}
                 {block.body && <p style={{ fontSize: '1.1rem', lineHeight: 1.8, color: '#334155', marginBottom: 20 }}>{block.body}</p>}
+                {i === firstBody && purchaseStep && <p className="guide-purchase-step"><Link className="text-link" to={purchaseStep[0]} state={{guide:slug}}>{purchaseStep[1]} →</Link></p>}
                 {i === firstBody && clearCupLink && <p className="guide-context-link">{clearCupLink[0]}<Link className="text-link" to="/clear-plastic-cups-with-lids/" state={{guide:slug}}>{clearCupLink[1]}</Link>{clearCupLink[2]}</p>}
                 
                 {block.table && (
@@ -294,7 +316,7 @@ export default function BlogPost() {
         <div className="container">
           <h2>Planning a packaging order?</h2>
           <p>Send your target quantity and destination for a model-specific quote.</p>
-          <Link to={'/contact/?from='+slug+(slug==='pe-vs-pla-lined-paper-bowls'?'&item=bowls':'&category='+category)} className="btn btn-primary">Request a Custom Quote</Link>
+          <Link to={'/contact/?from='+slug+(slug==='pe-vs-pla-lined-paper-bowls'?'&item=bowls':'&category='+category)+(isPrintGuide?'&intent=print':'')} state={{guide:slug}} className="btn btn-primary">{isPrintGuide ? 'Request a print quote' : 'Request a Custom Quote'}</Link>
         </div>
       </section>
     </>

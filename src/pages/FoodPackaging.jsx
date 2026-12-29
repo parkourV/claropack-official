@@ -1,7 +1,9 @@
 import React from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { useSEO, useJsonLd } from '../seo.jsx'
 import { categories } from '../data/categories.jsx'
+import { catalogLink } from '../data/modelViews.js'
+import { DetailWindow } from './ModelView.jsx'
 import './food.css'
 
 const bucketRows = categories['injection-pp-cups'].specs.rows.filter(
@@ -41,12 +43,32 @@ function foodInquiry(item) {
   return '/contact/?' + new URLSearchParams({ item, from: 'food-packaging', category: 'food' }).toString()
 }
 
-function modelInquiry(model) {
-  return '/contact/?' + new URLSearchParams({ model, from: 'food-packaging' }).toString()
+function modelInquiry(model,guide,intent='sample') {
+  return '/contact/?' + new URLSearchParams({ model, from: 'food-packaging', intent,...(guide?{guide}:{}) }).toString()
+}
+
+const bucketAnswers = [
+  ['Which PP buckets should I compare for a small portion?', 'The 400 Dessert Bucket PP lists 400 mL and 105 × 85 × 79 mm. The handled 109-380 Fruit Bucket PP lists 380 mL and 109 × 70 × 88 mm. Compare the opening and handle clearance with your finished portion.'],
+  ['How do the 1,000 mL fruit bucket A and B versions differ?', 'Both 119-1000 Fruit Bucket PP versions list 1,000 mL and 300 pieces per carton. A lists 119 × 140 × 86 mm and 45 g. B lists 119 × 147 × 86 mm and 47 g. Check the taller B sample against your shelf and carrier.'],
+  ['Can I use the same lid or sealing film across these buckets?', 'A shared caliber does not establish lid or film fit. Request the exact bucket and closure samples, and confirm machine tooling, intended temperature and food-contact documentation for your application.'],
+]
+const bucketSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'CollectionPage', name: 'Food packaging for desserts, fruit and takeout', url: 'https://claropack.com/food-packaging/', image: scenes.map(scene => 'https://claropack.com' + scene.image),
+      mainEntity: { '@type': 'ItemList', itemListElement: bucketRows.map(([name, caliber, capacity, dimensions, weight, carton], index) => ({
+        '@type': 'ListItem', position: index + 1, name, url: 'https://claropack.com' + catalogLink(name),
+        description: [caliber, capacity, dimensions, weight, carton + ' per carton'].join(' · '),
+      })) } },
+    { '@type': 'FAQPage', mainEntity: bucketAnswers.map(([name, text]) => ({
+      '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text },
+    })) },
+  ],
 }
 
 export default function FoodPackaging() {
-  useJsonLd({'@context':'https://schema.org','@type':'CollectionPage',name:'Food packaging for desserts, fruit and takeout',url:'https://claropack.com/food-packaging/',image:scenes.map(scene => 'https://claropack.com' + scene.image)})
+  const guide=useLocation().state?.guide
+  useJsonLd(bucketSchema)
   useSEO({
     title: 'Food Packaging & PP Dessert Buckets | Claropack',
     description: 'Compare catalog PP dessert and fruit buckets by model, capacity and dimensions. Send requirements for complementary food packaging to Claropack.',
@@ -111,14 +133,27 @@ export default function FoodPackaging() {
             </div>
             <p>Listed dimensions and carton quantities are a starting point. Request a final drawing and confirm the closure for your selected model.</p>
           </div>
+          <div className="food-bucket-compare">
+            <div><h3>Dessert buckets · 105 mm</h3><p>Compare 400, 500 and 700 mL for a dessert portion. Check topping and lid clearance using the finished serving.</p></div>
+            <div><h3>Handled fruit buckets · 109 mm</h3><p>Compare 380, 500 and 750 mL with an 88 mm listed base. Allow room for the handle in your display or carrier.</p></div>
+            <div><h3>Handled fruit buckets · 119 mm</h3><p>Compare 700 mL and the 1,000 mL A and B versions. The B version lists 147 mm height versus 140 mm for A.</p></div>
+          </div>
           <div className="food-table-wrap">
             <table className="food-table">
-              <thead><tr><th scope="col">Model</th><th scope="col">Caliber</th><th scope="col">Capacity</th><th scope="col">Dimensions</th><th scope="col">Weight</th><th scope="col">Carton</th><th scope="col">Inquiry</th></tr></thead>
+              <thead><tr><th scope="col">Model &amp; size photo</th><th scope="col">Caliber</th><th scope="col">Capacity</th><th scope="col">Dimensions</th><th scope="col">Weight</th><th scope="col">Carton</th><th scope="col">Inquiry</th></tr></thead>
               <tbody>
                 {bucketRows.map(([model, caliber, capacity, dimensions, weight, carton]) => (
                   <tr key={model}>
-                    <th scope="row">{model}</th><td>{caliber}</td><td>{capacity}</td><td>{dimensions}</td><td>{weight}</td><td>{carton}</td>
-                    <td><Link className="food-select" to={modelInquiry(model)} aria-label={'Select ' + model}>Select model →</Link></td>
+                    <th scope="row">
+                      <Link className="food-model-link" to={catalogLink(model)}>
+                        <span className="food-model-photo"><DetailWindow name={model} alt={model + ' catalog size photo'} /></span>
+                        <span>{model}<small>View catalog photo</small></span>
+                      </Link>
+                    </th>
+                    <td data-label="Caliber">{caliber}</td><td data-label="Capacity">{capacity}</td>
+                    <td data-label="Dimensions">{dimensions}</td><td data-label="Weight">{weight}</td><td data-label="Carton">{carton}</td>
+                    <td className="food-sample-cell"><Link className="food-select" to={modelInquiry(model,guide)} aria-label={'Request samples of ' + model}>Request samples →</Link><br/>
+                      <Link className="food-select" to={modelInquiry(model,guide,'bulk')} aria-label={'Get wholesale pricing for ' + model}>Bulk quote →</Link></td>
                   </tr>
                 ))}
               </tbody>
@@ -126,6 +161,15 @@ export default function FoodPackaging() {
           </div>
           <p className="food-footnote">Dimensions follow the catalog listing. Confirm measurement order, tolerances, food-contact documentation and use conditions before ordering.</p>
           <Link className="food-inline" to="/products/injection-pp-cups/">Explore the full injection PP cup catalog →</Link> <Link className="food-inline" to="/blog/105mm-dessert-bucket-pp-cup-guide/">105 mm dessert bucket size guide →</Link>
+        </div>
+      </section>
+
+      <section className="section food-bucket-answers">
+        <div className="container food-guide">
+          <div><p className="food-kicker">Buyer questions</p><h2>Choosing a PP bucket</h2></div>
+          <div className="food-guide-items">
+            {bucketAnswers.map(([question, answer]) => <div key={question}><h3>{question}</h3><p>{answer}</p></div>)}
+          </div>
         </div>
       </section>
 
