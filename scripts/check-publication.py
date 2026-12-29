@@ -125,6 +125,10 @@ for path,p in docs.items():
             assert any(parse_qs(urlsplit(h).query).get('from')==[key] for h in quotes)
     metrics.append(dict(path=path,title=p.xpath('//title/text()')[0],links=local,images=len(pics),quote_links=len(quotes)))
 assert represented==modelset
+for slug in ('cup-lid-compatibility-guide','cup-lid-weight-caliber-guide','cup-caliber-standardization-guide','90mm-injection-lid-selection-guide'):
+    trial = docs['/blog/'+slug+'/'].xpath('//*[@id="lid-trial"]//a/@href')
+    assert len(trial)==2 and all(parse_qs(urlsplit(url).query).get('from')==[slug] for url in trial),slug
+    assert sum('intent=sample' in url for url in trial)==1,slug
 for img in docs[latest].xpath('//article//img/@src'):
     assert img in allowed and retry(lambda:read(img))==(dist/img.lstrip('/')).read_bytes(),img
 assert retry(lambda:read(asset))==(dist/asset.lstrip('/')).read_bytes()

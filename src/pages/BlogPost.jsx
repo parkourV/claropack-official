@@ -9,6 +9,7 @@ import { categories } from '../data/categories.jsx'
 import { charts, chartData, sceneNotes } from '../data/guideVisuals.js'
 import { getBlogImage, getBlogAlt, guideTopic, inquiryCategory } from '../data/verifiedImages.js'
 import { CupPlanner } from './CupPlanner.jsx'
+import LidTrial, {hasLidTrial} from './LidTrial.jsx'
 import CapacityFinder from './CapacityFinder.jsx'
 import './guide-quote.css'
 import './buyer-guides.css'
@@ -62,7 +63,7 @@ const sampleOptions = {
     { label: '95-700 PET', model: '95-700 PET' },
     { label: '95-500 U PP', model: '95-500 U PP' }
   ],
-  'cup-lid-compatibility-guide': [{ label: 'Request lid samples', category: 'lids' }]
+
 }
 
 function sampleLink(slug, option = {}) {
@@ -90,8 +91,8 @@ function GuideSamples({ slug }) {
         {slug==='pe-vs-pla-lined-paper-bowls' && <Link className="text-link" to="/food-packaging/#paper-bowls">Paper bowl sourcing →</Link>}
         {slug==='pet-vs-pla-cold-cups' && <nav className="guide-menu"><Link to="/products/pet-cold-cups/">PET catalog</Link><Link to="/products/paper-pla-cups/">PLA options</Link></nav>}
         <strong style={{display:'block'}}>{slug==='74mm-pet-dessert-cups-sourcing-guide' ? 'Check current availability' : 'Request a matched sample'}</strong>
-        {slug==='cup-lid-compatibility-guide' && <Link className="text-link" style={{display:'block'}} to="/products/lids-sealing-films/#strawless">Check the 90 mm strawless lid listing →</Link>}
-        {['cup-lid-compatibility-guide','cup-sealing-film-machine-guide','pet-vs-pp-cups'].includes(slug) &&
+
+        {['cup-sealing-film-machine-guide','pet-vs-pp-cups'].includes(slug) &&
           <Link className="text-link" to="/bubble-tea-cups/#boba-models" state={{guide:slug}}>Compare 95 mm PET and PP cups for bubble tea →</Link>}
         {slug==='us-standard-98mm-pet-cups-guide' && <Link className="text-link" to="/products/pet-cold-cups/#98mm">Compare two 98 mm PET cup heights →</Link>}
         <p>{slug==='pe-vs-pla-lined-paper-bowls' ? 'Tell us the recipe, portion, fill temperature and delivery time.' : 'Share your cup, closure and intended use so we can confirm the specification.'}</p>
@@ -103,6 +104,25 @@ function GuideSamples({ slug }) {
   )
 }
 
+const companion = {
+  'large-format-30-32oz-cups-guide': '107mm-pet-jumbo-cups-30oz-32oz-guide',
+  '80mm-caliber-high-foot-injection-cups': '80mm-injection-pp-cup-size-chart',
+  'square-injection-pp-cups-branding': '82mm-square-pp-cup-size-chart',
+  'hot-drink-cup-selection-guide': '85mm-anti-scald-screw-lid-pp-cup-chart',
+  '90mm-high-foot-pp-cup-size-chart': '90mm-high-foot-pp-carton-planning-guide',
+  '90mm-pet-cup-size-chart-260ml-600ml': '90mm-u-shape-pet-cup-size-chart-300ml-700ml',
+  '90mm-injection-lid-selection-guide': '90mm-u-shape-pp-cup-size-chart',
+  'pet-cup-size-comparison-78mm-93mm': '92mm-pet-cup-size-chart-200ml-500ml',
+  'bubble-tea-cup-sizes-guide': '95mm-pet-cups-16oz-22oz-selection-guide',
+  '95mm-pet-pp-menu-planning-guide': '95mm-u-shape-pp-cup-size-chart',
+  'injection-vs-thermoformed-cups': 'clear-vs-frosted-pp-cups-guide',
+  'cafe-cup-buying-guide': 'cup-accessories-sleeves-carriers-guide',
+  'cup-lid-compatibility-guide': 'cup-caliber-standardization-guide',
+  'cup-accessories-sleeves-carriers-guide': 'leak-proof-takeaway-cups-and-carriers',
+  'coffee-cup-sizes-guide': 'smoothie-and-slush-cup-sizes-guide',
+  'pet-cup-recycling-sustainability-guide': 'sustainable-cup-sourcing-guide',
+  'u-shape-fat-cup-guide': 'u-shape-pet-vs-pp-cups-comparison',
+}
 const relatedGuides = {
   '74mm-pet-dessert-cups-sourcing-guide':['pet-dessert-cups-sourcing-guide','cup-lid-compatibility-guide'],
   'pet-dessert-cups-sourcing-guide':['74mm-pet-dessert-cups-sourcing-guide','105mm-dessert-bucket-pp-cup-guide','pe-vs-pla-lined-paper-bowls'],
@@ -129,13 +149,13 @@ export default function BlogPost() {
   const post = posts[slug]
   const chart = chartData(slug, categories)
   const scene = sceneNotes[slug]
-  const showSamplesWithTable = post?.samples || chart || sampleOptions[slug] || slug === 'plastic-cup-oz-to-ml-chart'
+  const showSamplesWithTable = hasLidTrial(slug) || post?.samples || chart || sampleOptions[slug] || slug === 'plastic-cup-oz-to-ml-chart'
   const firstTable = post?.content.findIndex(block => block.table) ?? -1
   const firstBody = post?.content.findIndex(block => block.body) ?? -1
   const clearCupLink = clearCupLinks[slug]
   const isPrintGuide = printGuides.has(slug) || post?.topic==='Custom printing'
   const purchaseStep = post?.purchase || (isPrintGuide ? printStep : purchaseSteps[slug])
-  const category = inquiryCategory(slug)
+  const category = hasLidTrial(slug) ? 'lids' : inquiryCategory(slug)
   const modified = post?.dateModified || post?.date
 
   useSEO({
@@ -192,6 +212,10 @@ export default function BlogPost() {
   )
 
   if (!post) return <Navigate to="/blog/" replace />
+  const related = post.related || relatedGuides[slug] || Object.keys(posts)
+    .filter(key=>guideTopic(key)===guideTopic(slug))
+    .sort((a,b)=>Number(inquiryCategory(b)===category)-Number(inquiryCategory(a)===category))
+  const reading = [...new Set([companion[slug], ...related.filter(k=>k!==slug).slice(0,3)])].filter(k=>k && posts[k])
 
   return (
     <>
@@ -211,6 +235,7 @@ export default function BlogPost() {
               <a className="text-link" href="#boba-size-chart">See the 12–32 oz chart ↓</a>
               <Link className="text-link" to="/bubble-tea-cups/#boba-models" state={{guide:slug}}>Compare 500 and 700 mL samples →</Link>
             </p>}
+          {hasLidTrial(slug) && <a className="text-link" href="#lid-trial">{slug==='cup-lid-weight-caliber-guide' ? 'Calculate lid weight' : 'Choose a cup and lid to test'} ↓</a>}
           {plannerGuides.has(slug) && <a href="#carton-planner" className="text-link">Compare cup models and calculate cartons ↓</a>}
         </div>
       </section>
@@ -273,7 +298,9 @@ export default function BlogPost() {
                 {block.table && slug==='bubble-tea-cup-sizes-guide' && <Link className="text-link" to="/blog/plastic-cup-oz-to-ml-chart/#cup-finder">Convert another size and find a sample →</Link>}
                 {i===firstTable && ['cup-lid-compatibility-guide','pet-vs-pp-cups'].includes(slug) &&
                   <p className="guide-context-link">Using a 90 mm rim? <Link className="text-link" to="/blog/90mm-pet-cup-size-chart-260ml-600ml/">Check heights and base widths for six PET cup sizes</Link> before comparing lids.</p>}
-                {block.table && showSamplesWithTable && i === firstTable && <GuideSamples slug={slug} />}
+                {i===firstTable && slug==='cup-lid-compatibility-guide' && <p className="guide-context-link"><Link className="text-link" to="/products/lids-sealing-films/#strawless">Check the 90 mm strawless lid listing →</Link> · <Link className="text-link" to="/bubble-tea-cups/#boba-models" state={{guide:slug}}>Compare 95 mm PET and PP cups for bubble tea →</Link></p>}
+                {block.table && showSamplesWithTable && i === firstTable && (hasLidTrial(slug)
+                  ? <LidTrial key={slug} slug={slug}/> : <GuideSamples slug={slug} />)}
                 {i===firstTable && slug==='bubble-tea-cup-sizes-guide' &&
                   <p className="guide-context-link">Printing your shop logo? <Link className="text-link" to="/custom-printed-cups/#print-brief" state={{guide:slug}}>Request a custom boba cup quote</Link> with the quantity for each design. Quote each cup size separately so the artwork matches the cup height.</p>}
               </div>
@@ -308,9 +335,7 @@ export default function BlogPost() {
           <aside style={{ marginTop: 24, padding: '28px', borderTop: '1px solid #E2E8F0' }}>
             <h3 style={{ marginBottom: 14 }}>Continue reading</h3>
             <ul style={{ display: 'grid', gap: '8px', paddingLeft: '20px', color: '#0C4A6E' }}>
-              {(post.related || relatedGuides[slug] || Object.keys(posts).filter(key=>guideTopic(key)===guideTopic(slug)).sort((a,b)=>Number(inquiryCategory(b)===category)-Number(inquiryCategory(a)===category)))
-                .filter((relatedSlug) => relatedSlug !== slug && posts[relatedSlug])
-                .slice(0, 3)
+              {reading
                 .map((relatedSlug) => (
                   <li key={relatedSlug}><Link to={`/blog/${relatedSlug}/`}>{posts[relatedSlug].title}</Link></li>
                 ))}
@@ -328,7 +353,8 @@ export default function BlogPost() {
           <div style={{ marginTop: 60, display: 'flex', flexWrap:'wrap', gap:14, justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid #E2E8F0', paddingTop: 30 }}>
             <Link to="/blog/" className="text-link">← Back to all guides</Link>
             <div style={{ display: 'flex', gap: 12 }}>
-               <Link to={sampleLink(slug)} className="btn btn-primary">Request samples</Link>
+               {hasLidTrial(slug) ? <a href="#lid-trial" className="btn btn-primary">Select a lid for samples</a>
+                 : <Link to={sampleLink(slug)} className="btn btn-primary">Request samples</Link>}
             </div>
           </div>
         </div>
@@ -338,7 +364,8 @@ export default function BlogPost() {
         <div className="container">
           <h2>Planning a packaging order?</h2>
           <p>Send your target quantity and destination for a model-specific quote.</p>
-          <Link to={'/contact/?from='+slug+(slug==='pe-vs-pla-lined-paper-bowls'?'&item=bowls':'&category='+category)+(isPrintGuide?'&intent=print':'')} state={{guide:slug}} className="btn btn-primary">{isPrintGuide ? 'Request a print quote' : 'Request a Custom Quote'}</Link>
+          {hasLidTrial(slug) ? <a className="btn btn-primary" href="#lid-trial">Choose a lid for a quote</a> :
+            <Link to={'/contact/?from='+slug+(slug==='pe-vs-pla-lined-paper-bowls'?'&item=bowls':'&category='+category)+(isPrintGuide?'&intent=print':'')} state={{guide:slug}} className="btn btn-primary">{isPrintGuide ? 'Request a print quote' : 'Request a Custom Quote'}</Link>}
         </div>
       </section>
     </>

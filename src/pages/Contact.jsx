@@ -37,7 +37,10 @@ function defaults(search) {
   const kind = types[params.get('intent')==='sample' ? 1 : params.get('intent')==='print' ? 2 : 0]
   const print = Object.hasOwn(prints,params.get('print')) ? params.get('print') : 'unsure'
   const planner=Boolean(model && params.get('via')==='carton')
-  const qty=planner && orderSize(params.get('qty'))
+  const lidBrief=code==='lids' && ['cup-lid-compatibility-guide','cup-caliber-standardization-guide','90mm-injection-lid-selection-guide','cup-lid-weight-caliber-guide'].includes(from)
+  const rim=params.get('rim') || ''
+  const measured=lidBrief && /^\d{1,3}(\.\d{1,2})?$/.test(rim) && Number(rim)>0 ? rim : ''
+  const qty=(planner || (lidBrief && from==='cup-lid-weight-caliber-guide')) && orderSize(params.get('qty'))
   const oz=params.get('oz'), space=params.get('space')
   let brief=''
   if (['plastic-cup-oz-to-ml-chart','pet-cold-cups',mixSource].includes(from) && model && /^\d{1,2}([.]\d{1,2})?$/.test(oz) && Number(oz)>0 && /^\d{1,3}$/.test(space)) {
@@ -58,7 +61,7 @@ function defaults(search) {
   if(from===mixSource && !model && code==='pet' && kind===types[1]) brief='Please recommend a 98 mm PET cup and lid sample set for a 12, 16 and 20 oz menu.'
   const runs=from==='custom-printed-cups' && kind===types[2] ? readPrintRuns(params.get('runs')) : null
   if(from==='custom-printed-cups' && !model && kind===types[2]) brief='Please suggest a printable cup and quote setup, proof and production separately.'
-  return {model,code,item,from,kind,print,planner,brief,closure,referredBy,runs,quantity:qty ? String(qty) : ''}
+  return {model,code,item,from,kind,print,planner,brief,closure,referredBy,runs,measured,quantity:qty ? String(qty) : ''}
 }
 
 export default function Contact() {
@@ -82,7 +85,7 @@ function QuoteForm({preset}) {
   const batch=kind===types[2] && runs ? printPlan(runs,model?.pack) : null
   const incomplete=Boolean((order && !order.valid) || (batch && !batch.empty && !batch.valid))
   const [print,setPrint]=useState(preset.print)
-  const [briefFields,setBriefFields]=useState({artworkCount:'',perDesign:'',artworkState:'',rim:'',machine:''})
+  const [briefFields,setBriefFields]=useState({artworkCount:'',perDesign:'',artworkState:'',rim:preset.measured || '',machine:''})
   const updateBrief=e=>{
     const {name,value}=e.target
     if (!started.current) { started.current=true; track('quote_start') }

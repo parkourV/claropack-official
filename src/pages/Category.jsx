@@ -157,7 +157,7 @@ export default function Category() {
           {slug==='lids-sealing-films' && <aside id="strawless" style={{padding:20,background:'#f0f9ff',borderRadius:12,marginBottom:20}}>
             <img src={fallbackImages.sip} width="100" height="100" style={{float:'right',borderRadius:10,margin:'0 0 12px 14px'}} alt={imageAltFor(fallbackImages.sip)} />
             <h3>Which cup fits a 90 mm strawless lid?</h3>
-            <p>The photo illustrates the drinking opening. The catalog lists a 90 mm PET sip lid at 3.2 g. Match the rim profile and test the snap fit on your exact cup. <Link to="/contact/?category=lids&from=lids-sealing-films&intent=sample" className="text-link">Request a lid sample</Link> and include your cup code or dimensions.</p>
+            <p>The photo illustrates the drinking opening. The catalog lists a 90 mm PET sip lid at 3.2 g. Match the rim profile and test the snap fit on your exact cup. <Link to="/contact/?category=lids&from=lids-sealing-films&intent=sample&closure=Strawless%20lid" className="text-link">Request a lid sample</Link> and include your cup code or dimensions.</p>
           </aside>}
           {isCup && <div className="catalog-filters" aria-label="Filter catalog">
             <label>Rim diameter<select value={caliber} onChange={e => setCaliber(e.target.value)}>

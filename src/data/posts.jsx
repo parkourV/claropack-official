@@ -70,7 +70,7 @@ export const posts = {
   },
   'cup-lid-compatibility-guide': {
     title: 'Plastic Cup Sizes Chart: 90mm, 95mm & 98mm Lid Compatibility',
-    description: 'Compare 90mm, 95mm and 98mm plastic cup rims, lid styles and sample checks for PET and PP beverage packaging.',
+    description: 'Measure your cup rim, compare 90, 95 and 98 mm lids and request a trial using your cup diameter or a 500 mL PET or PP model.',
     date: '2026-07-30',
     dateModified: '2026-12-29',
     author: 'Claropack Technical Team',
@@ -272,11 +272,11 @@ export const posts = {
     ]
   },
   'cup-caliber-standardization-guide': {
-    title: "Cup Caliber Standardization Guide for Beverage Buyers",
-    description: "Plan a cup rim standard across menu sizes using model drawings, closure trials and carton data.",
+    title: 'Can One Lid Fit Different Cup Sizes? 90, 95 and 98 mm',
+    description: 'Compare four 500 mL PET cups with three different rims. See which two models to test first for a shared lid and how to check each pair.',
     date: "2026-08-18",
     author: "Claropack Sourcing Advisor",
-    excerpt: "A shared nominal caliber can simplify purchasing when the selected cup and closure combinations are verified.",
+    excerpt: 'Two 500 mL cups can need different lids. In this comparison the rims measure 90, 95 and 98 mm. Start with 98-500 A PET and 98-500 B PET if you want to test one lid across two heights.',
     quickFacts: [
       {"label": "Catalog examples", "value": "90, 95 and 98 mm PET"},
       {"label": "Decision unit", "value": "Cup and closure pair"},
@@ -284,7 +284,7 @@ export const posts = {
     ],
     content: [
       {"type": "text", "h2": "Map your menu first", "body": "List the drink recipes, actual fill volumes and headspace needs at each store. Then record the available dispenser, carrier and sealer dimensions. A common rim size can reduce the number of candidate closures, provided each selected model passes its own fit check."},
-      {"type": "comparison", "h2": "Build a shortlist", "body": "These PET models illustrate a range of nominal sizes. Capacity and shape should be checked against your menu.", "table": {"head": ["Model", "Rim", "Capacity"], "rows": [["90-500 PET", "90 mm", "500 ml"], ["95-500 PET", "95 mm", "500 ml"], ["98-500 A PET", "98 mm", "500 ml"], ["98-500 B PET", "98 mm", "500 ml"]]}},
+      {"type": "comparison", "h2": "Which 500 mL cups share a rim diameter?", "body": "The two 98 mm cups measure 126 and 121 mm tall. Try the same lid on each cup with your usual fill. Check rim grip after carrying and watch for drips at the edge. Keep the approved cup and lid codes together in your reorder notes.", "table": {"head": ["Model", "Rim", "Capacity"], "rows": [["90-500 PET", "90 mm", "500 ml"], ["95-500 PET", "95 mm", "500 ml"], ["98-500 A PET", "98 mm", "500 ml"], ["98-500 B PET", "98 mm", "500 ml"]]}},
       {"type": "text", "h2": "Record the differences", "body": "The two 98 mm examples list heights of 126 mm and 121 mm respectively. Even within a single nominal size, the complete model matters. Keep drawings, sample results and approved closure codes together in your purchasing records."},
       {"type": "text", "h2": "Roll out a verified pairing", "body": "Run a small service trial with staff at a representative location. Check lid engagement or seal quality using the proposed setup and document the settings supplied for that combination. Confirm carton quantities, artwork and reorder details before expanding the selection."}
     ],
@@ -292,7 +292,7 @@ export const posts = {
       {"q": "Does one caliber mean one lid?", "a": "The rim profile and closure design must also match. Verify each combination."},
       {"q": "Should capacity determine caliber?", "a": "Choose capacity from the recipe and headspace needs, then assess the available rim formats."}
     ],
-    dateModified: "2026-12-28"
+    dateModified: "2026-12-30"
   },
 
   'square-injection-pp-cups-branding': {
@@ -414,12 +414,12 @@ export const posts = {
     ]
   },
   'cup-lid-weight-caliber-guide': {
-    dateModified: "2026-12-28",
-    title: 'Cup Lid Weight and Caliber Guide: Choosing PET and PP Lids',
-    description: 'Compare verified PET and PP lid weights, caliber ranges and use cases. Match flat, dome, sipper, specialty and injection lids to the correct cup rim.',
+    dateModified: "2026-12-30",
+    title: 'Plastic Cup Lid Weight Calculator for Flat, Dome and Sip Lids',
+    description: 'Calculate net lid weight for a bulk order. Compare six PET and PP lid styles, check nominal rim sizes and request samples for your cup.',
     date: '2026-08-25',
     author: 'Claropack Technical Team',
-    excerpt: 'A lid is a fit-critical component, not a generic accessory. Use this verified weight and caliber table to compare PET and injection PP lid options before requesting samples.',
+    excerpt: 'For 10,000 lids, the listed 2.2 g flat lid adds up to 22 kg and the 3.5 g dome lid to 35 kg. That 13 kg difference excludes bags, cartons and pallets. Enter your own quantity below.',
     quickFacts: [
       { label: 'PET Lid Range', value: '2.2 g to 4.5 g for listed types' },
       { label: 'PP Injection Range', value: '6.6 g to 9 g for listed types' },
@@ -434,10 +434,10 @@ export const posts = {
       },
       {
         type: 'comparison',
-        h2: 'Verified Lid Weight and Fit Table',
-        body: 'The table below uses the listed lid type, fit caliber, material, weight and use fields from the lids and sealing films category.',
+        h2: 'Plastic lid weights in grams',
+        body: 'Multiply the unit weight in grams by the number of lids and divide by 1,000 for kilograms. The 90–98 mm range covers several sizes. Each lid needs a matching rim profile.',
         table: {
-          head: ['Lid Type', 'Fits Caliber', 'Material', 'Weight', 'Best For'],
+          head: ['Lid Type', 'Nominal rim', 'Material', 'Weight', 'Best For'],
           rows: [
             ['Flat lid', '90-98 mm', 'PET', '2.2 g', 'Iced coffee, takeaway'],
             ['Dome / half-round', '90-98 mm', 'PET', '3.5 g', 'Whipped-cream, desserts'],
@@ -451,7 +451,7 @@ export const posts = {
       {
         type: 'text',
         h2: 'PET Lid Styles for Different Drinks',
-        body: 'The listed PET options support different serving needs. Flat lids fit the 90-98mm range and suit iced coffee and takeaway service. Dome or half-round lids also cover 90-98mm and provide room for whipped cream or desserts. The 90mm sip lid supports strawless service, while the 90mm panda lid is listed for branded specialty drinks.'
+        body: 'The listed PET options support different serving needs. Flat lids come in sizes in the 90–98 mm range and suit iced coffee and takeaway service. Dome or half-round lids also cover 90-98mm and provide room for whipped cream or desserts. The 90mm sip lid supports strawless service, while the 90mm panda lid is listed for branded specialty drinks.'
       },
       {
         type: 'text',
@@ -1272,11 +1272,11 @@ export const posts = {
   },
 
   '90mm-injection-lid-selection-guide': {
-    title: "90mm Injection Cup Lid Selection Guide",
-    description: "Select a closure for 90 mm injection PP cups by checking the exact rim, lid style and sample fit.",
+    title: '90 mm Cup Lids for PP Cups: Flat Base vs U-Shape',
+    description: 'Compare two 500 mL PP cups with 90 mm rims. Select a cup and closure to test, including the sealing film and machine setup.',
     date: "2026-09-13",
     author: "Claropack Technical Team",
-    excerpt: "A 90 mm nominal rim helps identify candidates. Confirm the closure with the specific injection PP model and service setup.",
+    excerpt: 'The 90-500 Flat-Bottom PP and 90-500 U PP share a nominal 90 mm rim. Their heights differ by 10 mm. Check cup support in the holder and lid grip separately before switching shapes.',
     quickFacts: [
       {"label": "Example cup", "value": "90-500 Flat-Bottom PP"},
       {"label": "Alternative", "value": "90-500 U PP"},
@@ -1292,7 +1292,7 @@ export const posts = {
       {"q": "Are all 90 mm lids interchangeable?", "a": "No. Confirm the rim profile and test each proposed lid with the exact cup."},
       {"q": "Are 90 mm PP lids listed here?", "a": "Lid material and availability need confirmation for the selected cup. The catalog includes a 90 mm PET sip lid listing."}
     ],
-    dateModified: "2026-12-28"
+    dateModified: "2026-12-30"
   },
 
   'starbucks-vs-dunkin-iced-cup-sizes': {

@@ -41,7 +41,10 @@ try{
        assert.equal(await page.$eval('select[name=print]',e=>e.value),'full-color')
        assert.match(await page.$eval('.quote-alternatives a',e=>decodeURIComponent(e.href)),/Full-color design/)
      }
-     if(u.includes('guide/')) assert.ok(await page.$('.guide-samples a'))
+     if(u==='/blog/cup-lid-compatibility-guide/') {
+       assert.ok(await page.$('.lid-actions a[href*="intent=sample"]'))
+       assert.ok(await page.$('.lid-actions a[href*="category=lids"]:not([href*="intent=sample"])'))
+     } else if(u.includes('guide/')) assert.ok(await page.$('.guide-samples a'))
      if(u==='/products/pet-cold-cups/'){
        await page.select('.catalog-filters select','95 mm')
        assert.equal(await page.$$eval('.catalog-table tbody tr',rows=>rows.length),6)
