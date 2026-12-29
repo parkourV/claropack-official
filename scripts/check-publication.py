@@ -81,6 +81,10 @@ for path,p in docs.items():
     for a in p.xpath('//main//a/@href'):
         u=urlsplit(a)
         if u.scheme in ('tel','mailto') or (u.netloc and u.netloc!='claropack.com'): continue
+        # Cloudflare rewrites mailto links on the edge and restores them in the browser.
+        if live and u.path=='/cdn-cgi/l/email-protection' and u.fragment:
+            assert p.xpath('//script[contains(@src,"cloudflare-static/email-decode")]') and re.fullmatch('[a-fA-F0-9]+',u.fragment),path
+            continue
         target=u.path or path
         if target not in docs:
             assert (dist/target.lstrip('/')).is_file(),(path,a)
