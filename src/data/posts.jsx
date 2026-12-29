@@ -16,12 +16,12 @@ export const posts = {
   ...dailyPosts,
   ...buyerGuides,
   'pet-vs-pp-cups': {
-    dateModified: "2026-12-28",
+    dateModified: '2026-12-29',
     title: 'PET Cup vs Regular Cup: PET vs PP Comparison Guide',
-    description: 'Compare PET and PP cups for cold drinks. Check the 95 mm, 500 ml examples side by side for height, weight, carton quantity and lid fit.',
+    description: 'PET is a type of plastic. Compare two 500 mL PET and PP cups with a 95 mm rim by height, base width and cartons per order before switching cups.',
     date: '2026-07-29',
     author: 'Claropack Experts',
-    excerpt: 'A regular plastic cup can be made of PET, PP or another resin. If you want to replace an existing cup, check its material and rim first. Even two 500 ml cups with a 95 mm rim can differ in height by 14 mm.',
+    excerpt: 'A PET cup is a plastic cup made from polyethylene terephthalate. A “regular” plastic cup could be PET, polypropylene (PP) or another material. Check the resin on your carton before ordering a replacement.',
     quickFacts: [
       { label: 'Listed capacity', value: '500 ml each' },
       { label: 'Nominal rim', value: '95 mm each' },
@@ -72,9 +72,9 @@ export const posts = {
     title: 'Plastic Cup Sizes Chart: 90mm, 95mm & 98mm Lid Compatibility',
     description: 'Compare 90mm, 95mm and 98mm plastic cup rims, lid styles and sample checks for PET and PP beverage packaging.',
     date: '2026-07-30',
-    dateModified: '2026-12-28',
+    dateModified: '2026-12-29',
     author: 'Claropack Technical Team',
-    excerpt: 'Use nominal rim sizes to shortlist lids, then verify the exact cup, closure and sealing setup before ordering.',
+    excerpt: 'Measure across the outside edges of the cup rim through the center. Use that diameter in millimeters to shortlist a lid. A 500 mL cup can have a 90, 95 or 98 mm rim, so ordering by volume alone can leave you with the wrong lid.',
     quickFacts: [
       { label: 'Rim sizes', value: '90, 95 and 98 mm are size references' },
       { label: 'Lid styles', value: 'Flat, dome and sipper options vary by model' },
@@ -108,12 +108,12 @@ export const posts = {
     ]
   },
   'bubble-tea-cup-sizes-guide': {
-    title: 'Bubble Tea Cup Sizes: 12oz, 16oz & 22oz Chart',
-    description: 'Compare bubble tea cup menu sizes, US fluid ounces and metric catalog capacities. Select PET or U-shape PP samples for your boba menu.',
+    title: 'Bubble Tea Cup Sizes in mL and oz: 16 oz vs 22 oz Milk Tea',
+    description: 'A 16 oz milk tea is about 473 mL and a 22 oz drink is about 651 mL. Compare boba sizes from 12 to 32 oz and see how much space to leave for ice and pearls.',
     date: '2026-07-31',
-    dateModified: '2026-12-28',
+    dateModified: '2026-12-29',
     author: 'Claropack Sourcing Advisor',
-    excerpt: 'Choose a boba cup by separating menu size, actual drink fill and the listed cup capacity. Compare US volume conversions and sample options below.',
+    excerpt: 'A 16 US fl oz milk tea holds about 473 mL. A 22 US fl oz serving holds about 651 mL, or 37.5% more. Shops use different names for regular and large, so check the volume on the menu.',
     quickFacts: [
       { label: '16 US fl oz', value: 'About 473 ml' },
       { label: '22 US fl oz', value: 'About 651 ml' },
@@ -122,18 +122,22 @@ export const posts = {
     ],
     content: [
       { type: 'text', h2: '16 oz vs 22 oz milk tea cups',
-        body: 'A 16 US fl oz serving is about 473 ml. A 22 US fl oz serving is about 651 ml. That is 6 US fl oz more per drink, or 37.5% more volume. Measure the finished drink with toppings before picking a cup.' },
+        body: 'Moving from 16 to 22 oz adds 6 US fl oz, about 177 mL. If a shop sells 100 large drinks instead of regulars, that is about 17.7 L of extra finished drink volume. The extra tea needed depends on how much ice and how many pearls go into each size.' },
       { type: 'text', h2: 'How Bubble Tea Cup Sizes Are Measured',
         body: 'Menu names such as small, regular and large vary by shop. US fluid ounces measure volume, and one US fl oz is about 29.57 ml. A catalog capacity is a separate specification. Check usable fill with your recipe, including ice, pearls and headspace.' },
-      { type: 'comparison', h2: 'Bubble Tea Cup Size Chart (US oz and ml)',
+      { type: 'comparison', h2: 'Boba cup size chart in US fl oz and mL',
         body: 'Conversions are approximate. Listed 500 ml and 700 ml cups are possible sourcing options, not exact conversions of 16 oz and 22 oz.',
         table: { head: ['Menu reference', 'US fluid ounces', 'Approx. volume', 'Selection note'],
           rows: [
             ['Small', '12 fl oz', '355 ml', 'Check the listed cup and fill line'],
             ['Regular', '16 fl oz', '473 ml', 'Compare with a 500 ml catalog option'],
+            ['Intermediate', '20 fl oz', '591 ml', 'Test with your usual ice scoop'],
             ['Large', '22 fl oz', '651 ml', 'Compare with a 700 ml catalog option'],
+            ['Extra large', '24 fl oz', '710 ml', 'A 700 ml cup is too small even before headspace'],
             ['Jumbo', '32 fl oz', '946 ml', 'Confirm the specific catalog capacity']
           ] } },
+      { type: 'text', h2: 'Will a 500 mL or 700 mL cup fit the recipe?',
+        body: 'If 16 oz is the total finished volume, a nominal 500 mL cup leaves about 27 mL on paper. For a 22 oz drink in a 700 mL cup, the difference is about 49 mL. If your menu ounces count only the liquid, pearls and ice still need space. Make one drink in each sample, fit the lid or film and mark the highest fill line that keeps the rim dry.' },
       { type: 'text', h2: 'How to Choose Between PET and U-Shape PP',
         body: 'For iced drinks where clarity matters, shortlist a PET cold cup. For a rounded U-shape format, consider the listed injection PP options. Confirm the intended beverage temperature in writing for the exact model. The 95 mm label alone does not establish lid, film or machine compatibility.' },
       { type: 'text', h2: 'Plan the Menu and Request Samples',
@@ -2289,12 +2293,12 @@ export const posts = {
     ]
   },
   '90mm-pet-cup-size-chart-260ml-600ml': {
-    title: '90mm PET Cups: 260ml to 600ml Catalog Size Chart',
+    title: '90 mm PET Cup Size Chart: 260–600 mL, Heights and Packing',
     description: 'Compare six 90mm PET cup models from 260ml to 600ml by catalog dimensions, listed weight and carton quantity. Confirm final fit before ordering.',
     date: '2026-11-11',
-    dateModified: '2026-12-28',
+    dateModified: '2026-12-29',
     author: 'Claropack Sourcing Advisor',
-    excerpt: 'The PET catalog lists six 90mm models from 260ml to 600ml. Compare each complete row before requesting a drawing, matched lid sample or quotation.',
+    excerpt: 'Six PET cups share a nominal 90 mm rim. Heights range from 79 to 153 mm, and each model packs 1,000 cups per carton. Check the base and height against your carrier before selecting a lid sample.',
     quickFacts: [
       { label: 'Catalog series', value: '90mm PET cups' },
       { label: 'Listed capacities', value: '260 / 300 / 380 / 400 / 500 / 600ml' },
@@ -2304,13 +2308,13 @@ export const posts = {
     content: [
       {
         type: 'text',
-        h2: 'Why Compare the Complete 90mm PET Row?',
-        body: 'The current PET catalog lists six 90mm models from 260ml to 600ml. A shared nominal caliber is only one sourcing field: the catalog dimensions, capacity, listed weight and carton quantity vary by model. Use the complete row when planning a menu, carrier or filling setup, then request the final drawing and physical sample before production.'
+        h2: 'Which 90 mm cup fits under your dispenser?',
+        body: 'With 130 mm of clearance, the 116 mm tall 90-400 PET leaves 14 mm above the rim. The 137 mm tall 90-500 PET will not fit upright. Allow room to slide the cup out without tipping it and test the actual cup under the nozzle.'
       },
       {
         type: 'comparison',
         h2: '90mm PET Cup Catalog Specifications',
-        body: 'The table below reproduces the six 90mm PET rows from the current category data. The dimension strings are catalog references; confirm their measurement order, tolerances and final production revision with the factory.',
+        body: 'Dimensions are rim diameter × height × base diameter. Compare the 380 and 400 mL cups closely. The larger cup stands 8 mm taller but has a base 1 mm narrower. Check both in the same carrier.',
         table: {
           head: ['Catalog model', 'Caliber', 'Capacity', 'Catalog dimensions', 'Listed weight', 'Carton'],
           rows: [

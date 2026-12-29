@@ -50,6 +50,15 @@ def visit(path):
         assert 'noindex' not in ''.join(page.xpath('//meta[@name="robots"]/@content')).lower(),path
         blocks=page.xpath('//script[@type="application/ld+json"]/text()')
         assert len(blocks)==1 and json.loads(blocks[0]),path
+        def check_snippets(node):
+            if isinstance(node, list):
+                for obj in node: check_snippets(obj)
+            elif isinstance(node, dict):
+                types = node.get('@type', [])
+                if 'Product' in (types if isinstance(types, list) else [types]):
+                    assert any(node.get(k) for k in ('review','offers','aggregateRating')), (path,'Incomplete Product snippet')
+                for obj in node.values(): check_snippets(obj)
+        check_snippets(json.loads(blocks[0]))
         assert page.xpath('//link[@type="application/rss+xml"]/@href')==[site+'/feed.xml'], path
         return page
     return retry(check)
@@ -63,6 +72,11 @@ assert len(docs)==len(set(p.xpath('//title/text()')[0] for p in docs.values()))
 assert len(docs)==len(set(p.xpath('//meta[@name="description"]/@content')[0] for p in docs.values()))
 feed=ET.fromstring(read('/feed.xml'))
 assert [e.text for e in feed.findall('channel/item/link')]==[site+x for x in cards[:30]]
+chart='/blog/90mm-pet-cup-size-chart-260ml-600ml/'
+for source in ('/products/pet-cold-cups/', '/blog/cup-lid-compatibility-guide/', '/blog/pet-vs-pp-cups/'):
+    assert chart in docs[source].xpath('//main//a/@href'),source
+boba=docs['/blog/bubble-tea-cup-sizes-guide/']
+assert boba.xpath('//a[@href="#boba-size-chart"]') and boba.xpath('//*[@id="boba-size-chart"]//table')
 robots=read('/robots.txt').decode('utf8')
 assert all('Sitemap: '+site+'/'+p in robots for p in ('sitemap.xml','sitemap-images.xml'))
 images=ET.fromstring(read('/sitemap-images.xml'))

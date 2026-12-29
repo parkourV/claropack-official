@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /cdn-cgi/l/email-protection
 
 # GEO Optimization: Allow AI crawlers to discover structured content
 User-agent: GPTBot

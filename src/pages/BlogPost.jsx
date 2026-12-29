@@ -194,6 +194,11 @@ export default function BlogPost() {
           </div>
           <h1 style={{ maxWidth: 800 }}>{post.title}</h1>
           <p className="buyer-copy">{post.intro || post.excerpt}</p>
+          {slug==='bubble-tea-cup-sizes-guide' &&
+            <p className="guide-menu">
+              <a className="text-link" href="#boba-size-chart">See the 12–32 oz chart ↓</a>
+              <Link className="text-link" to="/bubble-tea-cups/#boba-models" state={{guide:slug}}>Compare 500 and 700 mL samples →</Link>
+            </p>}
           {plannerGuides.has(slug) && <a href="#carton-planner" className="text-link">Compare cup models and calculate cartons ↓</a>}
         </div>
       </section>
@@ -233,7 +238,7 @@ export default function BlogPost() {
 
           <div className="blog-content prose">
             {post.content.map((block, i) => (
-              <div key={i} style={{ marginBottom: 40 }}>
+              <div key={i} id={slug==='bubble-tea-cup-sizes-guide' && i===firstTable ? 'boba-size-chart' : undefined} style={{ marginBottom: 40, scrollMarginTop: 100 }}>
                 {block.h2 && <h2 style={{ fontSize: '1.75rem', marginBottom: 20 }}>{block.h2}</h2>}
                 {block.body && <p style={{ fontSize: '1.1rem', lineHeight: 1.8, color: '#334155', marginBottom: 20 }}>{block.body}</p>}
                 {i === firstBody && purchaseStep && <p className="guide-purchase-step"><Link className="text-link" to={purchaseStep[0]} state={{guide:slug}}>{purchaseStep[1]} →</Link></p>}
@@ -254,6 +259,8 @@ export default function BlogPost() {
                   </div>
                 )}
                 {block.table && slug==='bubble-tea-cup-sizes-guide' && <Link className="text-link" to="/blog/plastic-cup-oz-to-ml-chart/#cup-finder">Convert another size and find a sample →</Link>}
+                {i===firstTable && ['cup-lid-compatibility-guide','pet-vs-pp-cups'].includes(slug) &&
+                  <p className="guide-context-link">Using a 90 mm rim? <Link className="text-link" to="/blog/90mm-pet-cup-size-chart-260ml-600ml/">Check heights and base widths for six PET cup sizes</Link> before comparing lids.</p>}
                 {block.table && showSamplesWithTable && i === firstTable && <GuideSamples slug={slug} />}
               </div>
             ))}
