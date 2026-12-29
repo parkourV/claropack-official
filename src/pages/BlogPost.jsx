@@ -274,6 +274,8 @@ export default function BlogPost() {
                 {i===firstTable && ['cup-lid-compatibility-guide','pet-vs-pp-cups'].includes(slug) &&
                   <p className="guide-context-link">Using a 90 mm rim? <Link className="text-link" to="/blog/90mm-pet-cup-size-chart-260ml-600ml/">Check heights and base widths for six PET cup sizes</Link> before comparing lids.</p>}
                 {block.table && showSamplesWithTable && i === firstTable && <GuideSamples slug={slug} />}
+                {i===firstTable && slug==='bubble-tea-cup-sizes-guide' &&
+                  <p className="guide-context-link">Printing your shop logo? <Link className="text-link" to="/custom-printed-cups/#print-brief" state={{guide:slug}}>Request a custom boba cup quote</Link> with the quantity for each design. Quote each cup size separately so the artwork matches the cup height.</p>}
               </div>
             ))}
           </div>
