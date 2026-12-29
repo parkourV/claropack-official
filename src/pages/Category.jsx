@@ -87,7 +87,9 @@ export default function Category() {
             <Link to="/">Home</Link> <span>/</span> <Link to="/products/">Products</Link> <span>/</span> <strong>{cat.name}</strong>
           </nav>
           <h1>{cat.h1}</h1>
-          <p>{cat.intro}</p><a className="text-link" href="#models">Compare models and sizes ↓</a>
+          <p>{cat.intro}</p>
+          {['pet-cold-cups','lids-sealing-films'].includes(slug) && <p><Link className="text-link" to="/clear-plastic-cups-with-lids/">Get a combined quote for 12, 16 and 20 oz cups with lids →</Link></p>}
+          <a className="text-link" href="#models">Compare models and sizes ↓</a>
         </div>
       </section>
 

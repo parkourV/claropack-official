@@ -7,6 +7,8 @@ import {modelView} from '../data/modelViews.js'
 import {DetailWindow} from './ModelView.jsx'
 import { posts } from '../data/posts.jsx'
 import { reviewRim, orderSize, cartonPlan } from '../data/cartons.js'
+import {mixSource,readMix,mixPlan,mixDescription,format} from '../data/cupMix.js'
+import {MixFields,MixTotal} from './CupMix.jsx'
 import './quote.css'
 
 const address = 'jackygary6666@gmail.com'
@@ -17,7 +19,7 @@ const foods = {takeout:'Takeout containers', bowls:'Paper bowls', deli:'Salad an
 const prints = {'one-color':'One-color logo','full-color':'Full-color design',unsure:'Help me choose'}
 const allLids=[...closureChoices,'Panda lid','Single-hole lid','Phone-holder lid']
 const artworkStates = {'ready':'Vector artwork ready','other':'Artwork available in another format','in-progress':'Artwork in progress','help':'Need design help'}
-const sources = new Set(['bubble-tea-cups','home','products','food-packaging','custom-printed-cups',...Object.keys(categories),...Object.keys(posts)])
+const sources = new Set([mixSource,'bubble-tea-cups','home','products','food-packaging','custom-printed-cups',...Object.keys(categories),...Object.keys(posts)])
 const models = new Map()
 for (const [slug, code] of [['pet-cold-cups','pet'],['injection-pp-cups','pp']]) {
   for (const row of categories[slug].specs.rows) {
@@ -37,7 +39,7 @@ function defaults(search) {
   const qty=planner && orderSize(params.get('qty'))
   const oz=params.get('oz'), space=params.get('space')
   let brief=''
-  if (['plastic-cup-oz-to-ml-chart','pet-cold-cups'].includes(from) && model && /^\d{1,2}([.]\d{1,2})?$/.test(oz) && Number(oz)>0 && /^\d{1,3}$/.test(space)) {
+  if (['plastic-cup-oz-to-ml-chart','pet-cold-cups',mixSource].includes(from) && model && /^\d{1,2}([.]\d{1,2})?$/.test(oz) && Number(oz)>0 && /^\d{1,3}$/.test(space)) {
     brief='Please check a '+Number(oz)+' US fl oz finished drink with '+Number(space)+' mL of space for the closure.'
   } else if (from==='pe-vs-pla-lined-paper-bowls' && item) {
     brief='Please compare PE and PLA lined paper bowls with matching lids.'
@@ -48,6 +50,11 @@ function defaults(search) {
   }
   const requested=params.get('closure')
   const closure=['pet','pp','lids'].includes(code) && (code==='lids'?allLids:closureChoices).includes(requested) ? requested : ''
+  const mix=from===mixSource && code==='pet' && !model ? readMix(params) : null
+  const guide=params.get('guide')
+  const referredBy=guide && Object.hasOwn(posts,guide) ? 'Guide: '+guide : ''
+  if(mix && mixPlan(mix).valid) return {mix,code,from,referredBy,kind,print,brief:'',closure:'',quantity:''}
+  if(from===mixSource && !model && code==='pet' && kind===types[1]) brief='Please recommend a 98 mm PET cup and lid sample set for a 12, 16 and 20 oz menu.'
   return {model,code,item,from,kind,print,planner,brief,closure,quantity:qty ? String(qty) : ''}
 }
 
@@ -62,6 +69,10 @@ export default function Contact() {
 }
 
 function QuoteForm({preset}) {
+  const [mix,setMix]=useState(preset.mix)
+  const order=mix && mixPlan(mix)
+  const incomplete=order && !order.valid
+  const mixText=order?.valid ? mixDescription(order.lines) : ''
   const [code,setCode]=useState(preset.code)
   const [model,setModel]=useState(preset.model)
   const [kind,setKind]=useState(preset.kind)
@@ -89,10 +100,10 @@ function QuoteForm({preset}) {
   const item=code==='food' && preset.item
   const plan=model && cartonPlan(values.quantity,model.pack)
   const packing=plan ? 'Full-carton estimate: '+plan.cartons.toLocaleString('en-US')+' × '+model.pack+' ('+plan.extra.toLocaleString('en-US')+' extra). Confirm before ordering.' : ''
-  const via=preset.planner ? 'Via cup carton calculator' : ''
+  const via=preset.planner ? 'Via cup carton calculator' : mix ? preset.referredBy : ''
   const [closure,setClosure]=useState(()=>preset.closure)
   const closureLine=['pet','pp','lids'].includes(code) && closure ? 'Closure: '+closure : ''
-  const showRim=['pet','pp','lids'].includes(code) && (Boolean(closure) || code==='lids')
+  const showRim=!mix && ['pet','pp','lids'].includes(code) && (Boolean(closure) || code==='lids')
   const showMachine=['pet','pp','lids'].includes(code) && closure==='Sealing film'
   const clean=value=>value.trim().replace(/[\r\n]+/g,' ')
   const detail=(label,value)=>clean(value) ? label+': '+clean(value) : ''
@@ -106,23 +117,24 @@ function QuoteForm({preset}) {
     showMachine && detail('Sealing machine brand / model',briefFields.machine)
   ].filter(Boolean).join('\n')
   const directOnly=import.meta.env.VITE_QUOTE_BACKEND === 'direct'
-  const needsDescription=!model && !item && !closureLine && !briefLines && !directOnly
-  const subject=kind+' • '+(model?.name||item||lines[code])
-  const message=[model?.details||item||lines[code],via,packing,closureLine,printLine,briefLines,values.message.trim(), 'Source: '+preset.from].filter(Boolean).join('\n')
+  const needsDescription=!mix && !model && !item && !closureLine && !briefLines && !directOnly
+  const subject=kind+' • '+(mix ? '98 mm PET cups by size' : model?.name||item||lines[code])
+  const quantity=order?.valid ? String(order.total) : values.quantity
+  const message=[mixText||model?.details||item||lines[code],via,packing,closureLine,printLine,briefLines,values.message.trim(), 'Source: '+preset.from].filter(Boolean).join('\n')
   const overLimit=message.length>1500
-  const draft=['Hello Claropack,',subject,model?.details,via,packing,closureLine,printLine,briefLines,values.message.trim(),values.quantity && 'Quantity: '+values.quantity,values.country && 'Destination: '+values.country,values.name,values.company,values.email,'Source: '+preset.from].filter(Boolean).join('\n')
+  const draft=['Hello Claropack,',subject,mixText||model?.details,via,packing,closureLine,printLine,briefLines,values.message.trim(),quantity && 'Quantity: '+quantity,values.country && 'Destination: '+values.country,values.name,values.company,values.email,'Source: '+preset.from].filter(Boolean).join('\n')
   const mail='mailto:'+address+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(draft)
   const wa=chat+'?text='+encodeURIComponent(draft)
   async function submit(e){
     e.preventDefault()
     if (busy.current || directOnly || status==='sent') return
-    if (overLimit) return
+    if (overLimit || incomplete) return
     if (!values.name.trim() || (needsDescription && !values.message.trim())) {setStatus('missing'); return}
     busy.current=true
     setStatus('sending')
     try {
-      const payload={...values, name:values.name.trim(), email:values.email.trim(), message,
-        inquiry_type:kind, category:lines[code], model:model?.name || '', source:preset.from,
+      const payload={...values,quantity, name:values.name.trim(), email:values.email.trim(), message,
+        inquiry_type:kind, category:lines[code], model:order?.valid ? order.lines.map(v=>v.row[0]).join(', ') : model?.name || '', source:preset.from,
         website:e.currentTarget.elements.website.value}
       const signature=JSON.stringify(payload)
       if (lastRequest.current?.signature!==signature) {
@@ -158,8 +170,8 @@ function QuoteForm({preset}) {
           <p>Tell us what you’re packing, how many you need and where to ship. We’ll check the model, printing options and lead time.</p>
           <div className="quote-direct">
             <strong>Speak with sales</strong>
-            <a className="sales-address" href={'mailto:'+address}>{address}</a>
-            <a href={chat} target="_blank" rel="noreferrer">WhatsApp · +86 181 0251 1685</a>
+            <a className="sales-address" href={incomplete?'mailto:'+address:mail} onClick={()=>track('quote_email_open')}>{address}</a>
+            <a href={incomplete?chat:wa} onClick={()=>track('quote_whatsapp_open')} target="_blank" rel="noreferrer">WhatsApp · +86 181 0251 1685</a>
           </div>
           <p className="quote-hint">Need help choosing? Include a photo of your cup rim, lid or current packaging in your email or chat.</p>
         </div>
@@ -172,8 +184,18 @@ function QuoteForm({preset}) {
           {item && <div className="quote-choice"><strong>{item}</strong></div>}
           <input type="text" hidden name="website" aria-hidden="true" tabIndex={-1} autoComplete="off"/>
           <fieldset disabled={status==='sending'}>
+          {mix && <div className="mix-quote">
+            <strong>98 mm PET cups</strong>
+            <ul>{order.lines.map(v=><li key={v.oz}>{v.row[0]} · {v.plan?format(v.quantity):'Check quantity'} · {v.lid}</li>)}</ul>
+            <MixTotal plan={order}/>
+            <details open={incomplete || undefined}>
+              <summary>Edit sizes, quantities and lids</summary>
+              <MixFields compact mix={mix} setMix={v=>{setMix(v);setNote('')}}/>
+            </details>
+            <button type="button" onClick={()=>{setMix(null);setNote('')}}>Remove cup list</button>
+          </div>}
           <div className="form-row">
-            <label className="form-field">Product line<select name="category" value={code} onChange={e=>{setCode(e.target.value);setClosure('');setModel(null);setBriefFields(v=>({...v,rim:'',machine:''}));setNote('')}}>
+            <label className="form-field">Product line<select name="category" value={code} onChange={e=>{setCode(e.target.value);setMix(null);setClosure('');setModel(null);setBriefFields(v=>({...v,rim:'',machine:''}));setNote('')}}>
               {Object.entries(lines).map(([k,n])=><option key={k} value={k}>{n}</option>)}</select></label>
             <label className="form-field">I need<select name="inquiry_type" value={kind} onChange={e=>setKind(e.target.value)}>{types.map(t=><option key={t}>{t}</option>)}</select></label>
           </div>
@@ -189,7 +211,7 @@ function QuoteForm({preset}) {
               {Object.entries(artworkStates).map(([key,label])=><option key={key} value={key}>{label}</option>)}
             </select></label>
           </fieldset>}
-          {['pet','pp','lids'].includes(code) && <label className="form-field">Lid or sealing film (optional)
+          {!mix && ['pet','pp','lids'].includes(code) && <label className="form-field">Lid or sealing film (optional)
             <select name="closure" value={closure} onChange={e=>{setClosure(e.target.value);setBriefFields(v=>({...v,machine:''}));setNote('')}}>
               <option value="">Select if needed</option>
               {(code==='lids'?allLids:closureChoices).map(c=><option key={c}>{c}</option>)}
@@ -203,7 +225,7 @@ function QuoteForm({preset}) {
           <label className="form-field">What should we quote?{needsDescription ? ' *' : ''}
             <textarea name="message" rows="3" maxLength="1000" required={needsDescription} value={values.message} onChange={change} placeholder={code==='food'?'Food type, portion size, closure and other items…':'Size, lid or film, logo printing and any other packaging…'}/></label>
           <div className="form-row">
-            <label className="form-field">Order quantity<input name="quantity" maxLength="60" placeholder="e.g. 20,000 pcs" value={values.quantity} onChange={change}/></label>
+            {!mix && <label className="form-field">Order quantity<input name="quantity" maxLength="60" placeholder="e.g. 20,000 pcs" value={values.quantity} onChange={change}/></label>}
             <label className="form-field">Ship to<input name="country" autoComplete="country-name" maxLength="90" placeholder="Country or port" value={values.country} onChange={change}/></label>
           </div>
           {packing && <p className="packing-note" role="status">{packing}</p>}
@@ -213,19 +235,19 @@ function QuoteForm({preset}) {
           </div>
           <label className="form-field">Company (optional)<input name="company" autoComplete="organization" maxLength="120" value={values.company} onChange={change}/></label>
           {overLimit && <p role="alert">Please shorten your message by {message.length-1500} characters to send the form, or use the email draft below.</p>}
-          <button type="submit" disabled={overLimit} className="btn btn-primary quote-send">{status==='sending' ? 'Sending…' : status==='failed'?'Try again':'Send inquiry'}</button></>}
+          <button type="submit" disabled={overLimit || !!incomplete} className="btn btn-primary quote-send">{status==='sending' ? 'Sending…' : status==='failed'?'Try again':'Send inquiry'}</button></>}
           </fieldset>
           {status==='invalid' && <p role="alert">Please check the email address and your request details, or send the draft below.</p>}
           {status==='missing' && <p role="alert">Please enter your name and a product or project description.</p>}
           {status==='failed' && <p role="alert">We couldn’t confirm delivery. Your details are still here. Please send your request by email or WhatsApp below.</p>}
-          <div className="quote-alternatives">
+          {!incomplete && <div className="quote-alternatives">
             <p>{directOnly ? 'Choose how to send your request.' : 'Prefer email or WhatsApp?'} Review your draft and press Send in your app.</p>
             <div><a className={'btn '+(directOnly?'btn-primary':'btn-outline')} href={mail} onClick={()=>track('quote_email_open')}>Open email draft</a>
               <a className="btn quote-whatsapp" href={wa} onClick={()=>track('quote_whatsapp_open')} rel="noreferrer" target="_blank">Open WhatsApp</a></div>
             <button type="button" onClick={copy}>Copy request</button>
             <span role="status">{note}</span>
             {note.startsWith('Select') && <textarea readOnly rows="6" aria-label="Your request" onFocus={e=>e.target.select()} value={draft}/>}
-          </div>
+          </div>}
         </form>}
       </div>
     </div>

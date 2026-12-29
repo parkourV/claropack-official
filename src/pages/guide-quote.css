@@ -11,6 +11,13 @@
   background: #f0f9ff;
 }
 
+.guide-context-link {
+  color: #334155;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  margin: 0 0 20px;
+}
+
 .guide-samples__copy {
   flex: 1 1 240px;
   color: #0c4a6e;

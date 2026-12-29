@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { Routes, Route, NavLink, Link } from 'react-router-dom'
 import { Menu, MessageCircle } from 'lucide-react'
 import { PrintedCups, BobaCups } from './pages/Buying.jsx'
+import CupMix from './pages/CupMix.jsx'
 import FoodPackaging from './pages/FoodPackaging.jsx'
 import Home from './pages/Home.jsx'
 import Products from './pages/Products.jsx'
@@ -144,6 +145,7 @@ export default function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/custom-printed-cups" element={<PrintedCups />} />
+            <Route path="/clear-plastic-cups-with-lids" element={<CupMix />} />
             <Route path="/bubble-tea-cups" element={<BobaCups />} />
             <Route path="/food-packaging" element={<FoodPackaging />} />
             <Route path="/products" element={<Products />} />

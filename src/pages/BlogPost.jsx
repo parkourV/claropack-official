@@ -13,6 +13,14 @@ import './guide-quote.css'
 import './buyer-guides.css'
 
 const plannerGuides = new Set(['bubble-tea-cup-sizes-guide','pet-vs-pp-cups','pet-cup-capacity-carton-planning-guide','us-standard-98mm-pet-cups-guide','cup-moq-small-order-guide'])
+const clearCupLinks = {
+  'us-standard-98mm-pet-cups-guide': ['For a multi-size menu, ', 'request a 98 mm PET cup and lid quote', ' with separate target quantities for 12, 16 and 20 US fl oz.'],
+  'coffee-cup-sizes-guide': ['For iced coffee, ', 'plan a 98 mm PET cup and lid quote', ' around your 12, 16 and 20 US fl oz menu sizes.'],
+  'plastic-cup-oz-to-ml-chart': ['After converting your sizes, ', 'request a clear cup and lid quote', ' with a target quantity for each 12, 16 or 20 US fl oz serving.'],
+  'cup-lid-compatibility-guide': ['To compare closures across a 98 mm PET menu, ', 'request a cup and lid quote', ' and ask for fit confirmation on each selected model.'],
+  'pet-cup-capacity-carton-planning-guide': ['For a 12, 16 and 20 US fl oz menu, ', 'request a multi-size PET cup and lid quote', ' to review carton counts for your target quantities.'],
+  'starbucks-vs-dunkin-iced-cup-sizes': ['For your own iced coffee menu, ', 'request a 98 mm PET cup and lid quote', ' with separate quantities for the 12, 16 and 20 US fl oz sizes you plan to use.'],
+}
 const sampleOptions = {
   '82mm-square-pp-cup-size-chart': [{label:'520 mL square',model:'82-520 Square PP'},{label:'700 mL square',model:'82-700 Square PP'}],
   '92mm-square-injection-pp-cups-selection-guide': [{label:'500 mL square',model:'92-500 Square PP'},{label:'760 mL square',model:'92-760 Square PP'},{label:'960 mL square',model:'92-960 Square PP'}],
@@ -91,6 +99,8 @@ export default function BlogPost() {
   const scene = sceneNotes[slug]
   const showSamplesWithTable = chart || sampleOptions[slug] || slug === 'plastic-cup-oz-to-ml-chart'
   const firstTable = post?.content.findIndex(block => block.table) ?? -1
+  const firstBody = post?.content.findIndex(block => block.body) ?? -1
+  const clearCupLink = clearCupLinks[slug]
   const category = inquiryCategory(slug)
   const modified = post?.dateModified || post?.date
 
@@ -204,6 +214,7 @@ export default function BlogPost() {
               <div key={i} style={{ marginBottom: 40 }}>
                 {block.h2 && <h2 style={{ fontSize: '1.75rem', marginBottom: 20 }}>{block.h2}</h2>}
                 {block.body && <p style={{ fontSize: '1.1rem', lineHeight: 1.8, color: '#334155', marginBottom: 20 }}>{block.body}</p>}
+                {i === firstBody && clearCupLink && <p className="guide-context-link">{clearCupLink[0]}<Link className="text-link" to="/clear-plastic-cups-with-lids/" state={{guide:slug}}>{clearCupLink[1]}</Link>{clearCupLink[2]}</p>}
                 
                 {block.table && (
                   <div className="spec-table-wrap" style={{ marginTop: 30, marginBottom: 30 }}>

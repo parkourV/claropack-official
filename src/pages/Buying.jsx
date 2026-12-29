@@ -46,7 +46,7 @@ function inquiry(from, intent, options = {}) {
   return `/contact/?${params}`
 }
 
-function BuyingHero({ name, title, children, actions, image, imageAlt, caption }) {
+export function BuyingHero({ name, title, children, actions, image, imageAlt, caption }) {
   return (
     <section className="page-hero buying-hero" aria-labelledby="buying-title">
       <div className="container">

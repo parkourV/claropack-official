@@ -43,6 +43,7 @@ export default function Products() {
         <h2>Explore product categories</h2>
         <nav className="catalog-category-links" aria-label="Product categories">
           {lines.map(([name, key]) => <Link key={key} to={`/products/${key}/`}>{name}</Link>)}
+          <Link to="/clear-plastic-cups-with-lids/">Clear cups with lids</Link>
           <Link to="/bubble-tea-cups/">Bubble tea cups</Link>
           <Link to="/custom-printed-cups/">Custom printed cups</Link>
           <Link to="/food-packaging/">Food packaging</Link>
