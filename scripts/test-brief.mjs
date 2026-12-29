@@ -204,6 +204,16 @@ try {
       assert.match(printed.message,/Design 1 = 1,000, Design 2 = 4,000/)
       assert.match(printed.message,/One-color logo/)
     }
+    for (const [slug,closure] of [['strawless-sipper-lids-guide','Strawless lid'],['cup-sealing-film-machine-guide','Sealing film']]) {
+      await page.goto(origin+'/blog/'+slug+'/')
+      await page.click('.guide-samples__links a')
+      await page.waitForSelector('form.inquiry-form')
+      assert.equal(new URL(page.url()).searchParams.get('from'), slug)
+      await page.waitForSelector('[name=closure]',{timeout:5000})
+      assert.equal(await page.$eval('[name=closure]', field=>field.value), closure)
+      assert((await draft()).includes('Closure: '+closure))
+      assert.equal(await exists('[name=machine]'), closure==='Sealing film')
+    }
     await start('bubble-tea-cup-sizes-guide')
     await page.select('#boba-lid','Sealing film')
     await page.click('.buying-model-group:nth-child(2) .boba-actions a:first-child')
