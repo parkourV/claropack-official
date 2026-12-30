@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { useSEO, useJsonLd } from '../seo.jsx'
 import { fallbackImages, imageAltFor } from '../data/verifiedImages.js'
 import ModelSummary from './ModelSummary.jsx'
-import { categories, lidClosure } from '../data/categories.jsx'
+import { categories, catalogInquiry } from '../data/categories.jsx'
 import { CupPlanner } from './CupPlanner.jsx'
 import { reviewRim } from '../data/cartons.js'
 import './catalog.css'
@@ -20,9 +20,7 @@ export default function Products() {
   const [label, slug, category] = lines[active]
   const data = categories[slug]
   const isCup = category === 'pet' || category === 'pp'
-  const inquiry = model => '/contact/?' + new URLSearchParams({
-    ...(category === 'lids' && model ? { category: 'lids', closure: lidClosure(model) } : isCup && model ? { model } : { category }), from: 'products',
-  }).toString()
+  const inquiry = model => catalogInquiry(category, 'products', model)
   useJsonLd({'@context':'https://schema.org','@type':'CollectionPage',name:'Plastic cups, lids and food packaging',url:'https://claropack.com/products/'})
   useSEO({
     image: fallbackImages.pet, imageAlt: imageAltFor(fallbackImages.pet),
@@ -70,8 +68,8 @@ export default function Products() {
         <h2>{label} specification table</h2>
         <div className="spec-table-wrap catalog-table">
           <table className="spec-table">
-            <thead><tr>{data.specs.head.filter(h => h !== 'Img').map(h => <th key={h} scope="col">{h}</th>)}{category === 'lids' && <th scope="col">Quote</th>}</tr></thead>
-            <tbody>{data.specs.rows.map(row => <tr key={row[0]}>{row.filter((_, i) => data.specs.head[i] !== 'Img').map((cell, i) => <td key={i}>{cell}</td>)}{category === 'lids' && <td><Link className="text-link" to={inquiry(row[0])}>Request Quote</Link></td>}</tr>)}</tbody>
+            <thead><tr>{data.specs.head.filter(h => h !== 'Img').map(h => <th key={h} scope="col">{h}</th>)}{!isCup && <th scope="col">Quote</th>}</tr></thead>
+            <tbody>{data.specs.rows.map(row => <tr key={row[0]}>{row.filter((_, i) => data.specs.head[i] !== 'Img').map((cell, i) => <td key={i}>{cell}</td>)}{!isCup && <td><Link className="text-link" to={inquiry(row[0])}>Request Quote</Link></td>}</tr>)}</tbody>
           </table>
         </div>
       </div>

@@ -1,7 +1,7 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { ArrowDown, ArrowRight } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
-import { categories } from '../data/categories.jsx'
+import { categories, printCandidate } from '../data/categories.jsx'
 import { blogCovers, fallbackImages } from '../data/verifiedImages.js'
 import { useJsonLd, useSEO } from '../seo.jsx'
 import {catalogLink,modelView} from '../data/modelViews.js'
@@ -129,15 +129,20 @@ function SizePhoto({row}){
     {modelView(row[0]) ? <span className="sku-inset"><DetailWindow name={row[0]} alt={row[0]+' size chart, '+row[3]}/></span> : <Dimensions row={row}/>}
   </Link>
 }
-const printChoices=[petCatalog,ppCatalog].map(catalog=>categories[catalog].specs.rows.filter(row=>!row[0].includes('Bucket') && /^\d/.test(row[2])))
+const printChoices=[petCatalog,ppCatalog].map(catalog=>categories[catalog].specs.rows.filter(printCandidate))
 
 export function PrintedCups() {
-  const guide=useLocation().state?.guide
+  const {state,search}=useLocation()
+  const guide=state?.guide
   const [runs,setRuns]=useState([''])
   const batch=printPlan(runs)
   const blocked=!batch.valid && !batch.empty
   const [print, setPrint] = useState('unsure')
   const [model, setModel] = useState('')
+  useEffect(()=>{
+    const requested=new URLSearchParams(search).get('model')
+    setModel(printChoices.flat().find(row=>row[0]===requested)?.[0] || '')
+  },[search])
   const title = 'Wholesale Custom Printed Plastic Cups with Logo | Claropack'
   const description = 'Compare branded plastic cups for iced coffee and boba. Select a PET or PP model, specify quantities per design and request a wholesale quote and print proof.'
   const imageAlt = 'Clear plastic cups with example color artwork'

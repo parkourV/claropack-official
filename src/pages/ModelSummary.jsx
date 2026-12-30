@@ -1,5 +1,7 @@
 import React from 'react'
 
+import { Link } from 'react-router-dom'
+import { printCandidate } from '../data/categories.jsx'
 import ModelView from './ModelView.jsx'
 
 export default function ModelSummary({row, headings, isCup, source}) {
@@ -19,5 +21,7 @@ export default function ModelSummary({row, headings, isCup, source}) {
     <dl className="model-details">
       {(isCup ? rest : entries).map(([heading,value])=><div key={heading}><dt>{heading}</dt><dd>{value}</dd></div>)}
     </dl>
+    {isCup && printCandidate(row) && <Link className="text-link" aria-label={'Check logo printing for '+name}
+      to={'/custom-printed-cups/?'+new URLSearchParams({model:name})+'#print-brief'}>Check logo printing →</Link>}
   </div>
 }

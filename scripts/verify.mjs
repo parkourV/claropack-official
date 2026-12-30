@@ -48,7 +48,7 @@ try{
      if(u==='/products/pet-cold-cups/'){
        await page.select('.catalog-filters select','95 mm')
        assert.equal(await page.$$eval('.catalog-table tbody tr',rows=>rows.length),6)
-       await page.click('main a[href*="95-500"]')
+       await page.click('main a[href^="/contact/"][href*="95-500"]')
        await page.waitForSelector('.quote-choice',{timeout:3500})
        assert.match(await page.$eval('.quote-choice',e=>e.innerText),/95-500 PET/)
      }
@@ -148,8 +148,9 @@ try{
      assert.ok(requests.at(-1).includes('95-500 U PP'))
    }
    await visit('/contact/?category=food&item=bowls&from=food-packaging')
-   await page.waitForFunction(()=>document.querySelector('.quote-choice')?.textContent.includes('Paper bowls'),{timeout:3000})
+   await page.waitForFunction(()=>document.querySelector('[name=packagingType]')?.selectedOptions[0].textContent==='Paper bowls',{timeout:3000})
    await visit('/contact/?model=unknown&from=Unknown')
+   assert.equal(await page.$('[name=packagingType]'),null)
    assert.equal(await page.$('.quote-choice'),null)
    console.log('Passed',width,'px')
  }

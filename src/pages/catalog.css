@@ -95,3 +95,6 @@
 }
 
 .iced-coffee-card .btn-primary {align-self:stretch;justify-content:center;min-height:44px}
+
+.paper-guide { background:#f0f9ff; border-radius:12px; padding:20px; margin-bottom:24px; }
+.paper-guide p { margin:10px 0 0; max-width:86ch; line-height:1.65; }

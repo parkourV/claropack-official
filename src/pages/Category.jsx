@@ -7,7 +7,7 @@ import ModelSummary from './ModelSummary.jsx'
 import IcedCoffee from './IcedCoffee.jsx'
 import { Link, useParams, useLocation, Navigate } from 'react-router-dom'
 import { useSEO, useJsonLd } from '../seo.jsx'
-import { categories, lidClosure } from '../data/categories.jsx'
+import { categories, catalogInquiry } from '../data/categories.jsx'
 import { fallbackImages, imageAltFor, getImage } from '../data/verifiedImages.js'
 
 export default function Category() {
@@ -69,9 +69,7 @@ export default function Category() {
 
   const isCup = slug === 'pet-cold-cups' || slug === 'injection-pp-cups'
   const category = slug === 'lids-sealing-films' ? 'lids' : slug === 'paper-pla-cups' ? 'paper' : slug === 'pet-cold-cups' ? 'pet' : 'pp'
-  const inquiry = (model) => '/contact/?' + new URLSearchParams({
-    ...(slug === 'lids-sealing-films' && model ? { category: 'lids', closure: lidClosure(model) } : isCup && model ? { model } : { category }), from: slug,
-  }).toString()
+  const inquiry = model => catalogInquiry(category, slug, model)
   const rows = cat?.specs.rows ?? []
   const caliberIdx = cat?.specs.head.indexOf('Caliber') ?? -1
   const capacityIdx = cat?.specs.head.indexOf('Capacity') ?? -1
@@ -144,6 +142,12 @@ export default function Category() {
           {slug==='pet-cold-cups' && <p style={{marginBottom:12}}><Link className="text-link" to="/blog/90mm-pet-cup-size-chart-260ml-600ml/">90 mm PET cup size chart · 260–600 mL, heights and cartons</Link></p>}
           {['pet-cold-cups','paper-pla-cups'].includes(slug) && <p style={{marginBottom:12}}><Link className="text-link" to="/blog/pet-vs-pla-cold-cups/">Compare clear PET and PLA cold cups</Link></p>}
           {isCup && <p style={{marginBottom:20}}><Link className="text-link" to="/bubble-tea-cups/">Compare 95 mm bubble tea cups</Link> · <Link className="text-link" to="/custom-printed-cups/">Plan a logo print run</Link> · <Link className="text-link" to="/products/#carton-planner">Calculate cartons</Link></p>}
+          {category==='paper' && <aside className="paper-guide">
+            <h3>Which cup should I request for my menu?</h3>
+            <p><strong>Hot coffee or tea.</strong> Start with a <Link className="text-link" to={inquiry('Paper cup')}>paper cup quote</Link>. Include the fill temperature, serving volume and how long customers typically hold the drink. Compare <Link className="text-link" to="/blog/paper-cup-wall-types-guide/">wall types and sleeve options</Link> before selecting a sample.</p>
+            <p><strong>Cold drinks with ice.</strong> For a clear cup, request a <Link className="text-link" to={inquiry('PLA cold cup')+'&intent=sample'}>PLA cold cup sample</Link> with the intended lid. Specify the finished volume including ice and the delivery time. <Link className="text-link" to="/blog/pet-vs-pla-cold-cups/">Compare PET and PLA cold cups</Link> for the same serving size.</p>
+            <p>A paper cup with a PLA lining has a paper body. If you need a clear PLA cup, specify the body material as well as the lid.</p>
+          </aside>}
           {slug==='pet-cold-cups' && (!caliber || caliber==='98 mm') && (!capacity || capacity==='500 ml') &&
             <aside id="98mm" style={{padding:20,background:'#f0f9ff',borderRadius:12,marginBottom:20}}>
               <h3>98 mm PET cups with a listed capacity of 500 ml</h3>

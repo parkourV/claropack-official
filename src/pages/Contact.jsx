@@ -16,7 +16,20 @@ const address = 'jackygary6666@gmail.com'
 const chat = 'https://wa.me/8618102511685'
 const types = ['Bulk Order', 'Sample Request', 'Customization / OEM']
 const lines = {pet:'PET Cold Cups',pp:'Injection PP Cups',lids:'Lids & Sealing Films',paper:'Paper & PLA Cups',food:'Food Packaging',mixed:'Multiple / One-stop sourcing'}
-const foods = {takeout:'Takeout containers', bowls:'Paper bowls', deli:'Salad and deli packaging', portion:'Sauce and portion cups', bakery:'Bakery packaging', bags:'Drink carrier bags'}
+const packaging = {
+  food: {
+    takeout: ['Takeout containers', 'Food and portion size', 'Rice and curry, 750 ml', 'Compartments and delivery time', 'Two sections, 30 minutes'],
+    bowls: ['Paper bowls', 'Fill volume and temperature', '500 ml, hot soup', 'Lining and lid needs', 'Compare linings, vented lid'],
+    deli: ['Salad and deli packaging', 'Food and portion size', 'Chilled salad, 12 oz', 'Display and closure needs', 'Clear lid, stackable'],
+    portion: ['Sauce and portion cups', 'Sauce and fill volume', 'Chili oil, 2 oz', 'Closure and transport', 'Snap lid, delivery bag'],
+    bakery: ['Bakery packaging', 'Baked item and dimensions', 'Cake, 18 cm wide × 9 cm high', 'Protection needs', 'Extra clearance for icing'],
+    bags: ['Drink carrier bags', 'Cups per bag and cup size', 'Two 16 oz cups', 'Cup rim and base diameters', '98 mm rim, 62 mm base']
+  },
+  paper: {
+    'Paper cup': ['Paper cup', 'Drink size and temperature', '12 oz, hot coffee', 'Wall, lining and lid needs', 'Double wall, sip lid'],
+    'PLA cold cup': ['PLA cold cup', 'Drink size including ice', '16 oz, iced tea', 'Lid and documentation needs', 'Flat lid, material declaration']
+  }
+}
 const prints = {'one-color':'One-color logo','full-color':'Full-color design',unsure:'Help me choose'}
 const allLids=[...closureChoices,'Panda lid','Single-hole lid','Phone-holder lid']
 const artworkStates = {'ready':'Vector artwork ready','other':'Artwork available in another format','in-progress':'Artwork in progress','help':'Need design help'}
@@ -31,8 +44,11 @@ for (const [slug, code] of [['pet-cold-cups','pet'],['injection-pp-cups','pp']])
 function defaults(search) {
   const params = new URLSearchParams(search)
   const model = models.get(params.get('model'))
-  const item = Object.hasOwn(foods,params.get('item')) ? foods[params.get('item')] : ''
+  const food = params.get('item')
+  const item = Object.hasOwn(packaging.food,food) ? food : ''
   const code = model?.code || (item ? 'food' : Object.hasOwn(lines,params.get('category')) ? params.get('category') : 'mixed')
+  const series = params.get('series')
+  const packType = code==='food' ? item : code==='paper' && Object.hasOwn(packaging.paper,series) ? series : ''
   const from = sources.has(params.get('from')) ? params.get('from') : 'contact'
   const kind = types[params.get('intent')==='sample' ? 1 : params.get('intent')==='print' ? 2 : 0]
   const print = Object.hasOwn(prints,params.get('print')) ? params.get('print') : 'unsure'
@@ -45,7 +61,7 @@ function defaults(search) {
   let brief=''
   if (['plastic-cup-oz-to-ml-chart','pet-cold-cups',mixSource].includes(from) && model && /^\d{1,2}([.]\d{1,2})?$/.test(oz) && Number(oz)>0 && /^\d{1,3}$/.test(space)) {
     brief='Please check a '+Number(oz)+' US fl oz finished drink with '+Number(space)+' mL of space for the closure.'
-  } else if (from==='pe-vs-pla-lined-paper-bowls' && item) {
+  } else if (from==='pe-vs-pla-lined-paper-bowls' && packType==='bowls') {
     brief='Please compare PE and PLA lined paper bowls with matching lids.'
   } else if (from==='74mm-pet-dessert-cups-sourcing-guide') {
     brief='Please confirm availability and the current drawing for 74-7401 or a similar 3 oz cup.'
@@ -61,7 +77,7 @@ function defaults(search) {
   if(from===mixSource && !model && code==='pet' && kind===types[1]) brief='Please recommend a 98 mm PET cup and lid sample set for a 12, 16 and 20 oz menu.'
   const runs=from==='custom-printed-cups' && kind===types[2] ? readPrintRuns(params.get('runs')) : null
   if(from==='custom-printed-cups' && !model && kind===types[2]) brief='Please suggest a printable cup and quote setup, proof and production separately.'
-  return {model,code,item,from,kind,print,planner,brief,closure,referredBy,runs,measured,quantity:qty ? String(qty) : ''}
+  return {model,code,packType,from,kind,print,planner,brief,closure,referredBy,runs,measured,quantity:qty ? String(qty) : ''}
 }
 
 export default function Contact() {
@@ -105,7 +121,17 @@ function QuoteForm({preset}) {
     setValues(v=>({...v,[e.target.name]:e.target.value}))
     setNote('')
   }
-  const item=code==='food' && preset.item
+  const [packType,setPackType]=useState(preset.packType || '')
+  const [specs,setSpecs]=useState(['',''])
+  const options=packaging[code]
+  const selected=options?.[packType]
+  const item=selected?.[0]
+  function choosePackType(next) {
+    setPackType(next)
+    setSpecs(['',''])
+    setValues(v=>v.message===preset.brief ? {...v,message:''} : v)
+    setNote('')
+  }
   const plan=model && cartonPlan(values.quantity,model.pack)
   const packing=batch ? batch.packing : plan ? 'Full-carton estimate: '+plan.cartons.toLocaleString('en-US')+' × '+model.pack+' ('+plan.extra.toLocaleString('en-US')+' extra). Confirm before ordering.' : ''
   const via=[preset.planner && model && 'Via cup carton calculator',preset.referredBy].filter(Boolean).join('\n')
@@ -116,6 +142,7 @@ function QuoteForm({preset}) {
   const clean=value=>value.trim().replace(/[\r\n]+/g,' ')
   const detail=(label,value)=>clean(value) ? label+': '+clean(value) : ''
   const briefLines=[
+    ...(selected ? specs.map((value,i)=>detail(selected[1+2*i],value)) : []),
     ...(kind===types[2] ? [
       batch?.valid ? 'Number of artworks: '+runs.length : detail('Number of artworks',briefFields.artworkCount),
       batch?.valid ? 'Quantity per design: '+batch.counts.map((qty,i)=>'Design '+(i+1)+' = '+qty.toLocaleString('en-US')).join(', ') : detail('Quantity per design',briefFields.perDesign),
@@ -189,7 +216,6 @@ function QuoteForm({preset}) {
         </div> :
         <form className="inquiry-form" method="post" data-component="b2b-form" onSubmit={submit}>
           {model && <div className="quote-choice">{modelView(model.name) && <span className="sku-inset"><DetailWindow name={model.name} alt={model.name+' reference'} /></span>}<div><strong>{model.name}</strong><p>{model.details.split(' · ').slice(1).join(' · ')}</p>{model.warning && <p className="rim-note">{model.warning}</p>}</div><button type="button" disabled={status==='sending'} onClick={()=>setModel(null)}>Remove</button></div>}
-          {item && <div className="quote-choice"><strong>{item}</strong></div>}
           <input type="text" hidden name="website" aria-hidden="true" tabIndex={-1} autoComplete="off"/>
           <fieldset disabled={status==='sending'}>
           {mix && <div className="mix-quote">
@@ -203,10 +229,25 @@ function QuoteForm({preset}) {
             <button type="button" onClick={()=>{setMix(null);setNote('')}}>Remove cup list</button>
           </div>}
           <div className="form-row">
-            <label className="form-field">Product line<select name="category" value={code} onChange={e=>{setCode(e.target.value);setMix(null);setRuns(null);setValues(v=>v.message===preset.brief?{...v,message:''}:v);setClosure('');setModel(null);setBriefFields(v=>({...v,rim:'',machine:''}));setNote('')}}>
+            <label className="form-field">Product line<select name="category" value={code} onChange={e=>{setCode(e.target.value);setMix(null);setRuns(null);choosePackType('');setClosure('');setModel(null);setBriefFields(v=>({...v,rim:'',machine:''}));setNote('')}}>
               {Object.entries(lines).map(([k,n])=><option key={k} value={k}>{n}</option>)}</select></label>
             <label className="form-field">I need<select name="inquiry_type" value={kind} onChange={e=>setKind(e.target.value)}>{types.map(t=><option key={t}>{t}</option>)}</select></label>
           </div>
+          {options && <fieldset className="quote-brief">
+            <legend>Packaging details (optional)</legend>
+            <label className="form-field">Packaging type
+              <select name="packagingType" value={packType} onChange={e=>choosePackType(e.target.value)}>
+                <option value="">Help me choose</option>
+                {Object.entries(options).map(([key,[label]])=><option key={key} value={key}>{label}</option>)}
+              </select>
+            </label>
+            {selected && <div className="form-row" key={packType}>
+              {specs.map((value,i)=><label className="form-field" key={i}>{selected[1+2*i]}
+                <input name={'spec'+i} placeholder={selected[2+2*i]} maxLength={80} value={value}
+                  onChange={e=>{setSpecs(specs.map((v,j)=>i===j ? e.target.value : v));setNote('')}}/>
+              </label>)}
+            </div>}
+          </fieldset>}
           {kind===types[2] && <label className="form-field">Printing preference<select value={print} name="print" onChange={e=>{setPrint(e.target.value);setNote('')}}>{Object.entries(prints).map(([key,label])=><option key={key} value={key}>{label}</option>)}</select></label>}
           {kind===types[2] && <fieldset className="quote-brief">
             <legend>Artwork details (optional)</legend>

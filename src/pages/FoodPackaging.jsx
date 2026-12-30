@@ -39,8 +39,8 @@ const scenes = [
   },
 ]
 
-function foodInquiry(item) {
-  return '/contact/?' + new URLSearchParams({ item, from: 'food-packaging', category: 'food' }).toString()
+function foodInquiry(item,guide) {
+  return '/contact/?' + new URLSearchParams({ category:'food', from:'food-packaging', item, ...(guide?{guide}:{}) }).toString()
 }
 
 function modelInquiry(model,guide,intent='sample') {
@@ -116,7 +116,7 @@ export default function FoodPackaging() {
                 <div className="food-scene-body">
                   <h3>{scene.title}</h3>
                   <p>{scene.detail}</p>
-                  <Link className="food-select" to={foodInquiry(scene.item)}>Ask about {scene.title.toLowerCase()} →</Link>
+                  <Link className="food-select" to={foodInquiry(scene.item,guide)}>Ask about {scene.title.toLowerCase()} →</Link>
                 </div>
               </article>
             ))}
@@ -183,7 +183,7 @@ export default function FoodPackaging() {
             {families.map(([item, name, description]) => (
               <div className="food-family" key={item}>
                 <h3>{name}</h3><p>{description}</p>
-                <Link to={'/contact/?' + new URLSearchParams({ category: 'food', from: 'food-packaging', item })}>Ask about {name.toLowerCase()} →</Link>
+                <Link to={foodInquiry(item,guide)}>Ask about {name.toLowerCase()} →</Link>
               </div>
             ))}
           </div>

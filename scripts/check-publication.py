@@ -89,6 +89,23 @@ for group in images:
         assert src.startswith(site+'/assets/') and (dist/src[len(site)+1:]).is_file(),src
         allowed.add(src[len(site):])
 modelset={v.text_content().strip() for p in ('pet-cold-cups','injection-pp-cups') for v in docs['/products/'+p+'/'].xpath('//div[@class="product-card"]//h3')}
+print_models=set(docs['/custom-printed-cups/'].xpath('//select[@id="print-model"]/optgroup/option/@value'))
+assert print_models and print_models <= modelset
+linked=set()
+for catalog in ('pet-cold-cups','injection-pp-cups'):
+    for card in docs['/products/'+catalog+'/'].xpath('//div[@class="product-card"]'):
+        name=card.xpath('.//h3')[0].text_content().strip()
+        urls_for_print=card.xpath('.//a[starts-with(@href,"/custom-printed-cups/?")]/@href')
+        assert len(urls_for_print)==int(name in print_models), name
+        for link in urls_for_print:
+            u=urlsplit(link)
+            assert parse_qs(u.query).get('model')==[name] and u.fragment=='print-brief', link
+            linked.add(name)
+assert linked==print_models
+for card in docs['/products/paper-pla-cups/'].xpath('//div[@class="product-card"]'):
+    name=card.xpath('.//h3')[0].text_content().strip()
+    url=card.xpath('.//a[starts-with(@href,"/contact/?")]/@href')[0]
+    assert parse_qs(urlsplit(url).query).get('series')==[name], name
 metrics=[]; represented=set()
 for path,p in docs.items():
     local=0
@@ -132,6 +149,6 @@ for slug in ('cup-lid-compatibility-guide','cup-lid-weight-caliber-guide','cup-c
 for img in docs[latest].xpath('//article//img/@src'):
     assert img in allowed and retry(lambda:read(img))==(dist/img.lstrip('/')).read_bytes(),img
 assert retry(lambda:read(asset))==(dist/asset.lstrip('/')).read_bytes()
-report=dict(environment='live' if live else 'local',checkedAt=time.strftime('%Y-%m-%d %H:%M:%S %z'),latest=site+latest,pages=len(docs),guides=len(guides),models=len(modelset),images=len(allowed),links=sum(r['links'] for r in metrics),feed=len(feed.findall('channel/item')))
+report=dict(environment='live' if live else 'local',checkedAt=time.strftime('%Y-%m-%d %H:%M:%S %z'),latest=site+latest,pages=len(docs),guides=len(guides),models=len(modelset),printModels=len(linked),images=len(allowed),links=sum(r['links'] for r in metrics),feed=len(feed.findall('channel/item')))
 print(report)
 (out/('publication-'+report['environment']+'.json')).write_text(json.dumps({**report,'details':metrics},ensure_ascii=False,indent=2),'utf8')
