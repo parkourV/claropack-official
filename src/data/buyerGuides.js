@@ -4,6 +4,16 @@ const collection = ['US EPA guidance on plastic recycling and composting', 'http
 const byline = { author:'Claropack', date:'2026-12-28' }
 export const mlPerOz = 29.57353
 export const closureChoices = ['Flat lid','Dome lid','Strawless lid','Sealing film','Help me match a closure']
+export const comparisonSets = {
+  'bubble-tea-cup-sizes-guide': {
+    code:'pet', models:['95-500 PET','95-700 PET'], label:'Compare 500 and 700 mL samples',
+    note:'Check usable fill for 16 and 22 US fl oz drinks with ice and pearls. Confirm closure fit for each cup.'
+  },
+  'pet-vs-pp-cups': {
+    code:'mixed', models:['95-500 PET','95-500 U PP'], label:'Compare PET and PP samples',
+    note:'Compare two 500 mL cups with 95 mm rims. Check dispenser clearance, base width and closure fit for each.'
+  }
+}
 const sizes = [8,10,12,14,16,18,20,22,24,30,32]
 export const buyerGuides = {
   'plastic-cup-oz-to-ml-chart': {

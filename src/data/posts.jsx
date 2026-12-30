@@ -16,7 +16,7 @@ export const posts = {
   ...dailyPosts,
   ...buyerGuides,
   'pet-vs-pp-cups': {
-    dateModified: '2026-12-29',
+    dateModified: '2026-12-30',
     title: 'PET Cup vs Regular Cup: PET vs PP Comparison Guide',
     description: 'PET is a type of plastic. Compare two 500 mL PET and PP cups with a 95 mm rim by height, base width and cartons per order before switching cups.',
     date: '2026-07-29',
@@ -31,13 +31,13 @@ export const posts = {
     content: [
       {
         type: 'text',
-        h2: 'What Is a PET Cup vs a Regular PP Cup?',
-        body: 'PET stands for polyethylene terephthalate. A clear PET cold cup is one kind of regular plastic cup. PP stands for polypropylene. Here we compare two Claropack models for the same listed volume so you can check what would change on your counter.'
+        h2: 'How can I tell whether my current cup is PET or PP?',
+        body: 'Start with the item code on the sleeve or carton. Ask the supplier for the material on the drawing for that code. PET means polyethylene terephthalate and PP means polypropylene. A photo of a clear cup alone cannot tell you which resin was used.'
       },
       {
         type: 'comparison',
         h2: 'PET vs PP: Key Differences at a Glance',
-        body: 'The 95-500 PET stands 126 mm tall. The 95-500 U PP stands 112 mm tall. Measure the clearance under your dispenser, then try a filled sample in your carrier.',
+        body: 'Switching from the 95-500 PET to the 95-500 U PP saves 14 mm in height but adds 10 mm across the base. If your carrier has a 65 mm opening, the 70 mm PP base is already wider than that opening. Test the taper of the 60 mm PET base before approving the carrier. These dimensions belong to these two models and can vary within each material.',
         table: {
           head: ['Catalog specification', '95-500 PET', '95-500 U PP'],
           rows: [
@@ -62,6 +62,7 @@ export const posts = {
       }
     ],
     faqs: [
+      { q: 'Does the PP order need twice the warehouse space?', a: 'For 10,000 cups, the two examples ship in 20 PP cartons or 10 PET cartons. Ask for the outside dimensions of each carton before comparing storage space or freight.' },
       { q: 'What is a PET cup?', a: 'A PET cup is a clear cup for cold beverages made from polyethylene terephthalate. Confirm the exact model specification and intended use before ordering.' },
       { q: 'Is a PET cup the same as a regular plastic cup?', a: 'A regular cup may itself be PET. Look for the resin name on the packaging or ask for the technical sheet before comparing alternatives.' },
       { q: 'Can I use the same lids for PET and PP cups?', a: 'Only if the caliber and rim profile match. Nominal diameter alone does not prove compatibility; confirm the selected cup and lid or sealing setup with a sample.' },
@@ -111,7 +112,7 @@ export const posts = {
     title: 'Bubble Tea Cup Sizes in mL and oz: 16 oz vs 22 oz Milk Tea',
     description: 'A 16 oz milk tea is about 473 mL and a 22 oz drink is about 651 mL. Compare boba sizes from 12 to 32 oz and see how much space to leave for ice and pearls.',
     date: '2026-07-31',
-    dateModified: '2026-12-29',
+    dateModified: '2026-12-30',
     author: 'Claropack Sourcing Advisor',
     excerpt: 'A 16 US fl oz milk tea holds about 473 mL. A 22 US fl oz serving holds about 651 mL, or 37.5% more. Shops use different names for regular and large, so check the volume on the menu.',
     quickFacts: [
@@ -138,6 +139,12 @@ export const posts = {
           ] } },
       { type: 'text', h2: 'Will a 500 mL or 700 mL cup fit the recipe?',
         body: 'If 16 oz is the total finished volume, a nominal 500 mL cup leaves about 27 mL on paper. For a 22 oz drink in a 700 mL cup, the difference is about 49 mL. If your menu ounces count only the liquid, pearls and ice still need space. Make one drink in each sample, fit the lid or film and mark the highest fill line that keeps the rim dry.' },
+      { type: 'comparison', h2: 'Will both milk tea sizes fit under the same dispenser?',
+        body: 'The 700 mL example is 31 mm taller. With 150 mm of vertical clearance, the 157 mm cup will exceed the gap by 7 mm. The 126 mm cup leaves 24 mm before allowing for handling. Measure the gap above the drip tray and test how the operator removes a full drink.',
+        table:{head:['Sample for a fill test','Listed size','Height','Base diameter'],rows:[
+          ['95-500 PET','500 mL','126 mm','60 mm'],
+          ['95-700 PET','700 mL','157 mm','64 mm']
+        ]}},
       { type: 'text', h2: 'How to Choose Between PET and U-Shape PP',
         body: 'For iced drinks where clarity matters, shortlist a PET cold cup. For a rounded U-shape format, consider the listed injection PP options. Confirm the intended beverage temperature in writing for the exact model. The 95 mm label alone does not establish lid, film or machine compatibility.' },
       { type: 'text', h2: 'Plan the Menu and Request Samples',
@@ -221,25 +228,27 @@ export const posts = {
   },
 
   'cup-sealing-film-machine-guide': {
-    title: 'Will My Cup Work With a Sealing Machine? PET vs PP Film',
-    description: 'Check a custom cup against your sealer insert and film roll. Compare 95 mm PET and PP cups and see what to send for a matched film sample.',
+    title: 'Cup Sealing Film for 95 mm PET and PP Cups: Will It Fit?',
+    description: 'A 95 mm cup rim tells you the cup size. Check roll width, seal layer and machine insert separately before ordering film for PET or PP bubble tea cups.',
     date: "2026-08-18",
-    dateModified: "2026-12-29",
+    dateModified: "2026-12-30",
     author: "Claropack Technical Team",
     excerpt: 'To check a custom cup for a sealing machine, match the rim to the machine insert and the film’s sealing layer to the cup material. Two cups with the same 95 mm rim can need different films.',
     quickFacts: [
       {"label": "Cup input", "value": "Exact model and material"},
       {"label": "Machine input", "value": "Make, model and tooling"},
-      {"label": "Film specification", "value": "Confirm with supplier"}
+      {"label": "Film specification", "value": "Roll width, seal layer and print repeat"}
     ],
     content: [
       {"type": "text", "h2": "What should I send for a cup and sealing film trial?", "body": "Send the cup code, rim drawing, sealer make and model, a photo of the cup holder and the current roll label. Include the roll width and, for printed film, the repeat length. Ask for a trial with the exact cup and film before approving the print run."},
       {"type": "comparison", "h2": "What to verify in a trial", "body": "Use the supplier guidance and machine instructions when planning the trial. Record the results for future orders.", "table": {"head": ["Item", "Example input", "Check"], "rows": [["Cup", "95-500 U PP", "Confirm rim drawing"], ["Alternative cup", "95-500 PET", "Confirm material and film separately"], ["Film", "Proposed roll specification", "Confirm width, repeat and material"], ["Machine", "Make and model", "Confirm tooling and settings"]]}},
+      {"type":"text","h2":"Does a 95 mm cup need 95 mm wide sealing film?","body":"You cannot determine roll width from the cup diameter. Measure the cup across its outer rim and the film from one side edge to the other. For a printed roll, measure the distance between matching registration marks along the feed direction. Record all three values separately and compare them with the machine and film specifications."},
       {"type": "text", "h2": "Run a representative service check", "body": "After the supplier confirms the setup, follow the machine instructions for a sample run. Inspect the seal around the full rim and check opening behavior with the intended drink. Record the settings and any failures so the supplier can review the results."},
       {"type": "text", "h2": "Confirm the order details", "body": "Ask about roll dimensions, artwork requirements, minimum quantity and carton configuration. Film thickness and printing availability require confirmation for the selected film. Keep an approved sample and specification with the purchase record."}
     ],
     faqs: [
       {"q": "Can PET and PP use the same film?", "a": "Only use a shared roll if the film supplier confirms both materials and both cup samples pass the sealing trial. A 95 mm rim alone cannot establish compatibility."},
+      {"q":"Can I seal custom printed boba cups?","a":"Ask for a production sample with your artwork and confirm where the print ends relative to the sealing surface. Have the supplier test the finished cup with the intended roll and machine insert before approving the order."},
       {"q": "What settings should I use?", "a": "Request recommended settings for the exact film, cup and machine combination."}
     ]
   },
@@ -539,7 +548,7 @@ export const posts = {
   },
 
   'strawless-sipper-lids-guide': {
-    dateModified: "2026-12-29",
+    dateModified: "2026-12-30",
     title: 'What Is a Strawless Lid? 90 mm Sip Lid vs Flat and Dome Lids',
     description: 'Compare a 90 mm PET sip lid with flat and dome lids for iced coffee, foam and toppings. Check the drinking opening, cup rim and sample fit.',
     date: '2026-09-01',
@@ -572,8 +581,8 @@ export const posts = {
       },
       {
         type: 'text',
-        h2: 'Match the Sipper Lid to a 90mm Cup',
-        body: 'The listed sip/strawless lid is a 90mm PET lid at 3.2 g. To adopt strawless service, align your cup program with the 90mm caliber for the drinks where you want to remove straws. Confirm the exact cup model and lid fit, since a lid must match the cup rim diameter precisely.'
+        h2: 'Can a 380 mL and a 500 mL cup share a strawless lid?',
+        body: 'The 90-380 PET and 90-500 PET cups both have a listed 90 mm rim, so they are candidates for a shared lid trial. Request the 3.2 g PET sip lid with each cup and check the rim profile and grip separately. Another 500 mL cup, the 95-500 PET, has a 95 mm rim and needs a different lid.'
       },
       {
         type: 'text',
@@ -582,6 +591,7 @@ export const posts = {
       }
     ],
     faqs: [
+      { q: 'Is a strawless lid spillproof?', a: 'An open sip hole gives liquid a path out when the cup tilts. Check the opening and rim separately. If the drink travels in a bag, ask about a closed delivery option and test it on the intended route.' },
       { q: 'What caliber is the listed sipper lid?', a: 'The listed sip/strawless lid is a 90mm PET lid weighing 3.2 g. Align the cup caliber to 90mm for strawless drinks and confirm the exact cup model fit.' },
       { q: 'Will a 90 mm strawless lid fit a 95 mm cup?', a: 'No. Ask for a lid designed for the 95 mm rim and confirm the exact profile with a sample.' },
       { q: 'Can I offer both straw and strawless options?', a: 'Yes. Many brands keep flat and dome lids for straw-based or topping-heavy drinks and add the 90mm sipper lid where it suits the drink. Match each lid to the exact cup rim.' }

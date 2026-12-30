@@ -346,6 +346,59 @@ try {
     await page.waitForSelector('[name=packagingType]')
     assert.equal(await exists('[name=spec0]'),false)
     console.log(width,'catalog print, paper, PLA and food packaging paths passed')
+    for (const [slug,second] of [['pet-vs-pp-cups','95-500 U PP'],['bubble-tea-cup-sizes-guide','95-700 PET']]){
+      const url=origin+'/blog/'+slug+'/'
+      await page.goto(url)
+      await page.click('#guide-samples .btn-primary')
+      await page.waitForSelector('.quote-choice')
+      assert((await draft()).includes('Sample Request'))
+      assert((await whatsapp()).includes('95-500 PET, '+second))
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+      await select('closure','Sealing film')
+      await fill('rollWidth','130')
+      await fill('filmLabel','Test film A')
+      await fill('quantity','12500')
+      assert.match(await draft(),/Film roll width \(mm\): 130/)
+      assert.match(await whatsapp(),/Test film A/)
+      assert.doesNotMatch(await draft(),/Full-carton estimate/)
+      if(await exists('[name=email]')){
+        const both=await submitLocal()
+        assert.equal(both.model,'95-500 PET, '+second)
+        assert.equal(both.source,slug)
+        assert.match(both.message,/Film label or material: Test film A/)
+      }
+      await page.goto(url)
+      await page.click('.cta-band a[href*="compare=both"]')
+      await page.waitForSelector('.quote-choice')
+      assert.match(await draft(),/Bulk Order/)
+      await page.click('.quote-choice button')
+      assert.doesNotMatch(await draft(),/95-500 PET/)
+    }
+    for (const [slug,model,closure] of [
+      ['strawless-sipper-lids-guide','90-500 PET','Strawless lid'],
+      ['cup-sealing-film-machine-guide','95-500 U PP','Sealing film']
+    ]){
+      await page.goto(origin+'/blog/'+slug+'/')
+      await page.click('.guide-samples__links a:last-child')
+      await page.waitForSelector('.quote-choice')
+      assert((await draft()).includes(model))
+      assert((await draft()).includes('Closure: '+closure))
+      if(closure==='Sealing film'){
+        await fill('rim','95')
+        await fill('rollWidth','130')
+        await fill('filmLabel','Trial roll')
+        assert.match(await draft(),/Measured cup rim \(mm\): 95/)
+        assert.match(await draft(),/Film roll width \(mm\): 130/)
+        await select('closure','Flat lid')
+        assert.doesNotMatch(await whatsapp(),/Trial roll|Film roll width/)
+        await select('closure','Sealing film')
+        assert.equal(await page.$eval('[name=rollWidth]',el=>el.value),'')
+      }
+    }
+    await visit('/contact/?from=pet-vs-pp-cups&compare=both&category=food')
+    await page.waitForSelector('[name=packagingType]')
+    assert.doesNotMatch(await draft(),/95-500 PET/)
+    console.log(width,'comparison sets, strawless samples and film trial passed')
     console.log(width,'print, boba, coffee and food paths passed')
   }
   console.log('Brief regression checks passed')

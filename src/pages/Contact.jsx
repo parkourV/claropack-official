@@ -2,7 +2,7 @@ import React, { useEffect, useState, useRef } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useSEO, useJsonLd } from '../seo.jsx'
 import { categories } from '../data/categories.jsx'
-import { closureChoices } from '../data/buyerGuides.js'
+import { closureChoices, comparisonSets } from '../data/buyerGuides.js'
 import {modelView} from '../data/modelViews.js'
 import {DetailWindow} from './ModelView.jsx'
 import { posts } from '../data/posts.jsx'
@@ -43,16 +43,21 @@ for (const [slug, code] of [['pet-cold-cups','pet'],['injection-pp-cups','pp']])
 }
 function defaults(search) {
   const params = new URLSearchParams(search)
-  const model = models.get(params.get('model'))
+  const from = sources.has(params.get('from')) ? params.get('from') : 'contact'
+  const pair = comparisonSets[from]
+  const wantsBoth = pair && params.get('compare')==='both' && !params.has('model') && params.get('category')===pair.code
+  const model = wantsBoth ? {
+    code:pair.code, name:pair.models.join(', '), pair:true,
+    details:pair.models.join(', ')+' · '+pair.note
+  } : models.get(params.get('model'))
   const food = params.get('item')
   const item = Object.hasOwn(packaging.food,food) ? food : ''
   const code = model?.code || (item ? 'food' : Object.hasOwn(lines,params.get('category')) ? params.get('category') : 'mixed')
   const series = params.get('series')
   const packType = code==='food' ? item : code==='paper' && Object.hasOwn(packaging.paper,series) ? series : ''
-  const from = sources.has(params.get('from')) ? params.get('from') : 'contact'
   const kind = types[params.get('intent')==='sample' ? 1 : params.get('intent')==='print' ? 2 : 0]
   const print = Object.hasOwn(prints,params.get('print')) ? params.get('print') : 'unsure'
-  const planner=Boolean(model && params.get('via')==='carton')
+  const planner=Boolean(model && !model.pair && params.get('via')==='carton')
   const lidBrief=code==='lids' && ['cup-lid-compatibility-guide','cup-caliber-standardization-guide','90mm-injection-lid-selection-guide','cup-lid-weight-caliber-guide'].includes(from)
   const rim=params.get('rim') || ''
   const measured=lidBrief && /^\d{1,3}(\.\d{1,2})?$/.test(rim) && Number(rim)>0 ? rim : ''
@@ -101,7 +106,7 @@ function QuoteForm({preset}) {
   const batch=kind===types[2] && runs ? printPlan(runs,model?.pack) : null
   const incomplete=Boolean((order && !order.valid) || (batch && !batch.empty && !batch.valid))
   const [print,setPrint]=useState(preset.print)
-  const [briefFields,setBriefFields]=useState({artworkCount:'',perDesign:'',artworkState:'',rim:preset.measured || '',machine:''})
+  const [briefFields,setBriefFields]=useState({artworkCount:'',perDesign:'',artworkState:'',rim:preset.measured || '',machine:'',rollWidth:'',filmLabel:''})
   const updateBrief=e=>{
     const {name,value}=e.target
     if (!started.current) { started.current=true; track('quote_start') }
@@ -132,13 +137,14 @@ function QuoteForm({preset}) {
     setValues(v=>v.message===preset.brief ? {...v,message:''} : v)
     setNote('')
   }
-  const plan=model && cartonPlan(values.quantity,model.pack)
+  const plan=model?.pack && cartonPlan(values.quantity,model.pack)
   const packing=batch ? batch.packing : plan ? 'Full-carton estimate: '+plan.cartons.toLocaleString('en-US')+' × '+model.pack+' ('+plan.extra.toLocaleString('en-US')+' extra). Confirm before ordering.' : ''
   const via=[preset.planner && model && 'Via cup carton calculator',preset.referredBy].filter(Boolean).join('\n')
   const [closure,setClosure]=useState(()=>preset.closure)
-  const closureLine=['pet','pp','lids'].includes(code) && closure ? 'Closure: '+closure : ''
-  const showRim=!mix && ['pet','pp','lids'].includes(code) && (Boolean(closure) || code==='lids')
-  const showMachine=['pet','pp','lids'].includes(code) && closure==='Sealing film'
+  const canSelectClosure=!mix && (model?.pair || ['pet','pp','lids'].includes(code))
+  const closureLine=canSelectClosure && closure ? 'Closure: '+closure : ''
+  const showRim=canSelectClosure && !model?.pair && (Boolean(closure) || code==='lids')
+  const showMachine=canSelectClosure && closure==='Sealing film'
   const clean=value=>value.trim().replace(/[\r\n]+/g,' ')
   const detail=(label,value)=>clean(value) ? label+': '+clean(value) : ''
   const briefLines=[
@@ -149,7 +155,9 @@ function QuoteForm({preset}) {
       artworkStates[briefFields.artworkState] && 'Artwork status: '+artworkStates[briefFields.artworkState]
     ] : []),
     showRim && detail('Measured cup rim (mm)',briefFields.rim),
-    showMachine && detail('Sealing machine brand / model',briefFields.machine)
+    showMachine && detail('Sealing machine brand / model',briefFields.machine),
+    showMachine && detail('Film roll width (mm)',briefFields.rollWidth),
+    showMachine && detail('Film label or material',briefFields.filmLabel)
   ].filter(Boolean).join('\n')
   const directOnly=import.meta.env.VITE_QUOTE_BACKEND === 'direct'
   const needsDescription=!mix && !model && !item && !closureLine && !briefLines && !directOnly
@@ -215,7 +223,12 @@ function QuoteForm({preset}) {
           <Link to="/products/" className="text-link">Back to the catalog →</Link>
         </div> :
         <form className="inquiry-form" method="post" data-component="b2b-form" onSubmit={submit}>
-          {model && <div className="quote-choice">{modelView(model.name) && <span className="sku-inset"><DetailWindow name={model.name} alt={model.name+' reference'} /></span>}<div><strong>{model.name}</strong><p>{model.details.split(' · ').slice(1).join(' · ')}</p>{model.warning && <p className="rim-note">{model.warning}</p>}</div><button type="button" disabled={status==='sending'} onClick={()=>setModel(null)}>Remove</button></div>}
+          {model && <div className="quote-choice">{modelView(model.name) && <span className="sku-inset"><DetailWindow name={model.name} alt={model.name+' reference'} /></span>}<div><strong>{model.name}</strong><p>{model.details.split(' · ').slice(1).join(' · ')}</p>{model.warning && <p className="rim-note">{model.warning}</p>}</div><button type="button" disabled={status==='sending'} onClick={()=>{
+            setModel(null)
+            setClosure('')
+            setBriefFields(v=>({...v,rim:'',machine:'',rollWidth:'',filmLabel:''}))
+            setNote('')
+          }}>Remove</button></div>}
           <input type="text" hidden name="website" aria-hidden="true" tabIndex={-1} autoComplete="off"/>
           <fieldset disabled={status==='sending'}>
           {mix && <div className="mix-quote">
@@ -229,7 +242,7 @@ function QuoteForm({preset}) {
             <button type="button" onClick={()=>{setMix(null);setNote('')}}>Remove cup list</button>
           </div>}
           <div className="form-row">
-            <label className="form-field">Product line<select name="category" value={code} onChange={e=>{setCode(e.target.value);setMix(null);setRuns(null);choosePackType('');setClosure('');setModel(null);setBriefFields(v=>({...v,rim:'',machine:''}));setNote('')}}>
+            <label className="form-field">Product line<select name="category" value={code} onChange={e=>{setCode(e.target.value);setMix(null);setRuns(null);choosePackType('');setClosure('');setModel(null);setBriefFields(v=>({...v,rim:'',machine:'',rollWidth:'',filmLabel:''}));setNote('')}}>
               {Object.entries(lines).map(([k,n])=><option key={k} value={k}>{n}</option>)}</select></label>
             <label className="form-field">I need<select name="inquiry_type" value={kind} onChange={e=>setKind(e.target.value)}>{types.map(t=><option key={t}>{t}</option>)}</select></label>
           </div>
@@ -260,18 +273,27 @@ function QuoteForm({preset}) {
               {Object.entries(artworkStates).map(([key,label])=><option key={key} value={key}>{label}</option>)}
             </select></label>
           </fieldset>}
-          {!mix && ['pet','pp','lids'].includes(code) && <label className="form-field">Lid or sealing film (optional)
-            <select name="closure" value={closure} onChange={e=>{setClosure(e.target.value);setBriefFields(v=>({...v,machine:''}));setNote('')}}>
+          {canSelectClosure && <label className="form-field">Lid or sealing film (optional)
+            <select name="closure" value={closure} onChange={e=>{setClosure(e.target.value);setBriefFields(v=>({...v,machine:'',rollWidth:'',filmLabel:''}));setNote('')}}>
               <option value="">Select if needed</option>
               {(code==='lids'?allLids:closureChoices).map(c=><option key={c}>{c}</option>)}
             </select></label>}
           {showRim && <label className="form-field">Measured cup rim in mm (optional)
             <input name="rim" maxLength={40} placeholder="e.g. 95 mm outer rim" value={briefFields.rim} onChange={updateBrief}/>
           </label>}
-          {showMachine && <p className="brief-hint">Include your film material and roll width below if known. Send a photo of the roll label or machine plate by email or WhatsApp.</p>}
+          {showMachine && <p className="brief-hint">Measure the width of the film from edge to edge. You can also send a photo of the label by email or WhatsApp.</p>}
           {showMachine && <label className="form-field">Sealing machine brand / model (optional)
             <input name="machine" maxLength={80} placeholder="e.g. brand and model on nameplate" value={briefFields.machine} onChange={updateBrief}/>
           </label>}
+          {showMachine && <div className="form-row">
+            <label className="form-field">Film roll width in mm (optional)
+              <input name="rollWidth" maxLength={16} placeholder="Width across the film" value={briefFields.rollWidth} onChange={updateBrief}/>
+            </label>
+            <label className="form-field">Film label or material (optional)
+              <input name="filmLabel" maxLength={60} placeholder="Code printed on the roll" value={briefFields.filmLabel} onChange={updateBrief}/>
+            </label>
+          </div>}
+          {model?.pair && <p className="brief-hint">Enter the total quantity below. If you know the split, list the quantity for each model in your message.</p>}
           {kind===types[2] && <p className="brief-hint">For a print proof, attach your artwork in your email or WhatsApp app. This form sends text only.</p>}
           <label className="form-field">What should we quote?{needsDescription ? ' *' : ''}
             <textarea name="message" rows="3" maxLength="1000" required={needsDescription} value={values.message} onChange={change} placeholder={code==='food'?'Food type, portion size, closure and other items…':'Size, lid or film, logo printing and any other packaging…'}/></label>

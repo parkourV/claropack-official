@@ -9,6 +9,7 @@ import { categories } from '../data/categories.jsx'
 import { charts, chartData, sceneNotes } from '../data/guideVisuals.js'
 import { getBlogImage, getBlogAlt, guideTopic, inquiryCategory } from '../data/verifiedImages.js'
 import { CupPlanner } from './CupPlanner.jsx'
+import { comparisonSets } from '../data/buyerGuides.js'
 import LidTrial, {hasLidTrial} from './LidTrial.jsx'
 import CapacityFinder from './CapacityFinder.jsx'
 import './guide-quote.css'
@@ -50,8 +51,16 @@ const closureSamples = {
   'cup-sealing-film-machine-guide': 'Sealing film'
 }
 const sampleOptions = {
-  'strawless-sipper-lids-guide': [{ label:'Request a strawless lid sample', category:'lids' }],
-  'cup-sealing-film-machine-guide': [{ label:'Request a film trial', category:'lids' }],
+  'strawless-sipper-lids-guide': [
+    {label:'Test my own cup', category:'lids'},
+    {label:'Try with 90-380 PET', model:'90-380 PET'},
+    {label:'Try with 90-500 PET', model:'90-500 PET'}
+  ],
+  'cup-sealing-film-machine-guide': [
+    {label:'Test my own cup', category:'lids'},
+    {label:'Trial with 95-500 PET', model:'95-500 PET'},
+    {label:'Trial with 95-500 U PP', model:'95-500 U PP'}
+  ],
   '82mm-square-pp-cup-size-chart': [{label:'520 mL square',model:'82-520 Square PP'},{label:'700 mL square',model:'82-700 Square PP'}],
   '92mm-square-injection-pp-cups-selection-guide': [{label:'500 mL square',model:'92-500 Square PP'},{label:'760 mL square',model:'92-760 Square PP'},{label:'960 mL square',model:'92-960 Square PP'}],
   'pet-dessert-cups-sourcing-guide': [{label:'400 mL dessert bucket',model:'400 Dessert Bucket PP'},{label:'500 mL fruit bucket',model:'109-500 Fruit Bucket PP'}],
@@ -72,7 +81,7 @@ function sampleLink(slug, option = {}) {
   if (slug==='74mm-pet-dessert-cups-sourcing-guide') params.set('category','pet')
   if (option.item || slug==='pe-vs-pla-lined-paper-bowls') params.set('item',option.item || 'bowls')
   if (closureSamples[slug]) {
-    params.set('category','lids')
+    if (!option.model) params.set('category','lids')
     params.set('closure',closureSamples[slug])
   }
   if (option.model) params.set('model', option.model)
@@ -82,22 +91,33 @@ function sampleLink(slug, option = {}) {
   return `/contact/?${params.toString().replaceAll('+', '%20')}`
 }
 
+function comparisonLink(slug,intent) {
+  return '/contact/?'+new URLSearchParams({from:slug,compare:'both',intent,category:comparisonSets[slug].code})
+}
+
 function GuideSamples({ slug }) {
+  const pair=comparisonSets[slug]
+  const trial=closureSamples[slug]
   if (slug==='plastic-cup-oz-to-ml-chart') return <CapacityFinder />
   const options = dailyPosts[slug]?.samples?.map(model=>({model,label:model})) || sampleOptions[slug] || charts[slug]?.[2].map(model => ({model, label:model})) || [{ label: 'Request samples' }]
   return (
-    <aside className="guide-samples" aria-label="Request samples">
+    <aside className="guide-samples" id="guide-samples" aria-label="Request samples">
       <div className="guide-samples__copy">
         {slug==='pe-vs-pla-lined-paper-bowls' && <Link className="text-link" to="/food-packaging/#paper-bowls">Paper bowl sourcing →</Link>}
         {slug==='pet-vs-pla-cold-cups' && <nav className="guide-menu"><Link to="/products/pet-cold-cups/">PET catalog</Link><Link to="/products/paper-pla-cups/">PLA options</Link></nav>}
-        <strong style={{display:'block'}}>{slug==='74mm-pet-dessert-cups-sourcing-guide' ? 'Check current availability' : 'Request a matched sample'}</strong>
+        <strong style={{display:'block'}}>{slug==='74mm-pet-dessert-cups-sourcing-guide' ? 'Check current availability' : pair ? 'Request one cup model or both' : trial ? 'Request a trial with your preferred cup' : 'Request a matched sample'}</strong>
 
         {['cup-sealing-film-machine-guide','pet-vs-pp-cups'].includes(slug) &&
           <Link className="text-link" to="/bubble-tea-cups/#boba-models" state={{guide:slug}}>Compare 95 mm PET and PP cups for bubble tea →</Link>}
         {slug==='us-standard-98mm-pet-cups-guide' && <Link className="text-link" to="/products/pet-cold-cups/#98mm">Compare two 98 mm PET cup heights →</Link>}
-        <p>{slug==='pe-vs-pla-lined-paper-bowls' ? 'Tell us the recipe, portion, fill temperature and delivery time.' : 'Share your cup, closure and intended use so we can confirm the specification.'}</p>
+        <p>{slug==='pe-vs-pla-lined-paper-bowls' ? 'Tell us the recipe, portion, fill temperature and delivery time.' :
+          pair ? pair.models.join(' + ')+'. '+pair.note :
+          trial==='Sealing film' ? 'Include the sealer model and roll width if known. Each cup needs a separate film check.' :
+          trial==='Strawless lid' ? 'Ask for a 90 mm sip lid trial. Confirm the rim profile before ordering.' :
+          'Share your cup, closure and intended use so we can confirm the specification.'}</p>
       </div>
       <div className="guide-samples__links">
+        {pair && <Link className="btn btn-primary" to={comparisonLink(slug,'sample')}>{pair.label}</Link>}
         {options.map(option => <Link key={option.label} to={sampleLink(slug, option)} className="btn btn-outline">{option.label}</Link>)}
       </div>
     </aside>
@@ -353,7 +373,8 @@ export default function BlogPost() {
           <div style={{ marginTop: 60, display: 'flex', flexWrap:'wrap', gap:14, justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid #E2E8F0', paddingTop: 30 }}>
             <Link to="/blog/" className="text-link">← Back to all guides</Link>
             <div style={{ display: 'flex', gap: 12 }}>
-               {hasLidTrial(slug) ? <a href="#lid-trial" className="btn btn-primary">Select a lid for samples</a>
+               {comparisonSets[slug] || closureSamples[slug] ? <a className="btn btn-primary" href="#guide-samples">Choose samples</a> :
+                hasLidTrial(slug) ? <a href="#lid-trial" className="btn btn-primary">Select a lid for samples</a>
                  : <Link to={sampleLink(slug)} className="btn btn-primary">Request samples</Link>}
             </div>
           </div>
@@ -364,7 +385,9 @@ export default function BlogPost() {
         <div className="container">
           <h2>Planning a packaging order?</h2>
           <p>Send your target quantity and destination for a model-specific quote.</p>
-          {hasLidTrial(slug) ? <a className="btn btn-primary" href="#lid-trial">Choose a lid for a quote</a> :
+          {comparisonSets[slug] ? <Link className="btn btn-primary" to={comparisonLink(slug,'bulk')}>Get pricing for both models</Link> :
+            closureSamples[slug] ? <Link className="btn btn-primary" to={'/contact/?'+new URLSearchParams({from:slug,category:'lids',closure:closureSamples[slug]})}>Get a {closureSamples[slug].toLowerCase()} quote</Link> :
+            hasLidTrial(slug) ? <a className="btn btn-primary" href="#lid-trial">Choose a lid for a quote</a> :
             <Link to={'/contact/?from='+slug+(slug==='pe-vs-pla-lined-paper-bowls'?'&item=bowls':'&category='+category)+(isPrintGuide?'&intent=print':'')} state={{guide:slug}} className="btn btn-primary">{isPrintGuide ? 'Request a print quote' : 'Request a Custom Quote'}</Link>}
         </div>
       </section>
