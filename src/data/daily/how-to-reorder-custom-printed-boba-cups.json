@@ -1,0 +1,105 @@
+{
+  "date": "2026-12-30",
+  "title": "How to Reorder Custom Printed Boba Cups After a Logo Change",
+  "description": "Match each cup model to an approved proof, count usable old stock and split a reprint by design. Includes a worked 500 mL example and a sample order note.",
+  "topic": "Custom printing",
+  "category": "mixed",
+  "scene": "printing",
+  "caption": "Three geometric designs on clear cups. Give each design its own reference so the print team can match it to the right cup and order quantity.",
+  "keyword": "how to reorder custom printed boba cups",
+  "excerpt": "One store needs the new logo immediately. Another can use its old cups first. See how to turn those two counts into a clear print order.",
+  "intro": "Start with the last approved proof and the cup code from the carton. If the logo has changed, mark the old proof as superseded and request a new one. Count old cups only where the previous design can still be served. A shop can have a full storeroom and still need new cups for launch day.",
+  "purchase": [
+    "/custom-printed-cups/#print-brief",
+    "Choose the cup model and enter the quantity for each design"
+  ],
+  "samples": [
+    "95-500 U PP",
+    "95-500 PET"
+  ],
+  "related": [
+    "pet-cup-printing-design-guide",
+    "custom-cup-printing-cost-guide",
+    "95mm-pet-pp-menu-planning-guide"
+  ],
+  "content": [
+    {
+      "h2": "Separate the cup code from the artwork version",
+      "body": "Suppose two branches order the same 95-500 U PP cup. Both use a new logo, but each prints a different pickup address on the back. Give the files distinct names such as North-95-500-U-PP-v3 and East-95-500-U-PP-v3. Send a marked comparison showing what changed on each side. Keep the old proof in a separate folder for reference."
+    },
+    {
+      "h2": "Which old cups should you subtract?",
+      "body": "In this example, North changes its sign and pickup address on launch day. Its 600 old cups carry an obsolete address. East keeps the same address and has permission to use its 500 remaining cups before switching. The demand forecast covers the same period at both shops.",
+      "table": {
+        "head": [
+          "Order check",
+          "North",
+          "East"
+        ],
+        "rows": [
+          [
+            "Forecast servings",
+            "4,000",
+            "3,000"
+          ],
+          [
+            "Old cups on hand",
+            "600",
+            "500"
+          ],
+          [
+            "Old cups cleared for use",
+            "0",
+            "500"
+          ],
+          [
+            "New print quantity",
+            "4,000",
+            "2,500"
+          ],
+          [
+            "500-piece cartons",
+            "8",
+            "5"
+          ]
+        ]
+      }
+    },
+    {
+      "h2": "Check the quantities against the carton label",
+      "body": "The two designs total 6,500 new cups, or 13 cartons at the listed 500 pieces per carton for 95-500 U PP. Subtracting all 1,100 old cups from 7,000 servings would leave North short by 600. Keep those cups out of the launch stock and ask the supplier to confirm the print minimum for each design and the final pack count."
+    },
+    {
+      "h2": "What if the supplier offers another 500 mL cup?",
+      "body": "The 95-500 U PP is 112 mm tall with a 70 mm base. The 95-500 PET is 126 mm tall with a 60 mm base. Both list a 95 mm rim. Before moving a design between them, ask for the print area on the proposed cup and check the lower edge of the address against the curve. Recalculate the cartons too. The PET listing is 1,000 pieces per carton."
+    },
+    {
+      "h2": "Put the approval in the purchase order",
+      "body": "A buyer could write, “Quote 4,000 North v3 and 2,500 East v3 on 95-500 U PP. Send a front and back proof for each branch. Keep the cartons separate and label them by branch and version. Hold production until we approve both proofs in writing.” Add the destination, required arrival date and a contact for proof approval."
+    },
+    {
+      "h2": "Check the first carton at each branch",
+      "body": "Compare the label with the order line, then turn one cup around and read the address. Match it to the approved proof for that branch. If a carton marked East contains North cups, set it aside and photograph the label and both sides of the cup before contacting the supplier."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Can I use a single print quantity if only the back changes?",
+      "a": "Ask for a quote showing the total and a separate quantity for each back design. That lets the printer confirm any setup charges and lets each branch check its delivery."
+    },
+    {
+      "q": "Do I need a new proof for an unchanged reorder?",
+      "a": "Ask the supplier to identify the archived proof and confirm the cup code, artwork version and print position. If the file or cup has changed, request an updated proof before approving production."
+    },
+    {
+      "q": "Can I order a plain sample first?",
+      "a": "A plain sample lets you check shape, handling and closure fit. For logo placement or color approval, ask what printed proof or physical sample the supplier can provide."
+    }
+  ],
+  "sources": [
+    [
+      "Claropack cup dimensions and carton quantities (CSV)",
+      "https://claropack.com/claropack-cup-specs.csv"
+    ]
+  ]
+}
