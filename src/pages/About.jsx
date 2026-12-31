@@ -24,7 +24,7 @@ export default function About() {
           <nav className="breadcrumb" aria-label="Breadcrumb">
             <Link to="/">Home</Link> <span aria-hidden="true">/</span> <span aria-current="page">Factory</span>
           </nav>
-          <h1>Our Production Base</h1>
+          <h1>Production Partners & Quality Control</h1>
           <p>Partner factories, quality control and export management in Guangdong, China.</p>
         </div>
       </section>
@@ -32,18 +32,18 @@ export default function About() {
       <section className="section">
         <div className="container about-grid">
           <div>
-            <h2>A Custom Manufacturer, Not a Reseller</h2>
+            <h2>How Claropack works with partner factories</h2>
             <p>
               We coordinate a production workflow — from raw material review to forming, printing and
               packing — so buyers can compare specifications, inspection steps and delivery requirements.
             </p>
             <p>
-              Our team supports ODM and OEM projects: custom calibers, capacities, exclusive
-              mold development and full-color brand printing, with small-batch trial orders welcome.
+              For a custom cup, tell us the target capacity, rim diameter and artwork requirements.
+              Ask us to confirm the production site, available tooling and trial quantity for your model.
             </p>
             <p>
-              We focus on the details B2B buyers need to compare before ordering: material,
-              caliber, capacity, matching lids and export-carton requirements.
+              Before ordering, request the cup drawing, a lid or film trial and an export carton breakdown.
+              If your team needs inspection records or a factory review, include the destination and documentation requirements.
             </p>
           </div>
           <div className="sol-art"><FactoryArt /></div>
@@ -54,7 +54,7 @@ export default function About() {
         <div className="container">
           <div className="section-head">
             <h2>Production Process</h2>
-            <p>Every order flows through four controlled stages.</p>
+            <p>Review these four steps when confirming your specifications.</p>
           </div>
           <div className="process-row">
             {steps.map((s) => (
@@ -76,8 +76,8 @@ export default function About() {
           <div>
             <h2>Customization Capability</h2>
             <p>
-              Send us your logo and brand colors — our design team prepares free artwork
-              proofs and pre-production samples so you know exactly what ships.
+              Send your logo and brand colors with the cup model. Ask for a digital proof,
+              a physical sample and the cost of each before you approve production.
             </p>
             <ul className="sol-list">
               <li>Logo printing on PET, PP and paper cups</li>

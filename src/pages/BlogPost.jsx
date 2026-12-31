@@ -321,8 +321,12 @@ export default function BlogPost() {
                 {i===firstTable && slug==='cup-lid-compatibility-guide' && <p className="guide-context-link"><Link className="text-link" to="/products/lids-sealing-films/#strawless">Check the 90 mm strawless lid listing →</Link> · <Link className="text-link" to="/bubble-tea-cups/#boba-models" state={{guide:slug}}>Compare 95 mm PET and PP cups for bubble tea →</Link></p>}
                 {block.table && showSamplesWithTable && i === firstTable && (hasLidTrial(slug)
                   ? <LidTrial key={slug} slug={slug}/> : <GuideSamples slug={slug} />)}
+                {i===firstTable && slug==='cup-sealing-film-machine-guide' &&
+                  <p className="guide-context-link">Adding a logo to a sealed drink? <Link className="text-link" to="/bubble-tea-cups/#boba-print" state={{guide:slug}}>Select a 95 mm cup for a print and film trial</Link>. Choose sealing film to include the machine and roll details.</p>}
+                {i===firstTable && slug==='custom-cup-printing-cost-guide' &&
+                  <p className="guide-context-link">Have your quantities ready? <Link className="text-link" to="/custom-printed-cups/#print-brief" state={{guide:slug}}>Compare first and repeat print orders</Link> for the same model and artwork.</p>}
                 {i===firstTable && slug==='bubble-tea-cup-sizes-guide' &&
-                  <p className="guide-context-link">Printing your shop logo? <Link className="text-link" to="/custom-printed-cups/#print-brief" state={{guide:slug}}>Request a custom boba cup quote</Link> with the quantity for each design. Quote each cup size separately so the artwork matches the cup height.</p>}
+                  <p className="guide-context-link">Using a 95 mm sealer? <Link className="text-link" to="/bubble-tea-cups/#boba-print" state={{guide:slug}}>Choose a custom boba cup and trial film</Link>. For other sizes, <Link className="text-link" to="/custom-printed-cups/#print-brief" state={{guide:slug}}>compare printed cup models</Link> and enter quantities by design.</p>}
               </div>
             ))}
           </div>

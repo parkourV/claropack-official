@@ -36,9 +36,12 @@ export function mixQuery(lines){
   }
   return params
 }
+export function lidEstimate(lines){
+  return lines.reduce((sum,line)=>sum+(line.lid==='Cups only' ? 0 : line.quantity),0)
+}
 export function mixDescription(lines){
   return ['98 mm PET order by menu size',...lines.map(({oz,row,quantity,lid})=>
     oz+' US fl oz — '+row[0]+' ('+row[2]+'), '+format(quantity)+' cups, '+lid),
     'Please confirm MOQ per size, full-carton quantities and lead time.'+
-    (lines.some(v=>v.lid!=='Cups only')?' Quote requested lids separately and verify fit.':'')].join('\n')
+    (lidEstimate(lines) ? ' Please price '+format(lidEstimate(lines))+' lids separately (one per requested cup on lines requiring a lid). Confirm fit by model, lid code, pieces per sleeve and sleeves per carton.' : '')].join('\n')
 }

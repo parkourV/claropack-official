@@ -459,3 +459,19 @@
 .print-menu button[aria-pressed=true] {border-color:#036e99;background:#e4f5fe;box-shadow:inset 0 0 0 1px #036e99}
 .print-menu button:focus-visible {outline:3px solid #0874a1;outline-offset:2px}
 .buying-section-copy .print-fit {font-size:.94rem;line-height:1.55}
+
+.cost-scope { margin-top: 22px; padding: 18px 0 0; border-top: 2px solid var(--buying-link); color: var(--buying-copy); }
+.cost-scope h3 { font-size: 1.1rem; color: var(--primary-deep); margin-bottom: 6px; }
+.cost-scope dl > div { display: grid; grid-template-columns: 30% 1fr; gap: 12px; border-bottom: 1px solid var(--buying-line); padding: 9px 0; font-size: .92rem; line-height: 1.45; }
+.cost-scope dt { font-weight: 650; color: var(--primary-deep); }
+.cost-scope dd { margin: 0; }
+.cost-scope p { font-size: .86rem; margin-top: 10px; }
+#boba-print .buying-controls { min-width: 0; }
+#boba-print .buying-model-label:first-child { margin-top: 6px; }
+.boba-comparison { margin-top: 14px; color: var(--buying-link); }
+.boba-comparison summary { cursor: pointer; font-weight: 650; }
+#boba-print .buying-actions + p { max-width: 48ch; }
+@media(max-width: 480px) {
+  .cost-scope dl > div { grid-template-columns: 1fr; gap: 2px; }
+  #brand-model { font-size: .92rem; }
+}

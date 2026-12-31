@@ -80,7 +80,7 @@ function defaults(search) {
   const referredBy=guide && Object.hasOwn(posts,guide) ? 'Guide: '+guide : ''
   if(mix && mixPlan(mix).valid) return {mix,code,from,referredBy,kind,print,brief:'',closure:'',quantity:''}
   if(from===mixSource && !model && code==='pet' && kind===types[1]) brief='Please recommend a 98 mm PET cup and lid sample set for a 12, 16 and 20 oz menu.'
-  const runs=from==='custom-printed-cups' && kind===types[2] ? readPrintRuns(params.get('runs')) : null
+  const runs=(from==='custom-printed-cups' || (from==='bubble-tea-cups' && model)) && kind===types[2] ? readPrintRuns(params.get('runs')) : null
   if(from==='custom-printed-cups' && !model && kind===types[2]) brief='Please suggest a printable cup and quote setup, proof and production separately.'
   return {model,code,packType,from,kind,print,planner,brief,closure,referredBy,runs,measured,quantity:qty ? String(qty) : ''}
 }
@@ -106,14 +106,19 @@ function QuoteForm({preset}) {
   const batch=kind===types[2] && runs ? printPlan(runs,model?.pack) : null
   const incomplete=Boolean((order && !order.valid) || (batch && !batch.empty && !batch.valid))
   const [print,setPrint]=useState(preset.print)
-  const [briefFields,setBriefFields]=useState({artworkCount:'',perDesign:'',artworkState:'',rim:preset.measured || '',machine:'',rollWidth:'',filmLabel:''})
+  const [closure,setClosure]=useState(()=>preset.closure)
+  const [briefFields,setBriefFields]=useState({artworkCount:'',perDesign:'',artworkState:'',ink:'',rim:preset.measured || '',machine:'',rollWidth:'',filmLabel:''})
   const updateBrief=e=>{
     const {name,value}=e.target
     if (!started.current) { started.current=true; track('quote_start') }
     setBriefFields(previous=>({...previous,[name]:value}))
     setNote('')
   }
-  const printLine=kind===types[2] ? 'Printing: '+prints[print]+(mix ? '. Please quote a logo layout, setup and proof for each cup size.' : '') : ''
+  const printLine=kind===types[2] ? [
+    'Printing: '+prints[print]+(mix ? '. Please quote a logo layout, setup and proof for each cup size.' : ''),
+    'Please separate printed cup, setup, proof, requested closures and freight costs. Compare first and repeat orders at the same quantity.',
+    preset.from==='bubble-tea-cups' && model && closure==='Sealing film' && 'Please check the print area and arrange a trial seal for this cup and film.'
+  ].filter(Boolean).join('\n') : ''
   const lastRequest=useRef(null)
   const [values,setValues]=useState({name:'',email:'',country:'',company:'',quantity:preset.quantity,message:preset.brief})
   const [status,setStatus]=useState('')
@@ -140,7 +145,6 @@ function QuoteForm({preset}) {
   const plan=model?.pack && cartonPlan(values.quantity,model.pack)
   const packing=batch ? batch.packing : plan ? 'Full-carton estimate: '+plan.cartons.toLocaleString('en-US')+' × '+model.pack+' ('+plan.extra.toLocaleString('en-US')+' extra). Confirm before ordering.' : ''
   const via=[preset.planner && model && 'Via cup carton calculator',preset.referredBy].filter(Boolean).join('\n')
-  const [closure,setClosure]=useState(()=>preset.closure)
   const canSelectClosure=!mix && (model?.pair || ['pet','pp','lids'].includes(code))
   const closureLine=canSelectClosure && closure ? 'Closure: '+closure : ''
   const showRim=canSelectClosure && !model?.pair && (Boolean(closure) || code==='lids')
@@ -152,6 +156,7 @@ function QuoteForm({preset}) {
     ...(kind===types[2] ? [
       batch?.valid ? 'Number of artworks: '+runs.length : detail('Number of artworks',briefFields.artworkCount),
       batch?.valid ? 'Quantity per design: '+batch.counts.map((qty,i)=>'Design '+(i+1)+' = '+qty.toLocaleString('en-US')).join(', ') : detail('Quantity per design',briefFields.perDesign),
+      detail('Ink colors or references',briefFields.ink),
       artworkStates[briefFields.artworkState] && 'Artwork status: '+artworkStates[briefFields.artworkState]
     ] : []),
     showRim && detail('Measured cup rim (mm)',briefFields.rim),
@@ -269,6 +274,10 @@ function QuoteForm({preset}) {
               <label className="form-field">Number of artworks<input name="artworkCount" inputMode="numeric" pattern="[0-9]+" maxLength={4} placeholder="e.g. 2" value={briefFields.artworkCount} onChange={updateBrief}/></label>
               <label className="form-field">Quantity per design<input name="perDesign" maxLength={40} placeholder="e.g. 10,000 pcs" value={briefFields.perDesign} onChange={updateBrief}/></label>
             </div>}
+            <label className="form-field">Ink colors or references
+              <input name="ink" type="text" maxLength={80} placeholder="e.g. 2 spot colors, navy and white" value={briefFields.ink} onChange={updateBrief}/>
+            </label>
+            <p className="brief-hint">Your request asks for first and repeat order costs, including separate setup, proof, closure and freight charges where applicable.</p>
             <label className="form-field">Artwork status<select name="artworkState" value={briefFields.artworkState} onChange={updateBrief}>
               <option value="">Select if known</option>
               {Object.entries(artworkStates).map(([key,label])=><option key={key} value={key}>{label}</option>)}

@@ -103,6 +103,7 @@ function ResourceLinks({ title, links }) {
 }
 
 const printFAQ=[
+  ['What changes on a repeat order of custom iced coffee cups?', 'Keep the approved cup code, artwork version and ink references with your order. Ask which setup charges apply again at the same quantity. A different cup shape, logo position or ink color may require another proof.'],
   ['Which size should I order for a 16 oz iced coffee with a logo?', 'For 16 US fl oz including ice, try a 500 mL PET sample. The 98-500 A PET has about 27 mL left above a 473 mL serving on paper. Check the actual fill line and lid with your recipe, then review the logo on a filled cup.'],
   ['Can I get custom printed cups with lids?', 'Request the lid style with your cup model. Ask for the cost and packing count of the lid separately. A 117 mm cup needs its own closure check even if the rest of your menu uses 98 mm cups.'],
   ['What determines the minimum order for custom plastic cups?', 'Ask for the minimum per cup model and artwork. Two designs on the same cup can require separate setups. Request separate figures for the cup, print run, proof, packing and delivery.'],
@@ -110,6 +111,7 @@ const printFAQ=[
   ['What files should I send for a printed cup sample?', 'Send a vector logo if available, the desired print colors and a placement reference. Ask for the printable area of the chosen model before sizing wraparound artwork. Attach files to the email or WhatsApp draft after it opens.']
 ]
 const bobaFAQ=[
+  ['How do I order custom boba cups for my existing sealer?', 'Choose a cup model and sealing film, then enter the number of cups for each design. Include the sealer model and roll label with your inquiry. Ask for a print proof and trial film for that cup material before approving the full run.'],
   ['Which 500 mL bubble tea cup fits a shorter machine?', 'The 95-500 U PP is 112 mm tall and the 95-500 PET is 126 mm tall. The PP base is 70 mm wide, compared with 60 mm for the PET cup. Check both the machine height and the holder opening.'],
   ['Can I use one sealing film on both PET and PP boba cups?', 'Check the film specification for both cup materials. A 95 mm rim describes the cup diameter. It does not identify the seal layer, roll width or settings. Test each material on the intended machine.'],
   ['Does a 700 mL cup hold a full 24 oz drink?', 'A 24 US fl oz serving is about 710 mL before clearance for the closure. For a 95 mm rim, ask about the 95-750 Flat-Bottom PP and verify the machine clearance, lid or seal with a sample.']
@@ -161,8 +163,8 @@ export function PrintedCups() {
     setServing(printMenu.find(({oz,row})=>row[0]===requested && String(oz)===query.get('oz'))?.oz ?? null)
     setLid('')
   },[search])
-  const title = 'Wholesale Custom Printed Plastic Cups with Logo | Claropack'
-  const description = 'Choose 12, 16, 20 or 24 oz iced coffee cups for your logo or select a boba cup. Request wholesale pricing by design, a print proof and a lid fit check.'
+  const title = 'Custom Printed Plastic Cups with Logo & Lids | Claropack'
+  const description = 'Compare 12, 16, 20 and 24 oz custom iced coffee cups with your logo. Request wholesale prices by design, separate lid costs, proof fees and repeat order terms.'
   const imageAlt = 'Clear plastic cups with example color artwork'
   const chosen=printChoices.flat().find(row=>row[0]===model)
   const quote = (code) => inquiry(printOrigin,'print',{
@@ -192,7 +194,7 @@ export function PrintedCups() {
         caption="Example artwork on clear cups"
         actions={<a className="btn btn-primary" href="#print-brief">Build a print brief <ArrowDown size={17} aria-hidden="true" /></a>}
       >
-        Ordering custom printed plastic cups wholesale? Choose a clear PET cup for an iced coffee logo or compare PP shapes for a boba range. Request pricing by design and a physical print proof.
+        Choose clear plastic cups with your logo for iced coffee or select a PP cup for milk tea. Compare wholesale costs for a first print run and a repeat order.
       </BuyingHero>
 
       <section className="section" id="print-brief" aria-labelledby="print-brief-title">
@@ -249,6 +251,7 @@ export function PrintedCups() {
                 {lid && <p className="buying-option-detail">We’ll check availability and fit for the {chosen[1]} rim before quoting the closure separately.</p>}
               </>}
               <PrintRuns runs={runs} setRuns={setRuns} pack={chosen?.[5]}/>
+              <QuoteScope closure={lid}/>
               <div className="buying-actions">
                 {blocked ? <button className="btn btn-primary" disabled>Request a print quote</button> :
                   <Link className="btn btn-primary" to={quote(model)}>Request a print quote <ArrowRight size={17} aria-hidden="true" /></Link>}
@@ -328,9 +331,73 @@ export function PrintedCups() {
   )
 }
 
+function QuoteScope({closure}) {
+  const part=closure && closure!=='Help me match a closure' ? closure : 'Lid or film'
+  return <div className="cost-scope">
+    <h3>What to compare in your quote</h3>
+    <dl>
+      <div><dt>First order</dt><dd>Printed cup price, setup by design and proof costs</dd></div>
+      <div><dt>Repeat order</dt><dd>Same artwork and quantity, with any recurring fees</dd></div>
+      <div><dt>{part}</dt><dd>Separate price and pack count, if requested</dd></div>
+      <div><dt>Delivery</dt><dd>Freight to your destination and any exclusions</dd></div>
+    </dl>
+    <p>Confirm the minimum for each size and design. Carton estimates only describe packing.</p>
+  </div>
+}
+
+function BobaPrint({models,closure,setClosure,request}) {
+  const [model,setModel]=useState(models[0][0])
+  const [runs,setRuns]=useState([''])
+  const [print,setPrint]=useState('unsure')
+  const row=models.find(([name])=>name===model)
+  const batch=printPlan(runs,row[5])
+  const film=closure==='Sealing film'
+  return <section className="section alt" id="boba-print" aria-labelledby="boba-print-title">
+    <div className="container buying-instructions">
+      <div className="buying-section-copy">
+        <h2 id="boba-print-title">Custom boba cups for your shop</h2>
+        <p>Start with one cup size. If you have several store logos, enter the quantity for each design separately.</p>
+        <div className="buying-controls">
+        <label className="buying-model-label" htmlFor="brand-model">Cup for your logo</label>
+        <select id="brand-model" value={model} onChange={e=>setModel(e.target.value)}>
+          {models.map(([code,,capacity])=><option key={code} value={code}>{code} ({capacity})</option>)}
+        </select>
+        </div>
+        <div className="print-selected" aria-live="polite">
+          <SizePhoto row={row}/>
+          <strong>{row[0]} · {row[2]}</strong>
+          <p>{row[3]} · {row[5]} per carton</p>
+        </div>
+        <p>{model.endsWith('PP') ? 'Ask for a layout that keeps small text above the curved base. Confirm the usable fill line with pearls and ice.' : 'Check the logo against a light milk tea and a dark tea. Ask for the printable height below the rim.'}</p>
+        <details className="boba-comparison">
+          <summary>Will both 500 mL cups fit my sealer?</summary>
+          <p>The PET model is 126 mm tall with a 60 mm base. The U-shaped PP model is 112 mm tall with a 70 mm base. Check the holder opening and height, then test each material with the intended film.</p>
+        </details>
+      </div>
+      <div className="buying-controls">
+        <label className="buying-model-label" htmlFor="brand-closure">Lid or film to test</label>
+        <select id="brand-closure" value={closure} onChange={e=>setClosure(e.target.value)}>
+          {closureChoices.map(choice=><option key={choice}>{choice}</option>)}
+        </select>
+        <p className="buying-option-detail" aria-live="polite">{film ? 'On the next screen, add the machine model, roll width and film label. Ask for a trial seal before the print run.' : 'Choose sealing film if you use a cup sealer. For lids, check the opening against your straw and toppings.'}</p>
+        <label className="buying-model-label" htmlFor="brand-print">Artwork type</label>
+        <select id="brand-print" value={print} onChange={e=>setPrint(e.target.value)}>
+          {Object.entries(printOptions).map(([key,o])=><option value={key} key={key}>{o.label}</option>)}
+        </select>
+        <PrintRuns runs={runs} setRuns={setRuns} pack={row[5]}/>
+        <div className="buying-actions">
+          {!batch.empty && !batch.valid ? <button className="btn btn-primary" disabled>Request a print quote</button> :
+            <Link className="btn btn-primary" to={request({model,print,...batch.query},'print')}>Request a print quote <ArrowRight size={17} aria-hidden="true"/></Link>}
+        </div>
+        <p className="buying-option-detail">Next, add ink references and review your request for first and repeat order pricing.</p>
+      </div>
+    </div>
+  </section>
+}
+
 export function BobaCups() {
-  const title = 'Wholesale Bubble Tea Cups | 95 mm PET & PP | Claropack'
-  const description = 'Compare 95 mm PET and U-shape injection PP bubble tea cups by catalog model. Request samples to test rim, lid, film and your sealing machine before ordering.'
+  const title = 'Custom Boba Cups & Wholesale Bubble Tea Cups | Claropack'
+  const description = 'Compare 95 mm PET and PP bubble tea cups. Request a custom logo quote by design, choose lids or sealing film and check samples with your existing sealer.'
   const imageAlt = 'Bubble tea and fruit drinks served in clear cups'
   const guide=useLocation().state?.guide
   const [closure,setClosure]=useState('Help me match a closure')
@@ -346,7 +413,7 @@ export function BobaCups() {
       '@type':'ListItem',position:i+1,name,url:'https://claropack.com'+catalogLink(name),
       description:[rim,ml,dims,pack+' per carton'].join(' · ')
     }))},
-    name: 'Wholesale bubble tea cups',
+    name: 'Custom boba cups and wholesale bubble tea cups',
     description,
     url: 'https://claropack.com/bubble-tea-cups/',
   },bobaFAQ,'Bubble tea cups'))
@@ -355,13 +422,14 @@ export function BobaCups() {
     <div className="buying-page buying-boba">
       <BuyingHero
         name="Bubble tea cups"
-        title="Wholesale Bubble Tea Cups"
+        title="Custom Boba Cups & Wholesale Bubble Tea Cups"
         image={fallbackImages.boba}
         imageAlt={imageAlt}
         caption="Serving ideas for bubble tea and fruit drinks"
         actions={(
           <>
             <a className="btn btn-primary" href="#boba-models">Compare 95 mm cups <ArrowDown size={17} aria-hidden="true" /></a>
+            <a className="buying-text-link" href="#boba-print">Get a custom logo quote</a>
             <a className="buying-text-link" href="#boba-fit">Already have a sealer?</a>
           </>
         )}
@@ -373,7 +441,7 @@ export function BobaCups() {
         <div className="container">
           <div className="buying-section-copy buying-section-head">
             <h2 id="boba-models-title">Compare 95 mm PET and PP cup models</h2>
-            <p>Both series include a listed 500 ml model. For a 700 ml requirement, the 95-700 PET has a listed capacity of 700 ml. Ask the factory to confirm the capacity of the 95-700 U PP.</p>
+            <p>Both series include a listed 500 ml model. For a 700 ml requirement, the 95-700 PET has a listed capacity of 700 ml. Confirm the capacity of the 95-700 U PP before planning a serving.</p>
           </div>
           <div className="closure-pick buying-controls">
             <div><label htmlFor="boba-lid" className="buying-model-label">Which closure do you need?</label>
@@ -421,7 +489,9 @@ export function BobaCups() {
         </div>
       </section>
 
-      <section className="section alt" id="boba-fit" aria-labelledby="boba-fit-title">
+      <BobaPrint models={models} closure={closure} setClosure={setClosure} request={request}/>
+
+      <section className="section" id="boba-fit" aria-labelledby="boba-fit-title">
         <div className="container buying-instructions">
           <div className="buying-section-copy">
             <h2 id="boba-fit-title">Match the cup to your existing sealer or lid</h2>
@@ -444,7 +514,7 @@ export function BobaCups() {
           [catalogLink('95-750 Flat-Bottom PP'),'Check the 750 mL flat-bottom PP cup'],
           ['/products/#carton-planner', 'Calculate cartons for a cup order'],
           ['/blog/bubble-tea-cup-sizes-guide/', 'Bubble tea cup size guide'],
-          ['/custom-printed-cups/', 'Custom boba cups with your logo'],
+          ['/custom-printed-cups/', 'Compare more printed cup shapes and sizes'],
           ['/blog/cup-sealing-film-machine-guide/', 'Cup sealing film and machine guide'],
           ['/products/lids-sealing-films/', 'Lids and sealing film catalog'],
         ]} />

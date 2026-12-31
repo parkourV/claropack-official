@@ -4,7 +4,7 @@ import {ArrowDown} from 'lucide-react'
 import {useJsonLd, useSEO} from '../seo.jsx'
 import {fallbackImages,imageAltFor} from '../data/verifiedImages.js'
 import {catalogLink} from '../data/modelViews.js'
-import {mixSource,menuSizes,readMix,mixPlan,mixQuery,mixDescription,lidOptions,format} from '../data/cupMix.js'
+import {mixSource,menuSizes,readMix,mixPlan,mixQuery,mixDescription,lidOptions,lidEstimate,format} from '../data/cupMix.js'
 import {cartonPlan} from '../data/cartons.js'
 import {BuyingHero} from './Buying.jsx'
 import {DetailWindow} from './ModelView.jsx'
@@ -63,9 +63,11 @@ export function MixFields({mix,setMix,compact=false}){
 }
 
 export function MixTotal({plan}){
+  const lids=plan.valid ? lidEstimate(plan.lines) : 0
   return <div className="mix-total" aria-live="polite">{plan.valid ?
     <><strong>{format(plan.total)} cups requested</strong>
-    <span>{format(plan.cartons)} full {plan.cartons===1?'carton':'cartons'} · {format(plan.extra)} extra cups if rounded up</span></> :
+    <span>{format(plan.cartons)} full {plan.cartons===1?'carton':'cartons'} · {format(plan.extra)} extra cups if rounded up</span>
+      {lids>0 && <span>{format(lids)} lids estimated at one per requested cup on lines with lids. Extra cups are excluded. Confirm lid fit and carton counts separately.</span>}</> :
     plan.lines.length ? 'Correct the quantities marked above.' : 'Enter a quantity for at least one size.'}</div>
 }
 
