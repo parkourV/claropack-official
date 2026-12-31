@@ -6,7 +6,8 @@ import { blogCovers, fallbackImages } from '../data/verifiedImages.js'
 import { useJsonLd, useSEO } from '../seo.jsx'
 import {catalogLink,modelView} from '../data/modelViews.js'
 import {DetailWindow,Dimensions} from './ModelView.jsx'
-import {closureChoices} from '../data/buyerGuides.js'
+import {closureChoices,mlPerOz} from '../data/buyerGuides.js'
+import {menuSizes} from '../data/cupMix.js'
 import PrintRuns,{printPlan} from './PrintRuns.jsx'
 import './buying.css'
 
@@ -102,6 +103,8 @@ function ResourceLinks({ title, links }) {
 }
 
 const printFAQ=[
+  ['Which size should I order for a 16 oz iced coffee with a logo?', 'For 16 US fl oz including ice, try a 500 mL PET sample. The 98-500 A PET has about 27 mL left above a 473 mL serving on paper. Check the actual fill line and lid with your recipe, then review the logo on a filled cup.'],
+  ['Can I get custom printed cups with lids?', 'Request the lid style with your cup model. Ask for the cost and packing count of the lid separately. A 117 mm cup needs its own closure check even if the rest of your menu uses 98 mm cups.'],
   ['What determines the minimum order for custom plastic cups?', 'Ask for the minimum per cup model and artwork. Two designs on the same cup can require separate setups. Request separate figures for the cup, print run, proof, packing and delivery.'],
   ['Can I print the same logo on 16 oz and 20 oz cups?', 'Start with the same vector logo and request a layout for each model. The 98-500 A PET and 98-630 PET have the same listed rim, but their bases are 62 mm and 71 mm. Check how the taper changes the artwork before approving both.'],
   ['What files should I send for a printed cup sample?', 'Send a vector logo if available, the desired print colors and a placement reference. Ask for the printable area of the chosen model before sizing wraparound artwork. Attach files to the email or WhatsApp draft after it opens.']
@@ -131,6 +134,11 @@ function SizePhoto({row}){
 }
 const printChoices=[petCatalog,ppCatalog].map(catalog=>categories[catalog].specs.rows.filter(printCandidate))
 
+const printMenu = [
+  ...menuSizes.map(({oz,options})=>({oz,row:options[0]})),
+  {oz:24,row:catalogRow(petCatalog,'117-750 PET')}
+]
+
 export function PrintedCups() {
   const {state,search}=useLocation()
   const guide=state?.guide
@@ -139,15 +147,29 @@ export function PrintedCups() {
   const blocked=!batch.valid && !batch.empty
   const [print, setPrint] = useState('unsure')
   const [model, setModel] = useState('')
+  const [serving,setServing]=useState(null)
+  const [lid,setLid]=useState('')
+  function chooseCup(name,oz=null) {
+    if(name!==model) setLid('')
+    setModel(name)
+    setServing(oz)
+  }
   useEffect(()=>{
-    const requested=new URLSearchParams(search).get('model')
+    const query=new URLSearchParams(search)
+    const requested=query.get('model')
     setModel(printChoices.flat().find(row=>row[0]===requested)?.[0] || '')
+    setServing(printMenu.find(({oz,row})=>row[0]===requested && String(oz)===query.get('oz'))?.oz ?? null)
+    setLid('')
   },[search])
   const title = 'Wholesale Custom Printed Plastic Cups with Logo | Claropack'
-  const description = 'Compare branded plastic cups for iced coffee and boba. Select a PET or PP model, specify quantities per design and request a wholesale quote and print proof.'
+  const description = 'Choose 12, 16, 20 or 24 oz iced coffee cups for your logo or select a boba cup. Request wholesale pricing by design, a print proof and a lid fit check.'
   const imageAlt = 'Clear plastic cups with example color artwork'
   const chosen=printChoices.flat().find(row=>row[0]===model)
-  const quote = (code) => inquiry(printOrigin,'print',{...(code?{model:code}:{}),print,...batch.query,...(guide?{guide}:{})})
+  const quote = (code) => inquiry(printOrigin,'print',{
+    ...(code?{model:code}:{}),print,...batch.query,...(guide?{guide}:{}),
+    ...(code && code===model && serving ? {oz:serving,space:20} : {}),
+    ...(code && code===model && lid ? {closure:lid} : {})
+  })
 
   useSEO({ title, description, image: blogCovers.printing, imageAlt })
   useJsonLd(buyerSchema({
@@ -178,7 +200,20 @@ export function PrintedCups() {
           <div className="buying-brief">
             <div className="buying-section-copy">
               <h2 id="print-brief-title">What would you like to print?</h2>
-              <p>Choose a cup for a print feasibility check and enter up to four designs. Leave the quantity blank if you need help deciding. You can edit the breakdown before sending.</p>
+              <p>Pick a size for custom iced coffee cups with your logo, or choose any listed PET or PP model. You can quote up to four designs on one cup.</p>
+              <fieldset className="print-menu">
+                <legend>Finished drink size, including ice</legend>
+                <div>
+                  {printMenu.map(({oz,row})=><button type="button" key={oz} aria-pressed={serving===oz}
+                    onClick={()=>chooseCup(row[0],oz)}>
+                    <strong>{oz} oz</strong><span>{row[2]} PET</span>
+                    <span>{row[1]} rim</span>
+                  </button>)}
+                </div>
+              </fieldset>
+              <p className="print-fit" aria-live="polite">{serving && chosen ?
+                <>A {serving} US fl oz drink is about {Math.round(serving*mlPerOz)} mL. That leaves about {Math.round(parseInt(chosen[2],10)-serving*mlPerOz)} mL in this listed cup. {serving===24?'Check the wider 117 mm rim and 92 mm base with your lid and carrier.':'Test the fill line with your drink and lid.'}</> :
+                'These sample choices allow at least 20 mL above the drink on paper. Confirm usable fill and printable area with a sample.'}</p>
               {chosen ? <div className="print-selected">
                 <SizePhoto row={chosen}/>
                 <strong>{chosen[0]} · {chosen[2]}</strong>
@@ -199,12 +234,20 @@ export function PrintedCups() {
               </fieldset>
               <p className="buying-option-detail" aria-live="polite">{printOptions[print].detail}</p>
               <label className="buying-model-label" htmlFor="print-model">Cup model</label>
-              <select id="print-model" value={model} onChange={(event) => setModel(event.target.value)}>
+              <select id="print-model" value={model} onChange={(event) => chooseCup(event.target.value)}>
                 <option value="">Help me choose a model</option>
                 {printChoices.map((rows,i)=><optgroup key={i} label={i?'Injection PP cups':'PET cold cups'}>
                   {rows.map(([name,,capacity])=><option value={name} key={name}>{name} ({capacity})</option>)}
                 </optgroup>)}
               </select>
+              {chosen && <>
+                <label className="buying-model-label" htmlFor="print-closure">Lid or film to check (optional)</label>
+                <select id="print-closure" value={lid} onChange={event=>setLid(event.target.value)}>
+                  <option value="">No preference</option>
+                  {closureChoices.map(choice=><option key={choice}>{choice}</option>)}
+                </select>
+                {lid && <p className="buying-option-detail">We’ll check availability and fit for the {chosen[1]} rim before quoting the closure separately.</p>}
+              </>}
               <PrintRuns runs={runs} setRuns={setRuns} pack={chosen?.[5]}/>
               <div className="buying-actions">
                 {blocked ? <button className="btn btn-primary" disabled>Request a print quote</button> :
@@ -246,6 +289,7 @@ export function PrintedCups() {
         <div className="container buying-instructions">
           <div className="buying-section-copy">
             <h2 id="print-order-title">How many cups per design?</h2>
+            <p>Using one logo across several sizes? <Link className="text-link" to="/clear-plastic-cups-with-lids/#order-sizes" state={{guide}}>Choose quantities and lids for 12, 16 and 20 oz cups</Link> and select the printed quote option.</p>
             <p>For a 20,000-cup order, a café might split two logos into runs of 15,000 and 5,000. List both runs so the supplier can check the minimum and setup cost for each. These are example quantities.</p>
             <Link className="buying-text-link" to="/blog/custom-cup-printing-cost-guide/">Compare printing costs and setup charges →</Link>
           </div>

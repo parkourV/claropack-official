@@ -64,7 +64,7 @@ function defaults(search) {
   const qty=(planner || (lidBrief && from==='cup-lid-weight-caliber-guide')) && orderSize(params.get('qty'))
   const oz=params.get('oz'), space=params.get('space')
   let brief=''
-  if (['plastic-cup-oz-to-ml-chart','pet-cold-cups',mixSource].includes(from) && model && /^\d{1,2}([.]\d{1,2})?$/.test(oz) && Number(oz)>0 && /^\d{1,3}$/.test(space)) {
+  if (['plastic-cup-oz-to-ml-chart','pet-cold-cups',mixSource,'custom-printed-cups'].includes(from) && model && /^\d{1,2}([.]\d{1,2})?$/.test(oz) && Number(oz)>0 && /^\d{1,3}$/.test(space)) {
     brief='Please check a '+Number(oz)+' US fl oz finished drink with '+Number(space)+' mL of space for the closure.'
   } else if (from==='pe-vs-pla-lined-paper-bowls' && packType==='bowls') {
     brief='Please compare PE and PLA lined paper bowls with matching lids.'
@@ -113,7 +113,7 @@ function QuoteForm({preset}) {
     setBriefFields(previous=>({...previous,[name]:value}))
     setNote('')
   }
-  const printLine=kind===types[2] ? 'Printing: '+prints[print] : ''
+  const printLine=kind===types[2] ? 'Printing: '+prints[print]+(mix ? '. Please quote a logo layout, setup and proof for each cup size.' : '') : ''
   const lastRequest=useRef(null)
   const [values,setValues]=useState({name:'',email:'',country:'',company:'',quantity:preset.quantity,message:preset.brief})
   const [status,setStatus]=useState('')
@@ -225,6 +225,7 @@ function QuoteForm({preset}) {
         <form className="inquiry-form" method="post" data-component="b2b-form" onSubmit={submit}>
           {model && <div className="quote-choice">{modelView(model.name) && <span className="sku-inset"><DetailWindow name={model.name} alt={model.name+' reference'} /></span>}<div><strong>{model.name}</strong><p>{model.details.split(' · ').slice(1).join(' · ')}</p>{model.warning && <p className="rim-note">{model.warning}</p>}</div><button type="button" disabled={status==='sending'} onClick={()=>{
             setModel(null)
+            setValues(v=>v.message===preset.brief?{...v,message:''}:v)
             setClosure('')
             setBriefFields(v=>({...v,rim:'',machine:'',rollWidth:'',filmLabel:''}))
             setNote('')

@@ -1,0 +1,105 @@
+{
+  "date": "2026-12-31",
+  "title": "24 oz Plastic Cups with Lids: 95 mm or 117 mm Rim?",
+  "description": "Compare two 750 mL cups for a 24 oz drink. Check the lid, holder opening and dispenser height, then request 95 mm PP and 117 mm PET samples.",
+  "topic": "Cup sizes",
+  "category": "mixed",
+  "scene": "smoothie",
+  "caption": "Smoothies with dome lids illustrate the space a topping can need. Confirm the lid drawing for each model separately.",
+  "keyword": "how to choose lids for 24 oz plastic cups",
+  "excerpt": "Two 750 mL cups can differ by 54 mm in height. Compare the rim, base and lid before ordering for a 24 oz menu.",
+  "intro": "A 24 US fl oz drink measures about 710 mL including ice. A 750 mL cup leaves about 40 mL on paper. Which lid fits depends on the cup. The 95-750 Flat-Bottom PP has a 95 mm rim and the 117-750 PET has a 117 mm rim. They need different lids.",
+  "purchase": [
+    "/custom-printed-cups/?model=117-750+PET&oz=24#print-brief",
+    "Plan a logo and lid quote for the wide 24 oz PET sample"
+  ],
+  "samples": [
+    "95-750 Flat-Bottom PP",
+    "117-750 PET"
+  ],
+  "related": [
+    "cup-lid-compatibility-guide",
+    "plastic-cup-oz-to-ml-chart",
+    "how-many-iced-coffee-cups-and-lids-to-order"
+  ],
+  "content": [
+    {
+      "h2": "Count the ice before choosing a cup",
+      "body": "Make one drink with the standard scoop of ice and the full recipe. Mark the highest point the drink reaches before the lid goes on. If you dispense 24 fluid ounces of liquid before adding ice, the 40 mL allowance can disappear quickly. Check the finished drink in a sample with the intended closure."
+    },
+    {
+      "h2": "Compare the two 750 mL samples",
+      "body": "The tall PP cup saves 27 mm across the base. The wide PET cup saves 54 mm in height. The catalog dimensions below refer to the cup alone. Request the assembled height if you put a lid on before sliding the drink under a shelf.",
+      "table": {
+        "head": [
+          "Specification",
+          "95-750 Flat-Bottom PP",
+          "117-750 PET"
+        ],
+        "rows": [
+          [
+            "Rim diameter",
+            "95 mm",
+            "117 mm"
+          ],
+          [
+            "Height",
+            "162 mm",
+            "108 mm"
+          ],
+          [
+            "Base diameter",
+            "65 mm",
+            "92 mm"
+          ],
+          [
+            "Listed capacity",
+            "750 mL",
+            "750 mL"
+          ],
+          [
+            "Cups per carton",
+            "500",
+            "500"
+          ]
+        ]
+      }
+    },
+    {
+      "h2": "What if the cup fits the machine but misses the carrier?",
+      "body": "Suppose a café has 150 mm under its dispenser and a rigid carrier with an 80 mm opening. The upright PP cup exceeds the dispenser clearance by 12 mm. The PET cup clears the dispenser, but its base exceeds the carrier opening by 12 mm. For this setup, ask for another cup profile or test a wider carrier before ordering."
+    },
+    {
+      "h2": "Ask for the lid code with the cup sample",
+      "body": "For an iced latte, check the sip opening or straw slot. For a smoothie, measure the topping above the rim and request the inside height of the dome. Ask for a photograph of the assembled pair and a lid code for each candidate. Press around the rim and check the edge and the drinking opening separately after carrying a filled sample."
+    },
+    {
+      "h2": "What to include in a wholesale quote",
+      "body": "For 5,000 cups of either model, the catalog pack count gives ten full cup cartons. Request separate figures for 5,000 matching lids, including the lid pack size and carton dimensions. For printed orders, ask for an artwork layout on the chosen cup. A logo sized for a 162 mm wall needs a fresh layout on the shorter cup."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Will a 98 mm lid from my 20 oz cup fit these 24 oz cups?",
+      "a": "Neither example has a 98 mm rim. Ask for the closure specified for the exact 95 mm or 117 mm cup and confirm the fit with a sample."
+    },
+    {
+      "q": "Is a 700 mL cup enough for 24 US fl oz?",
+      "a": "A full 24 US fl oz serving is about 710 mL, roughly 10 mL over a 700 mL capacity even before allowing space at the top."
+    },
+    {
+      "q": "Can I compare both shapes before approving a print run?",
+      "a": "Request a plain sample of each cup with a proposed lid. Test the fill line, holder and clearance first. Then request a proof on the model you select."
+    }
+  ],
+  "sources": [
+    [
+      "Claropack cup dimensions and carton counts (CSV)",
+      "https://claropack.com/claropack-cup-specs.csv"
+    ],
+    [
+      "NIST conversion factors for US fluid ounces",
+      "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8"
+    ]
+  ]
+}

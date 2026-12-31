@@ -5,6 +5,10 @@ const byline = { author:'Claropack', date:'2026-12-28' }
 export const mlPerOz = 29.57353
 export const closureChoices = ['Flat lid','Dome lid','Strawless lid','Sealing film','Help me match a closure']
 export const comparisonSets = {
+  '24-oz-plastic-cups-with-lids-95mm-vs-117mm': {
+    code:'mixed', models:['95-750 Flat-Bottom PP','117-750 PET'], label:'Compare both 750 mL cups',
+    note:'Please match a lid to each rim for a 24 US fl oz drink and confirm the assembled heights.'
+  },
   'bubble-tea-cup-sizes-guide': {
     code:'pet', models:['95-500 PET','95-700 PET'], label:'Compare 500 and 700 mL samples',
     note:'Check usable fill for 16 and 22 US fl oz drinks with ice and pearls. Confirm closure fit for each cup.'

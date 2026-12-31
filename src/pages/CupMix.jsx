@@ -109,6 +109,9 @@ export default function CupMix(){
           <button type="button" className="btn btn-primary" disabled>Review quote request →</button>}
         </div>
       </div>
+      <p className="mix-lead">Need custom printed cups with lids? {plan.valid ?
+        <Link className="text-link" to={'/contact/?'+query+'&intent=print'}>Request a logo quote for these sizes →</Link> :
+        'Enter at least one valid quantity to request a logo quote for your selection.'} Ask for a separate artwork proof for each size.</p>
       <p className="mix-lead">The estimate rounds each size separately. We’ll confirm minimum quantities, lid fit and lid pricing before you order.</p>
     </div></section>
     <section className="section mix-help"><div className="container">
@@ -125,6 +128,7 @@ export default function CupMix(){
         <h3>Need 24 oz plastic cups with lids?</h3>
         <p>A full 24 US fl oz serving leaves about 40 mL in the 117-750 PET. This wide cup needs a separate lid check. Test the 92 mm base in your cup holder before you order.</p>
         <div className="mix-actions">
+          <Link className="text-link" to="/blog/24-oz-plastic-cups-with-lids-95mm-vs-117mm/">Compare 95 mm and 117 mm cups for 24 oz →</Link>
           <Link className="text-link" to={catalogLink('117-750 PET')} target="_blank" rel="noopener">See the 750 mL drawing →</Link>
           <Link className="text-link" to="/contact/?from=clear-plastic-cups-with-lids&model=117-750+PET&intent=sample&closure=Help+me+match+a+closure&oz=24&space=20">Request a 24 oz trial →</Link>
         </div>
