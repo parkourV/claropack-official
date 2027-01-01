@@ -7,6 +7,8 @@ import {modelView} from '../data/modelViews.js'
 import {DetailWindow} from './ModelView.jsx'
 import { posts } from '../data/posts.jsx'
 import { reviewRim, orderSize, cartonPlan } from '../data/cartons.js'
+import {readCases,caseOrder,caseText} from '../data/caseOrder.js'
+import {CaseFields} from './CaseOrder.jsx'
 import {mixSource,readMix,mixPlan,mixDescription,format} from '../data/cupMix.js'
 import {MixFields,MixTotal} from './CupMix.jsx'
 import PrintRuns, {printPlan,readPrintRuns} from './PrintRuns.jsx'
@@ -78,6 +80,8 @@ function defaults(search) {
   const mix=from===mixSource && code==='pet' && !model ? readMix(params) : null
   const guide=params.get('guide')
   const referredBy=guide && Object.hasOwn(posts,guide) ? 'Guide: '+guide : ''
+  const items=readCases(params,from)
+  if(items) return {items,code:from==='food-packaging'?'food':'pet',from,referredBy,kind,print,brief:'',closure:'',quantity:''}
   if(mix && mixPlan(mix).valid) return {mix,code,from,referredBy,kind,print,brief:'',closure:'',quantity:''}
   if(from===mixSource && !model && code==='pet' && kind===types[1]) brief='Please recommend a 98 mm PET cup and lid sample set for a 12, 16 and 20 oz menu.'
   const runs=(from==='custom-printed-cups' || (from==='bubble-tea-cups' && model)) && kind===types[2] ? readPrintRuns(params.get('runs')) : null
@@ -96,6 +100,9 @@ export default function Contact() {
 }
 
 function QuoteForm({preset}) {
+  const [items,setItems]=useState(preset.items)
+  const cases=items && caseOrder(items)
+  const caseNames=cases?.lines.map(v=>v.row[0]).join(', ')
   const [mix,setMix]=useState(preset.mix)
   const order=mix && mixPlan(mix)
   const mixText=order?.valid ? mixDescription(order.lines) : ''
@@ -104,7 +111,7 @@ function QuoteForm({preset}) {
   const [kind,setKind]=useState(preset.kind)
   const [runs,setRuns]=useState(preset.runs)
   const batch=kind===types[2] && runs ? printPlan(runs,model?.pack) : null
-  const incomplete=Boolean((order && !order.valid) || (batch && !batch.empty && !batch.valid))
+  const incomplete=Boolean((cases && !cases.valid) || (order && !order.valid) || (batch && !batch.empty && !batch.valid))
   const [print,setPrint]=useState(preset.print)
   const [closure,setClosure]=useState(()=>preset.closure)
   const [briefFields,setBriefFields]=useState({artworkCount:'',perDesign:'',artworkState:'',ink:'',rim:preset.measured || '',machine:'',rollWidth:'',filmLabel:''})
@@ -125,7 +132,7 @@ function QuoteForm({preset}) {
   const [note,setNote]=useState('')
   const started=useRef(false)
   const busy=useRef(false)
-  const track=(event)=>{ window.dataLayer?.push?.({event,source_page:preset.from,product_line:code,model_code:model?.name||''}) }
+  const track=(event)=>{ window.dataLayer?.push?.({event,source_page:preset.from,product_line:code,model_code:caseNames||model?.name||''}) }
   function change(e) {
     if (!started.current) { started.current=true; track('quote_start') }
     setValues(v=>({...v,[e.target.name]:e.target.value}))
@@ -145,7 +152,7 @@ function QuoteForm({preset}) {
   const plan=model?.pack && cartonPlan(values.quantity,model.pack)
   const packing=batch ? batch.packing : plan ? 'Full-carton estimate: '+plan.cartons.toLocaleString('en-US')+' × '+model.pack+' ('+plan.extra.toLocaleString('en-US')+' extra). Confirm before ordering.' : ''
   const via=[preset.planner && model && 'Via cup carton calculator',preset.referredBy].filter(Boolean).join('\n')
-  const canSelectClosure=!mix && (model?.pair || ['pet','pp','lids'].includes(code))
+  const canSelectClosure=!cases && !mix && (model?.pair || ['pet','pp','lids'].includes(code))
   const closureLine=canSelectClosure && closure ? 'Closure: '+closure : ''
   const showRim=canSelectClosure && !model?.pair && (Boolean(closure) || code==='lids')
   const showMachine=canSelectClosure && closure==='Sealing film'
@@ -165,12 +172,13 @@ function QuoteForm({preset}) {
     showMachine && detail('Film label or material',briefFields.filmLabel)
   ].filter(Boolean).join('\n')
   const directOnly=import.meta.env.VITE_QUOTE_BACKEND === 'direct'
-  const needsDescription=!mix && !model && !item && !closureLine && !briefLines && !directOnly
-  const subject=kind+' • '+(mix ? '98 mm PET cups by size' : model?.name||item||lines[code])
-  const quantity=order?.valid ? String(order.total) : batch?.valid ? String(batch.total) : values.quantity
-  const message=[mixText||model?.details||item||lines[code],via,packing,closureLine,printLine,briefLines,values.message.trim(), 'Source: '+preset.from].filter(Boolean).join('\n')
+  const needsDescription=!cases && !mix && !model && !item && !closureLine && !briefLines && !directOnly
+  const subject=kind+' • '+(caseNames || (mix ? '98 mm PET cups by size' : model?.name||item||lines[code]))
+  const listText=caseText(cases,code==='food') || mixText
+  const quantity=cases?.valid ? String(cases.total) : order?.valid ? String(order.total) : batch?.valid ? String(batch.total) : values.quantity
+  const message=[listText||model?.details||item||lines[code],via,packing,closureLine,printLine,briefLines,values.message.trim(), 'Source: '+preset.from].filter(Boolean).join('\n')
   const overLimit=message.length>1500
-  const draft=['Hello Claropack,',subject,mixText||model?.details,via,packing,closureLine,printLine,briefLines,values.message.trim(),quantity && 'Quantity: '+quantity,values.country && 'Destination: '+values.country,values.name,values.company,values.email,'Source: '+preset.from].filter(Boolean).join('\n')
+  const draft=['Hello Claropack,',subject,listText||model?.details,via,packing,closureLine,printLine,briefLines,values.message.trim(),quantity && 'Quantity: '+quantity,values.country && 'Destination: '+values.country,values.name,values.company,values.email,'Source: '+preset.from].filter(Boolean).join('\n')
   const mail='mailto:'+address+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(draft)
   const wa=chat+'?text='+encodeURIComponent(draft)
   async function submit(e){
@@ -182,7 +190,7 @@ function QuoteForm({preset}) {
     setStatus('sending')
     try {
       const payload={...values,quantity, name:values.name.trim(), email:values.email.trim(), message,
-        inquiry_type:kind, category:lines[code], model:order?.valid ? order.lines.map(v=>v.row[0]).join(', ') : model?.name || '', source:preset.from,
+        inquiry_type:kind, category:lines[code], model:caseNames || (order?.valid ? order.lines.map(v=>v.row[0]).join(', ') : model?.name || ''), source:preset.from,
         website:e.currentTarget.elements.website.value}
       const signature=JSON.stringify(payload)
       if (lastRequest.current?.signature!==signature) {
@@ -224,7 +232,7 @@ function QuoteForm({preset}) {
           <p className="quote-hint">Need help choosing? Include a photo of your cup rim, lid or current packaging in your email or chat.</p>
         </div>
         {status==='sent' ? <div className="form-success" role="status" ref={el=>el?.scrollIntoView({block:'nearest'})}>
-          <h2>Thank you, we received your request.</h2><p>We’ll reply to {values.email} about {model?.name||item||lines[code]}.</p>
+          <h2>Thank you, we received your request.</h2><p>We’ll reply to {values.email} about {caseNames||model?.name||item||lines[code]}.</p>
           <Link to="/products/" className="text-link">Back to the catalog →</Link>
         </div> :
         <form className="inquiry-form" method="post" data-component="b2b-form" onSubmit={submit}>
@@ -237,6 +245,16 @@ function QuoteForm({preset}) {
           }}>Remove</button></div>}
           <input type="text" hidden name="website" aria-hidden="true" tabIndex={-1} autoComplete="off"/>
           <fieldset disabled={status==='sending'}>
+          {items && <fieldset className="quote-brief">
+            <legend>{code==='food'?'PP bucket':'PET cup'} case order</legend>
+            <CaseFields source={preset.from} items={items} setItems={v=>{
+              if(!started.current){started.current=true;track('quote_start')}
+              setItems(v)
+              setNote('')
+            }}/>
+            <p className="brief-hint">The request includes separate lid pricing, confirmed case sizes and shipping weights. Add any special closure requirements below.</p>
+            <button type="button" className="case-edit" onClick={()=>{setItems(null);setNote('')}}>Remove case list</button>
+          </fieldset>}
           {mix && <div className="mix-quote">
             <strong>98 mm PET cups</strong>
             <ul>{order.lines.map(v=><li key={v.oz}>{v.row[0]} · {v.plan?format(v.quantity):'Check quantity'} · {v.lid}</li>)}</ul>
@@ -248,11 +266,11 @@ function QuoteForm({preset}) {
             <button type="button" onClick={()=>{setMix(null);setNote('')}}>Remove cup list</button>
           </div>}
           <div className="form-row">
-            <label className="form-field">Product line<select name="category" value={code} onChange={e=>{setCode(e.target.value);setMix(null);setRuns(null);choosePackType('');setClosure('');setModel(null);setBriefFields(v=>({...v,rim:'',machine:'',rollWidth:'',filmLabel:''}));setNote('')}}>
+            <label className="form-field">Product line<select name="category" value={code} onChange={e=>{setCode(e.target.value);setItems(null);setMix(null);setRuns(null);choosePackType('');setClosure('');setModel(null);setBriefFields(v=>({...v,rim:'',machine:'',rollWidth:'',filmLabel:''}));setNote('')}}>
               {Object.entries(lines).map(([k,n])=><option key={k} value={k}>{n}</option>)}</select></label>
             <label className="form-field">I need<select name="inquiry_type" value={kind} onChange={e=>setKind(e.target.value)}>{types.map(t=><option key={t}>{t}</option>)}</select></label>
           </div>
-          {options && <fieldset className="quote-brief">
+          {!items && options && <fieldset className="quote-brief">
             <legend>Packaging details (optional)</legend>
             <label className="form-field">Packaging type
               <select name="packagingType" value={packType} onChange={e=>choosePackType(e.target.value)}>
@@ -308,7 +326,7 @@ function QuoteForm({preset}) {
           <label className="form-field">What should we quote?{needsDescription ? ' *' : ''}
             <textarea name="message" rows="3" maxLength="1000" required={needsDescription} value={values.message} onChange={change} placeholder={code==='food'?'Food type, portion size, closure and other items…':'Size, lid or film, logo printing and any other packaging…'}/></label>
           <div className="form-row">
-            {!mix && !batch && <label className="form-field">Order quantity<input name="quantity" maxLength="60" placeholder="e.g. 20,000 pcs" value={values.quantity} onChange={change}/></label>}
+            {!cases && !mix && !batch && <label className="form-field">Order quantity<input name="quantity" maxLength="60" placeholder="e.g. 20,000 pcs" value={values.quantity} onChange={change}/></label>}
             <label className="form-field">Ship to<input name="country" autoComplete="country-name" maxLength="90" placeholder="Country or port" value={values.country} onChange={change}/></label>
           </div>
           {packing && !batch && <p className="packing-note" role="status">{packing}</p>}

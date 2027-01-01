@@ -321,6 +321,10 @@ export default function BlogPost() {
                 {i===firstTable && slug==='cup-lid-compatibility-guide' && <p className="guide-context-link"><Link className="text-link" to="/products/lids-sealing-films/#strawless">Check the 90 mm strawless lid listing →</Link> · <Link className="text-link" to="/bubble-tea-cups/#boba-models" state={{guide:slug}}>Compare 95 mm PET and PP cups for bubble tea →</Link></p>}
                 {block.table && showSamplesWithTable && i === firstTable && (hasLidTrial(slug)
                   ? <LidTrial key={slug} slug={slug}/> : <GuideSamples slug={slug} />)}
+                {i===firstTable && ['pet-cup-capacity-carton-planning-guide','smoothie-cups-dome-lid-clearance','us-standard-98mm-pet-cups-guide'].includes(slug) &&
+                  <p className="guide-context-link">Planning a wholesale order? <Link className="text-link" to="/products/pet-cold-cups/#case-order" state={{guide:slug}}>Compare PET case packs and download the model list</Link>. Ask for matching lids separately.</p>}
+                {i===firstTable && ['105mm-dessert-bucket-pp-cup-guide','109mm-pp-fruit-bucket-torch-cup-size-chart','119mm-pp-cup-size-chart-700ml-1000ml','pet-dessert-cups-sourcing-guide'].includes(slug) &&
+                  <p className="guide-context-link"><Link className="text-link" to="/food-packaging/#case-order" state={{guide:slug}}>Calculate pieces per order for PP dessert and fruit buckets</Link> and compare case quantities before requesting prices.</p>}
                 {i===firstTable && slug==='cup-sealing-film-machine-guide' &&
                   <p className="guide-context-link">Adding a logo to a sealed drink? <Link className="text-link" to="/bubble-tea-cups/#boba-print" state={{guide:slug}}>Select a 95 mm cup for a print and film trial</Link>. Choose sealing film to include the machine and roll details.</p>}
                 {i===firstTable && slug==='custom-cup-printing-cost-guide' &&

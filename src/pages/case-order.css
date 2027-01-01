@@ -1,0 +1,32 @@
+.case-order {background:#f0f9ff;padding:clamp(34px,5vw,70px) 0;scroll-margin-top:76px;color:#0c4a6e}
+.case-layout {display:grid;grid-template-columns:minmax(0, .88fr) minmax(0, 1.12fr);gap:clamp(22px,5vw,65px);align-items:start}
+.case-layout h2 {font-size:clamp(1.7rem,3.2vw,2.35rem);line-height:1.15;letter-spacing:-.025em}
+.case-layout p {margin:15px 0;color:#475569;max-width:58ch}
+.case-sheet {background:white;min-width:0;padding:clamp(16px,3vw,30px);border-top:3px solid #0284c7;box-shadow:var(--shadow-subtle)}
+.case-download,.case-edit {display:inline-flex;align-items:center;gap:8px;background:none;border:0;color:#03699a;font:inherit;font-size:.94rem;font-weight:650;text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:8px 0;min-height:44px}
+.case-download:disabled,.case-order .btn:disabled {opacity:.65;cursor:not-allowed}
+.case-fields {min-width:0;color:#0c4a6e}
+.case-line {display:grid;grid-template-columns:minmax(0,1fr) minmax(80px,23%);gap:9px 14px;align-items:start;border-bottom:1px solid #d5e6f1;padding:16px 0}
+.case-line:first-child {padding-top:0}
+.case-line label {font-size:.91rem;font-weight:650;min-width:0}
+.case-line select,.case-line input {display:block;background:white;color:#16334b;font:inherit;font-weight:400;font-size:1rem;margin-top:5px;border:1px solid #92b4c7;border-radius:6px;min-width:0;width:100%;padding:8px;height:46px}
+.case-facts {display:grid;gap:3px;font-size:.91rem;line-height:1.45;color:#475569}
+.case-facts strong {color:#0c4a6e;font-variant-numeric:tabular-nums}
+.case-facts [role=alert]{color:#9e3412}
+.case-line .case-edit {justify-self:end}
+.case-sum {font-size:.96rem;margin:12px 0 16px}
+.case-sum strong {font-size:1.28rem}
+.case-fields :focus-visible,.case-download:focus-visible {outline:3px solid #0284c7;outline-offset:2px}
+.case-mobile-model {display:none}
+@media(max-width:1440px){
+  main:has(.case-sheet[data-in-view]) ~ .wa-float {display:none}
+}
+@media(max-width:830px){.case-layout {grid-template-columns:1fr}.case-sheet .btn {width:100%}}
+@media(max-width:540px){
+ .case-line {grid-template-columns:minmax(0,1fr) auto;gap:8px}
+ .case-line label:first-child,.case-facts {grid-column:1/-1}
+ .case-line label:nth-child(2) {display:flex;align-items:center;gap:10px}
+ .case-mobile-model {display:block;font-weight:600}
+ .case-line input {max-width:116px;margin-top:0}
+ .case-line .case-edit {grid-column:2;grid-row:2}
+}

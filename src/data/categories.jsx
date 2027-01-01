@@ -119,8 +119,8 @@ export const categories = {
   'pet-cold-cups': {
     name: 'PET Cold Cups',
     h1: 'Wholesale PET Cold Cups for Iced Coffee & Cold Drinks',
-    title: 'Wholesale PET Iced Coffee Cups with Lids | Claropack',
-    description: 'Compare clear PET iced coffee cups with lids by size and rim diameter. Shortlist 16, 20 and 24 oz options and request cup and lid samples.',
+    title: 'Wholesale PET Cold Cups & Lids for Iced Coffee | Claropack',
+    description: 'Filter clear PET cold cups by rim and capacity. Download specifications, compare pieces per case and request wholesale pricing for cups and matching lids.',
     img: fallbackImages.pet,
     intro: 'Clear PET cup models for cold beverages and desserts. The latest catalog lists 90, 92, 95, 98, 107 and 117mm series with model-level dimensions, weights and carton quantities.',
     whyTitle: 'Use the Complete Catalog Row for Sourcing',
@@ -128,6 +128,7 @@ export const categories = {
     features: ['90 / 92 / 95 / 98 / 107 / 117mm catalog series', '200ml to 1,000ml listed capacities', 'Model-level dimensions and gram weights', 'Carton quantities listed where shown in the catalog', 'Confirm exact lid and sealing-film fit by sample', 'Confirm printing, MOQ and food-contact documents per model', 'Use final drawings for production decisions'],
     specs: { head: commonSpecHead, rows: petRows },
     faqs: [
+      { q:'How many clear PET cups come in a case?', a:'The 90, 92, 95 and 98 mm series list 1,000 cups per case. The 107 mm models list 600, and the 117 mm models list 500. Confirm lid codes, sleeve counts and lid cases separately.' },
       { q:'Why does a 92 mm PET cup photo show 93 mm?', a:'The catalog uses 92 mm as the series name. The size sheets show 93 mm across the top for these models. Send the exact model and the lid drawing for a fit check before ordering.' },
       { q:'Which 98 mm PET cup is shorter at 500 mL?', a:'The 98-500 B PET is 121 mm tall. The 98-500 A PET is 126 mm tall. Both have a listed 62 mm base. Check the height of the fitted lid separately.' },
       { q: 'Which PET cups should I shortlist for iced coffee?', a: 'For 16, 20 and 24 US fl oz with 20 ml headspace, start at about 494, 612 and 730 ml respectively. Consider 95-500 PET, 95-700 PET and 117-750 PET. Test usable capacity with your ice and drink recipe, especially for the wide 117 mm rim.' },

@@ -1,17 +1,16 @@
 import React from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useSEO, useJsonLd } from '../seo.jsx'
-import { categories } from '../data/categories.jsx'
+import {caseCatalogs} from '../data/caseOrder.js'
+import CaseOrder from './CaseOrder.jsx'
 import { catalogLink } from '../data/modelViews.js'
 import { DetailWindow } from './ModelView.jsx'
 import './food.css'
 
-const bucketRows = categories['injection-pp-cups'].specs.rows.filter(
-  ([model]) => model.includes('Dessert Bucket PP') || model.includes('Fruit Bucket PP')
-)
+const bucketRows = caseCatalogs['food-packaging']
 const families = [
-  ['deli', 'Salad & deli packaging', 'Describe the food, display conditions and lid needs.'],
-  ['portion', 'Sauce & portion packs', 'Provide the portion volume and preferred closure.'],
+  ['deli', 'Deli containers with lids', 'Specify the filled portion, maximum stack height and lid style. Ask whether the case count includes both containers and lids.'],
+  ['portion', 'Sauce & portion cups', 'Send the fill volume, sauce type and delivery conditions. Request the cup and lid together for a closure trial.'],
   ['bakery', 'Bakery packaging', 'Share product dimensions and protection requirements.'],
 ]
 
@@ -48,6 +47,7 @@ function modelInquiry(model,guide,intent='sample') {
 }
 
 const bucketAnswers = [
+  ['How many PP buckets come in a case?', 'The 105 mm dessert buckets list 400 pieces per case. The 109 mm fruit buckets list 240 and the 119 mm fruit buckets list 300. Ask for the matching lid price and packing count separately.'],
   ['Which PP buckets should I compare for a small portion?', 'The 400 Dessert Bucket PP lists 400 mL and 105 × 85 × 79 mm. The handled 109-380 Fruit Bucket PP lists 380 mL and 109 × 70 × 88 mm. Compare the opening and handle clearance with your finished portion.'],
   ['How do the 1,000 mL fruit bucket A and B versions differ?', 'Both 119-1000 Fruit Bucket PP versions list 1,000 mL and 300 pieces per carton. A lists 119 × 140 × 86 mm and 45 g. B lists 119 × 147 × 86 mm and 47 g. Check the taller B sample against your shelf and carrier.'],
   ['Can I use the same lid or sealing film across these buckets?', 'A shared caliber does not establish lid or film fit. Request the exact bucket and closure samples, and confirm machine tooling, intended temperature and food-contact documentation for your application.'],
@@ -70,8 +70,8 @@ export default function FoodPackaging() {
   const guide=useLocation().state?.guide
   useJsonLd(bucketSchema)
   useSEO({
-    title: 'Food Packaging & PP Dessert Buckets | Claropack',
-    description: 'Compare catalog PP dessert and fruit buckets by model, capacity and dimensions. Send requirements for complementary food packaging to Claropack.',
+    title: 'Wholesale Food Packaging | PP Dessert & Fruit Buckets',
+    description: 'Compare PP dessert and fruit buckets from 380 to 1,000 mL. Download case packs, request lid samples or specify takeout containers and deli packaging.',
     image: scenes[0].image,
     imageAlt: scenes[0].alt,
   })
@@ -90,7 +90,7 @@ export default function FoodPackaging() {
               <p>Start with listed bucket models for desserts and fruit, or share your requirements for complementary food packaging.</p>
               <div className="hero-ctas">
                 <a className="btn btn-primary" href="#bucket-catalog">Compare bucket models</a>
-                <Link className="btn btn-outline" to="/products/">Browse cups and lids</Link>
+                <a className="btn btn-outline" href="#case-order">Download specs &amp; plan cases</a>
               </div>
             </div>
             <aside className="food-hero-note">
@@ -124,6 +124,7 @@ export default function FoodPackaging() {
         </div>
       </section>
 
+      <CaseOrder source="food-packaging"/>
       <section className="section" id="bucket-catalog">
         <div className="container">
           <div className="food-section-heading">
@@ -181,7 +182,7 @@ export default function FoodPackaging() {
           </div>
           <div className="food-family-list">
             {families.map(([item, name, description]) => (
-              <div className="food-family" key={item}>
+              <div className="food-family" id={item} key={item}>
                 <h3>{name}</h3><p>{description}</p>
                 <Link to={foodInquiry(item,guide)}>Ask about {name.toLowerCase()} →</Link>
               </div>

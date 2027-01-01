@@ -204,6 +204,70 @@ try {
       assert.match(printed.message,/Design 1 = 1,000, Design 2 = 4,000/)
       assert.match(printed.message,/One-color logo/)
     }
+    for (const [guide,source,second,expected,edited,nRows] of [
+      ['smoothie-cups-dome-lid-clearance','pet-cold-cups','117-750 PET',3500,4000,43],
+      ['105mm-dessert-bucket-pp-cup-guide','food-packaging','109-380 Fruit Bucket PP',1520,1760,9]
+    ]){
+      await page.goto(origin+'/blog/'+guide+'/')
+      await page.click('a[href$="#case-order"]')
+      await page.waitForSelector('.case-line input')
+      const setCases=async (i,n)=>page.$$eval('.case-line input',(inputs,index,val)=>{
+        const el=inputs[index]
+        Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(el,val)
+        el.dispatchEvent(new Event('input',{bubbles:true}))
+      },i,n)
+      const download=async selector=>page.evaluate(async selector=>{
+        let blob
+        const orig=URL.createObjectURL
+        const click=HTMLAnchorElement.prototype.click
+        try{
+          URL.createObjectURL=b=>{blob=b;return orig.call(URL,b)}
+          HTMLAnchorElement.prototype.click=()=>{}
+          document.querySelector(selector).click()
+          return await blob.text()
+        }finally{URL.createObjectURL=orig;HTMLAnchorElement.prototype.click=click}
+      },selector)
+      const sheet=await download('#case-order .case-download')
+      assert.equal(sheet.trim().split('\n').length,nRows+1)
+      assert(sheet.includes('https://claropack.com/products/'))
+      if(source==='pet-cold-cups'){
+        await page.select('.catalog-filters select','92 mm')
+        const filtered=await download('.catalog-filters .case-download')
+        assert(filtered.includes('Confirm the drawing') && !filtered.includes('98-500 A PET'))
+        await page.select('.catalog-filters select','')
+      }
+      await setCases(0,'2')
+      await page.click('.case-add')
+      await page.select('select[aria-label="Model 2"]',second)
+      await page.waitForSelector('.case-sheet[data-in-view]')
+      assert(await page.$eval('.wa-float',el=>getComputedStyle(el).display==='none'))
+      await setCases(1,'0')
+      assert(!await exists('.case-sheet a.btn'))
+      await setCases(1,'3')
+      assert((await page.$eval('.case-sum',e=>e.innerText)).includes(expected.toLocaleString('en-US')))
+      if(process.env.CASE_PREVIEW) await (await page.$('#case-order')).screenshot({path:root+'/../outputs/case-'+source+'-'+width+'.png'})
+      await page.click('.case-sheet a.btn')
+      await page.waitForSelector('form .case-sum')
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+      for (const content of [await draft(),await whatsapp()]){
+        assert(content.includes('Guide: '+guide) && content.includes(second))
+        assert(content.includes('Quantity: '+expected))
+      }
+      await setCases(1,'-1')
+      assert(!await exists('.quote-alternatives'))
+      await setCases(1,'4')
+      assert((await draft()).includes('Quantity: '+edited))
+      if(await exists('[name=email]')){
+        const sent=await submitLocal()
+        assert.equal(sent.quantity,String(edited))
+        assert(sent.model.includes(second))
+        assert.equal(sent.source,source)
+        assert(sent.message.includes('gross weight'))
+      }
+    }
+    await visit('/contact/?from=food-packaging&intent=bulk&sku=98-500+A+PET&cases=10')
+    assert(!await exists('form .case-fields'))
+    console.log(width,'case quotes and specification downloads passed')
     const openTrial=async slug=>{
       await page.goto(origin+'/blog/'+slug+'/#lid-trial')
       await page.waitForSelector('.lid-trial')

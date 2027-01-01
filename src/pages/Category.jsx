@@ -4,6 +4,7 @@ import { reviewRim } from '../data/cartons.js'
 import './catalog.css'
 import {anchorFor, modelView, seriesImages} from '../data/modelViews.js'
 import ModelSummary from './ModelSummary.jsx'
+import CaseOrder,{DownloadSpecs} from './CaseOrder.jsx'
 import IcedCoffee from './IcedCoffee.jsx'
 import { Link, useParams, useLocation, Navigate } from 'react-router-dom'
 import { useSEO, useJsonLd } from '../seo.jsx'
@@ -89,10 +90,11 @@ export default function Category() {
           <p>{cat.intro}</p>
           {['pet-cold-cups','lids-sealing-films'].includes(slug) && <p><Link className="text-link" to="/clear-plastic-cups-with-lids/">Get a combined quote for 12, 16 and 20 oz cups with lids →</Link></p>}
           <a className="text-link" href="#models">Compare models and sizes ↓</a>
+          {slug==='pet-cold-cups' && <p><a className="text-link" href="#case-order">Download PET cup specs or order by case ↓</a></p>}
         </div>
       </section>
 
-      {slug === 'pet-cold-cups' && <IcedCoffee rows={rows} />}
+      {slug === 'pet-cold-cups' && <><IcedCoffee rows={rows} /><CaseOrder source={slug}/></>}
       <section className="section">
         <div className="container about-grid">
           <div className="sol-art" style={{ background: '#fff' }}>
@@ -172,6 +174,7 @@ export default function Category() {
             </select></label>
             <label className="with-photos"><input type="checkbox" checked={illustrated} onChange={e=>setIllustrated(e.target.checked)}/> With size photos</label>
             <button type="button" className="btn btn-outline" onClick={() => { setCaliber(''); setCapacity(''); setIllustrated(false) }}>Clear filters</button>
+            {slug==='pet-cold-cups' && <DownloadSpecs rows={visibleRows} name="PET-selection"/>}
             <span role="status">{visibleRows.length} of {rows.length} models</span><a className="text-link" href="#specifications">View table ↓</a>
           </div>}
           {visibleRows.length === 0 && <p role="status">No models match these filters. <button type="button" onClick={() => { setCaliber(''); setCapacity(''); setIllustrated(false) }}>Clear filters</button></p>}
