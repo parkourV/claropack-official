@@ -68,7 +68,7 @@ export const buyerGuides = {
     ]
   },
   'pe-vs-pla-lined-paper-bowls': {
-    ...byline,
+    ...byline, dateModified:'2027-01-01',
     title:'PE vs PLA Lined Paper Bowls: A Takeout Buyer’s Guide',
     description:'Compare PE and PLA lined paper bowls for soup and salads. Use a sample checklist to specify the lining, lid, fill temperature and delivery time.',
     excerpt:'Compare paper bowls with the same portion, lid and delivery time. Use the sample checklist for soup, salads and takeaway meals.',
@@ -89,6 +89,8 @@ export const buyerGuides = {
          ['At handoff','Rim moisture, base seam and sidewall firmness','Note the first wet area and time'],
          ['After opening','Dressing marks, distortion or lid release','Send the sample code, photos and trial notes']
        ]}},
+      {h2:'Should I order a separate dressing cup for a paper salad bowl?',body:'Pack two identical salads. Put the dressing in a sealed portion cup for one and mix it into the other. After your usual delivery time, check the base, seam and lid on both. If you put the portion cup inside the bowl, check that the lid closes without pressing it into the salad.'},
+      {h2:'How do I compare lid costs when buying by the case?',body:'For 2,000 salads, compare the cost of 2,000 complete sets. If a quote lists 500 bowls per case and 1,000 lids per case, that example needs four cases of bowls and two of lids. Ask whether lids are included before adding their cost. Count a separate dressing cup and its lid as two more parts.'},
       {h2:'What to send for a comparable paper bowl quote',body:'Include the food, portion in mL, fill temperature, expected time in the bowl, lid preference, monthly units, number of print designs and destination. If a particular waste program applies, include its accepted product list. Ask for availability, carton dimensions and a sample for each proposed construction.'}
     ],
     faqs:[

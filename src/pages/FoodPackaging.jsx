@@ -5,12 +5,13 @@ import {caseCatalogs} from '../data/caseOrder.js'
 import CaseOrder from './CaseOrder.jsx'
 import { catalogLink } from '../data/modelViews.js'
 import { DetailWindow } from './ModelView.jsx'
+import FoodKit from './FoodKit.jsx'
 import './food.css'
 
 const bucketRows = caseCatalogs['food-packaging']
 const families = [
-  ['deli', 'Deli containers with lids', 'Specify the filled portion, maximum stack height and lid style. Ask whether the case count includes both containers and lids.'],
-  ['portion', 'Sauce & portion cups', 'Send the fill volume, sauce type and delivery conditions. Request the cup and lid together for a closure trial.'],
+  ['deli', 'Deli containers with lids', 'For a 16 oz deli container, specify volume in US fl oz or mL and measure the filled height with the lid. For a three-high display, stack three filled samples and compare the total height with your shelf opening.'],
+  ['portion', 'Sauce & portion cups', 'For 2 oz sauce cups with lids, test about 59 mL of dressing in the sample. Leave room to close the lid. Ask for the usable fill level, lid code and case quantity of each part.'],
   ['bakery', 'Bakery packaging', 'Share product dimensions and protection requirements.'],
 ]
 
@@ -24,10 +25,10 @@ const scenes = [
   },
   {
     item: 'bowls',
-    title: 'Paper bowls',
+    title: 'Paper salad bowls with lids',
     image: '/assets/scenes/kraft-meal.webp',
     alt: 'Round kraft paper bowl holding salad with a clear lid alongside',
-    detail: 'For salads and other served portions. Specify bowl capacity, lining and lid requirements.',
+    detail: 'Specify the finished portion and dressing. Compare a clear display lid with a paper lid and ask for lining options on the same bowl.',
   },
   {
     item: 'bags',
@@ -47,6 +48,8 @@ function modelInquiry(model,guide,intent='sample') {
 }
 
 const bucketAnswers = [
+  ['How many lids do I need for 2,000 takeout salads?', 'With one bowl and a separate dressing cup per meal, plan for 2,000 bowl lids and 2,000 portion cup lids. Check whether each container price already includes a lid. Request the packing count for each part before converting to cases.'],
+  ['What size portion cup holds 2 US fl oz of sauce?', 'Two US fluid ounces is about 59 mL. If 59 mL is the actual portion, check the fill line below the closed lid. A cup rated at 59 mL to the brim may leave too little clearance for transport.'],
   ['How many PP buckets come in a case?', 'The 105 mm dessert buckets list 400 pieces per case. The 109 mm fruit buckets list 240 and the 119 mm fruit buckets list 300. Ask for the matching lid price and packing count separately.'],
   ['Which PP buckets should I compare for a small portion?', 'The 400 Dessert Bucket PP lists 400 mL and 105 × 85 × 79 mm. The handled 109-380 Fruit Bucket PP lists 380 mL and 109 × 70 × 88 mm. Compare the opening and handle clearance with your finished portion.'],
   ['How do the 1,000 mL fruit bucket A and B versions differ?', 'Both 119-1000 Fruit Bucket PP versions list 1,000 mL and 300 pieces per carton. A lists 119 × 140 × 86 mm and 45 g. B lists 119 × 147 × 86 mm and 47 g. Check the taller B sample against your shelf and carrier.'],
@@ -70,8 +73,8 @@ export default function FoodPackaging() {
   const guide=useLocation().state?.guide
   useJsonLd(bucketSchema)
   useSEO({
-    title: 'Wholesale Food Packaging | PP Dessert & Fruit Buckets',
-    description: 'Compare PP dessert and fruit buckets from 380 to 1,000 mL. Download case packs, request lid samples or specify takeout containers and deli packaging.',
+    title: 'Wholesale Food Packaging | Bowls, Deli Cups & PP Buckets',
+    description: 'Compare 380–1,000 mL PP buckets or request paper salad bowls, deli containers and sauce cups with lids. Plan quantities and ask for itemized case pricing.',
     image: scenes[0].image,
     imageAlt: scenes[0].alt,
   })
@@ -87,9 +90,10 @@ export default function FoodPackaging() {
             <div>
               <p className="food-kicker">Food packaging sourcing</p>
               <h1>Food Packaging for Desserts, Fruit &amp; Takeout</h1>
-              <p>Start with listed bucket models for desserts and fruit, or share your requirements for complementary food packaging.</p>
+              <p>Compare PP dessert and fruit buckets by case. For takeaway meals, request paper bowls, deli containers and sauce cups with matching lids.</p>
               <div className="hero-ctas">
                 <a className="btn btn-primary" href="#bucket-catalog">Compare bucket models</a>
+                <a className="btn btn-outline" href="#meal-order">Price bowls, deli &amp; portion cups</a>
                 <a className="btn btn-outline" href="#case-order">Download specs &amp; plan cases</a>
               </div>
             </div>
@@ -124,6 +128,7 @@ export default function FoodPackaging() {
         </div>
       </section>
 
+      <FoodKit/>
       <CaseOrder source="food-packaging"/>
       <section className="section" id="bucket-catalog">
         <div className="container">
@@ -167,7 +172,7 @@ export default function FoodPackaging() {
 
       <section className="section food-bucket-answers">
         <div className="container food-guide">
-          <div><p className="food-kicker">Buyer questions</p><h2>Choosing a PP bucket</h2></div>
+          <div><p className="food-kicker">Buyer questions</p><h2>Planning food portions, lids and cases</h2></div>
           <div className="food-guide-items">
             {bucketAnswers.map(([question, answer]) => <div key={question}><h3>{question}</h3><p>{answer}</p></div>)}
           </div>
@@ -177,7 +182,7 @@ export default function FoodPackaging() {
       <section className="section alt">
         <div className="container">
           <div className="food-section-heading">
-            <div><p className="food-kicker">Additional inquiries</p><h2>Complementary food packaging</h2></div>
+            <div><p className="food-kicker">Additional inquiries</p><h2>Deli containers, portion cups and bakery packaging</h2></div>
             <p>These items are quoted against your requirements. Share your specifications so availability and options can be checked.</p>
           </div>
           <div className="food-family-list">
@@ -203,7 +208,7 @@ export default function FoodPackaging() {
       </section>
       <section className="section alt" id="paper-bowls">
         <div className="container food-guide">
-          <div><p className="food-kicker">Paper bowl sourcing</p><h2>PE vs PLA lined paper bowls</h2><Link className="food-select" to="/blog/pe-vs-pla-lined-paper-bowls/">See the bowl sample checklist →</Link></div>
+          <div><p className="food-kicker">Paper bowl sourcing</p><h2>PE vs PLA lined paper bowls</h2><p><a className="food-select" href="#meal-order">Build a bowl and dressing cup quote ↑</a></p><Link className="food-select" to="/blog/pe-vs-pla-lined-paper-bowls/">See the bowl sample checklist →</Link></div>
           <div className="food-guide-items">
             <div><h3>Which lining should I request?</h3><p>PE means polyethylene. PLA means polylactic acid. Specify the lining your buyer requires, or request a comparison for the same bowl volume, paper weight and lid. Confirm availability for each combination.</p></div>
             <div><h3>What should I compare?</h3><p>For a soup order, share the filling temperature and delivery time. For a salad, describe the dressing and chilled storage time. Request documentation for that use and test the lid and seam with your recipe.</p></div>

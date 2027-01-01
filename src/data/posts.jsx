@@ -110,9 +110,9 @@ export const posts = {
   },
   'bubble-tea-cup-sizes-guide': {
     title: 'Bubble Tea Cup Sizes in mL and oz: 16 oz vs 22 oz Milk Tea',
-    description: 'A 16 oz milk tea is about 473 mL and a 22 oz drink is about 651 mL. Compare boba sizes from 12 to 32 oz and see how much space to leave for ice and pearls.',
+    description: '16 oz vs 22 oz milk tea is about 473 vs 651 mL. See a 12–32 oz size chart, check room for ice and pearls, and calculate 500 and 700 mL cup cases.',
     date: '2026-07-31',
-    dateModified: '2026-12-30',
+    dateModified: '2027-01-01',
     author: 'Claropack Sourcing Advisor',
     excerpt: 'A 16 US fl oz milk tea holds about 473 mL. A 22 US fl oz serving holds about 651 mL, or 37.5% more. Shops use different names for regular and large, so check the volume on the menu.',
     quickFacts: [
@@ -139,6 +139,8 @@ export const posts = {
           ] } },
       { type: 'text', h2: 'Will a 500 mL or 700 mL cup fit the recipe?',
         body: 'If 16 oz is the total finished volume, a nominal 500 mL cup leaves about 27 mL on paper. For a 22 oz drink in a 700 mL cup, the difference is about 49 mL. If your menu ounces count only the liquid, pearls and ice still need space. Make one drink in each sample, fit the lid or film and mark the highest fill line that keeps the rim dry.' },
+      { type: 'text', h2: 'How many cups should a milk tea shop order for two sizes?',
+        body: 'Suppose a shop serves 160 regular and 70 large drinks per day for 20 days. That works out to 3,200 regular and 1,400 large cups before waste or existing inventory. With 1,000 cups per carton for each 95 mm PET model, four regular cases and two large cases cover the run. Combining both quantities first would suggest five cases and leave one size short.' },
       { type: 'comparison', h2: 'Will both milk tea sizes fit under the same dispenser?',
         body: 'The 700 mL example is 31 mm taller. With 150 mm of vertical clearance, the 157 mm cup will exceed the gap by 7 mm. The 126 mm cup leaves 24 mm before allowing for handling. Measure the gap above the drip tray and test how the operator removes a full drink.',
         table:{head:['Sample for a fill test','Listed size','Height','Base diameter'],rows:[

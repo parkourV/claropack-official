@@ -9,6 +9,7 @@ import {DetailWindow,Dimensions} from './ModelView.jsx'
 import {closureChoices,mlPerOz} from '../data/buyerGuides.js'
 import {menuSizes} from '../data/cupMix.js'
 import PrintRuns,{printPlan} from './PrintRuns.jsx'
+import MenuPlan from './MenuPlan.jsx'
 import './buying.css'
 
 const printOrigin = 'custom-printed-cups'
@@ -40,6 +41,7 @@ const printModels = [
 const bobaModels = [
   { title: 'Clear PET cold cups', catalog: petCatalog, models: ['95-500 PET', '95-700 PET'] },
   { title: 'U-shape injection PP cups', catalog: ppCatalog, models: ['95-500 U PP', '95-700 U PP'] },
+  { title: 'Flat-bottom injection PP cups', catalog: ppCatalog, models: ['95-500 Flat-Bottom PP', '95-750 Flat-Bottom PP'] },
 ]
 
 function catalogRow(catalog, model) {
@@ -111,6 +113,7 @@ const printFAQ=[
   ['What files should I send for a printed cup sample?', 'Send a vector logo if available, the desired print colors and a placement reference. Ask for the printable area of the chosen model before sizing wraparound artwork. Attach files to the email or WhatsApp draft after it opens.']
 ]
 const bobaFAQ=[
+  ['How many 95 mm boba cups are in a case?', 'The 95-500 PET and 95-700 PET list 1,000 cups per case. The 95-500 and 95-750 flat-bottom PP models list 500. Round up by model and ask for a separate lid count or film roll specification.'],
   ['How do I order custom boba cups for my existing sealer?', 'Choose a cup model and sealing film, then enter the number of cups for each design. Include the sealer model and roll label with your inquiry. Ask for a print proof and trial film for that cup material before approving the full run.'],
   ['Which 500 mL bubble tea cup fits a shorter machine?', 'The 95-500 U PP is 112 mm tall and the 95-500 PET is 126 mm tall. The PP base is 70 mm wide, compared with 60 mm for the PET cup. Check both the machine height and the holder opening.'],
   ['Can I use one sealing film on both PET and PP boba cups?', 'Check the film specification for both cup materials. A 95 mm rim describes the cup diameter. It does not identify the seal layer, roll width or settings. Test each material on the intended machine.'],
@@ -397,7 +400,7 @@ function BobaPrint({models,closure,setClosure,request}) {
 
 export function BobaCups() {
   const title = 'Custom Boba Cups & Wholesale Bubble Tea Cups | Claropack'
-  const description = 'Compare 95 mm PET and PP bubble tea cups. Request a custom logo quote by design, choose lids or sealing film and check samples with your existing sealer.'
+  const description = 'Plan 16 and 22 oz boba cups by case. Compare 95 mm PET and PP models, check lids or sealing film and request wholesale pricing or a custom logo proof.'
   const imageAlt = 'Bubble tea and fruit drinks served in clear cups'
   const guide=useLocation().state?.guide
   const [closure,setClosure]=useState('Help me match a closure')
@@ -429,19 +432,21 @@ export function BobaCups() {
         actions={(
           <>
             <a className="btn btn-primary" href="#boba-models">Compare 95 mm cups <ArrowDown size={17} aria-hidden="true" /></a>
+            <a className="buying-text-link" href="#menu-order">Plan 16 and 22 oz cases</a>
             <a className="buying-text-link" href="#boba-print">Get a custom logo quote</a>
             <a className="buying-text-link" href="#boba-fit">Already have a sealer?</a>
           </>
         )}
       >
-        Compare 95 mm PET cold cups and U-shape injection PP cups for your boba menu. Choose a catalog model, then test it with your lid or sealing setup before ordering in bulk.
+        Compare 95 mm PET cold cups with flat-bottom and U-shape injection PP cups for your boba menu. Choose a catalog model, then test it with your lid or sealing setup before ordering in bulk.
       </BuyingHero>
 
+      <MenuPlan closure={closure} setClosure={setClosure}/>
       <section className="section" id="boba-models" aria-labelledby="boba-models-title">
         <div className="container">
           <div className="buying-section-copy buying-section-head">
             <h2 id="boba-models-title">Compare 95 mm PET and PP cup models</h2>
-            <p>Both series include a listed 500 ml model. For a 700 ml requirement, the 95-700 PET has a listed capacity of 700 ml. Confirm the capacity of the 95-700 U PP before planning a serving.</p>
+            <p>All three series include a listed 500 mL model. For a 700 ml requirement, the 95-700 PET has a listed capacity of 700 ml. Confirm the capacity of the 95-700 U PP before planning a serving.</p>
           </div>
           <div className="closure-pick buying-controls">
             <div><label htmlFor="boba-lid" className="buying-model-label">Which closure do you need?</label>

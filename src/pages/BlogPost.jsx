@@ -254,6 +254,7 @@ export default function BlogPost() {
             <p className="guide-menu">
               <a className="text-link" href="#boba-size-chart">See the 12–32 oz chart ↓</a>
               <Link className="text-link" to="/bubble-tea-cups/#boba-models" state={{guide:slug}}>Compare 500 and 700 mL samples →</Link>
+              <Link className="text-link" to="/bubble-tea-cups/#menu-order" state={{guide:slug}}>Calculate cases for both sizes →</Link>
             </p>}
           {closureSamples[slug] && <Link className="text-link guide-closure" to="/products/lids-sealing-films/#match-closure" state={{guide:slug,closure:closureSamples[slug]}}>
             {closureSamples[slug]==='Sealing film'?'Request a film trial for your cup and sealer':'Check your cup against the 90 mm sip lid'} →
@@ -301,6 +302,10 @@ export default function BlogPost() {
               <div key={i} id={slug==='bubble-tea-cup-sizes-guide' && i===firstTable ? 'boba-size-chart' : undefined} style={{ marginBottom: 40, scrollMarginTop: 100 }}>
                 {block.h2 && <h2 style={{ fontSize: '1.75rem', marginBottom: 20 }}>{block.h2}</h2>}
                 {block.body && <p style={{ fontSize: '1.1rem', lineHeight: 1.8, color: '#334155', marginBottom: 20 }}>{block.body}</p>}
+                {i===firstTable && ['95mm-pet-pp-menu-planning-guide','95mm-pet-cups-16oz-22oz-selection-guide','95mm-round-injection-pp-cups-selection-guide'].includes(slug) &&
+                  <p className="guide-context-link"><Link className="text-link" to="/bubble-tea-cups/#menu-order" state={{guide:slug}}>Compare full cases for a 16 and 22 oz menu →</Link> Enter the target quantity for each size to see how many cups remain after the planned run.</p>}
+                {i===firstTable && slug==='pe-vs-pla-lined-paper-bowls' &&
+                  <p className="guide-context-link"><Link className="text-link" to="/food-packaging/#meal-order" state={{guide:slug}}>Price bowls, lids and side cups for one order →</Link> Choose soup or salad and enter your serving size and number of meals.</p>}
                 {i === firstBody && purchaseStep && <p className="guide-purchase-step"><Link className="text-link" to={purchaseStep[0]} state={{guide:slug}}>{purchaseStep[1]} →</Link></p>}
                 {i === firstBody && clearCupLink && <p className="guide-context-link">{clearCupLink[0]}<Link className="text-link" to="/clear-plastic-cups-with-lids/" state={{guide:slug}}>{clearCupLink[1]}</Link>{clearCupLink[2]}</p>}
                 
