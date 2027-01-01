@@ -1,0 +1,103 @@
+{
+  "date": "2027-01-01",
+  "title": "Smoothie Cups with Dome Lids: Will the Toppings Fit?",
+  "description": "Measure the gap above a smoothie at the center and near the rim. Compare 98 mm PET cups, check the straw opening and send a precise dome lid sample request.",
+  "topic": "Lids & delivery",
+  "category": "pet",
+  "scene": "smoothie",
+  "caption": "The berry smoothie rises higher above the rim than the mango drink. Check the sides of the mound as well as its peak.",
+  "keyword": "smoothie cups with dome lids",
+  "excerpt": "A swirl can clear the top of a dome and still smear against the side. Use two measurements to check the fit before ordering cases.",
+  "intro": "To check a smoothie cup with a dome lid, measure the topping above the cup rim in two places. Check the peak and the widest raised part of the topping. Compare each height with the space inside the fitted lid at that same spot. A tall dome can still press against a wide swirl near the edge.",
+  "purchase": [
+    "/clear-plastic-cups-with-lids/#order-sizes",
+    "Select a 98 mm PET cup and choose a dome lid for your quote"
+  ],
+  "samples": [
+    "98-500 A PET",
+    "98-500 B PET"
+  ],
+  "related": [
+    "smoothie-and-slush-cup-sizes-guide",
+    "cup-lid-compatibility-guide",
+    "us-standard-98mm-pet-cups-guide"
+  ],
+  "content": [
+    {
+      "h2": "Measure from the cup rim",
+      "body": "Make the tallest smoothie your shop sells using the usual scoop and garnish. Set the cup on a level counter and photograph it from the side with a ruler alongside. Use the top edge of the cup as zero. Mark the peak, then mark a second point where fruit or cream spreads toward the wall. Record how far each point sits from the center."
+    },
+    {
+      "body": "Ask for a side drawing of the lid seated on your cup, with the inside curve measured from the same rim line. An outside height can include the snap edge below that line. If you only have a physical sample, close it on a fresh serving and look through the side for contact marks."
+    },
+    {
+      "h2": "Why a lid with room at the top can still fail",
+      "body": "In this worked example, a shop tests a closed dome for pickup. Subtract the topping height from the inside height at each point. These example measurements illustrate the calculation and do not describe a catalog lid.",
+      "table": {
+        "head": [
+          "Test point",
+          "Inside height",
+          "Topping height",
+          "Gap"
+        ],
+        "rows": [
+          [
+            "Center",
+            "28 mm",
+            "23 mm",
+            "5 mm"
+          ],
+          [
+            "30 mm from center",
+            "16 mm",
+            "18 mm",
+            "−2 mm"
+          ]
+        ]
+      }
+    },
+    {
+      "body": "The center has 5 mm to spare. At the second point the cream projects 2 mm into the lid wall. Move the garnish inward and repeat the test with the same portion. If the presentation needs a wide topping, ask for a dome with more room at the sides. Check several servings before selecting the lid."
+    },
+    {
+      "h2": "Check the opening with the actual straw",
+      "body": "For drinks served with a straw, ask for the opening diameter and compare it with the widest part of your straw. Insert the straw at the angle a customer would use. Watch for the rim lifting or cream pushing out. For a closed pickup lid, check whether the customer will need to remove it to drink. Keep open and closed versions on separate quote lines."
+    },
+    {
+      "h2": "Compare two 500 mL PET cup samples",
+      "body": "The Claropack 98-500 A PET stands 126 mm tall. The 98-500 B PET stands 121 mm tall. Both list a 98 mm rim and a 62 mm base. Choosing B saves 5 mm of bare cup height, but the space above the rim depends on the fitted lid. Try each cup with the proposed lid and measure the closed package against your pickup shelf."
+    },
+    {
+      "h2": "What to include in the sample request",
+      "body": "Choose a cup model in the sample section, select Dome lid on the inquiry form and add your measurements. For example, “Please quote a dome for 98-500 B PET. Our topping rises 23 mm at the center and 18 mm at a point 30 mm from the center. Please send the fitted profile, opening options, matching lid code and pieces per case.” Include the order quantity and delivery city for a bulk quote."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How much extra room should I leave above a smoothie?",
+      "a": "Measure several servings from different staff members. Use the tallest profile at each test point, then check a filled sample after the usual handoff. A gap of zero means the topping already touches the lid."
+    },
+    {
+      "q": "How do I check a dome with a hole in the middle?",
+      "a": "Measure under the inner edge of the opening and farther down the slope. The open center has no roof to measure against. Check whether topping protrudes through the hole when you insert the straw."
+    },
+    {
+      "q": "Can I order one dome lid for both 98 mm cups?",
+      "a": "Ask the supplier to identify a lid code for each cup. If the proposed code is the same, test the snap fit around both rims and record each result before combining quantities."
+    }
+  ],
+  "sources": [
+    [
+      "Claropack PET cup dimensions and case counts",
+      "https://claropack.com/claropack-cup-specs.csv"
+    ],
+    [
+      "Claropack lid styles and sample requests",
+      "https://claropack.com/products/lids-sealing-films/"
+    ],
+    [
+      "Karat 98 mm dome lid opening options, for comparison only",
+      "https://lollicupstore.com/products/98mm-pet-plastic-dome-lids-1-000-ct"
+    ]
+  ]
+}
