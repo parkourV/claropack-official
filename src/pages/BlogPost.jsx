@@ -255,6 +255,9 @@ export default function BlogPost() {
               <a className="text-link" href="#boba-size-chart">See the 12–32 oz chart ↓</a>
               <Link className="text-link" to="/bubble-tea-cups/#boba-models" state={{guide:slug}}>Compare 500 and 700 mL samples →</Link>
             </p>}
+          {closureSamples[slug] && <Link className="text-link guide-closure" to="/products/lids-sealing-films/#match-closure" state={{guide:slug,closure:closureSamples[slug]}}>
+            {closureSamples[slug]==='Sealing film'?'Request a film trial for your cup and sealer':'Check your cup against the 90 mm sip lid'} →
+          </Link>}
           {hasLidTrial(slug) && <a className="text-link" href="#lid-trial">{slug==='cup-lid-weight-caliber-guide' ? 'Calculate lid weight' : 'Choose a cup and lid to test'} ↓</a>}
           {plannerGuides.has(slug) && <a href="#carton-planner" className="text-link">Compare cup models and calculate cartons ↓</a>}
         </div>
@@ -318,13 +321,15 @@ export default function BlogPost() {
                 {block.table && slug==='bubble-tea-cup-sizes-guide' && <Link className="text-link" to="/blog/plastic-cup-oz-to-ml-chart/#cup-finder">Convert another size and find a sample →</Link>}
                 {i===firstTable && ['cup-lid-compatibility-guide','pet-vs-pp-cups'].includes(slug) &&
                   <p className="guide-context-link">Using a 90 mm rim? <Link className="text-link" to="/blog/90mm-pet-cup-size-chart-260ml-600ml/">Check heights and base widths for six PET cup sizes</Link> before comparing lids.</p>}
-                {i===firstTable && slug==='cup-lid-compatibility-guide' && <p className="guide-context-link"><Link className="text-link" to="/products/lids-sealing-films/#strawless">Check the 90 mm strawless lid listing →</Link> · <Link className="text-link" to="/bubble-tea-cups/#boba-models" state={{guide:slug}}>Compare 95 mm PET and PP cups for bubble tea →</Link></p>}
+                {i===firstTable && slug==='cup-lid-compatibility-guide' && <p className="guide-context-link"><Link className="text-link guide-closure" to="/products/lids-sealing-films/#match-closure" state={{guide:slug,closure:'Strawless lid'}}>Check the 90 mm sip lid against your cup →</Link> · <Link className="text-link" to="/bubble-tea-cups/#boba-models" state={{guide:slug}}>Compare 95 mm PET and PP cups for bubble tea →</Link></p>}
                 {block.table && showSamplesWithTable && i === firstTable && (hasLidTrial(slug)
                   ? <LidTrial key={slug} slug={slug}/> : <GuideSamples slug={slug} />)}
                 {i===firstTable && ['pet-cup-capacity-carton-planning-guide','smoothie-cups-dome-lid-clearance','us-standard-98mm-pet-cups-guide'].includes(slug) &&
                   <p className="guide-context-link">Planning a wholesale order? <Link className="text-link" to="/products/pet-cold-cups/#case-order" state={{guide:slug}}>Compare PET case packs and download the model list</Link>. Ask for matching lids separately.</p>}
                 {i===firstTable && ['105mm-dessert-bucket-pp-cup-guide','109mm-pp-fruit-bucket-torch-cup-size-chart','119mm-pp-cup-size-chart-700ml-1000ml','pet-dessert-cups-sourcing-guide'].includes(slug) &&
                   <p className="guide-context-link"><Link className="text-link" to="/food-packaging/#case-order" state={{guide:slug}}>Calculate pieces per order for PP dessert and fruit buckets</Link> and compare case quantities before requesting prices.</p>}
+                {i===firstTable && ['cup-lid-weight-caliber-guide','smoothie-cups-dome-lid-clearance'].includes(slug) &&
+                  <p className="guide-context-link"><Link className="text-link guide-closure" to="/products/lids-sealing-films/#match-closure" state={{guide:slug,closure:slug==='smoothie-cups-dome-lid-clearance'?'Dome lid':'Flat lid'}}>Request lids separately for an existing cup →</Link></p>}
                 {i===firstTable && slug==='cup-sealing-film-machine-guide' &&
                   <p className="guide-context-link">Adding a logo to a sealed drink? <Link className="text-link" to="/bubble-tea-cups/#boba-print" state={{guide:slug}}>Select a 95 mm cup for a print and film trial</Link>. Choose sealing film to include the machine and roll details.</p>}
                 {i===firstTable && slug==='custom-cup-printing-cost-guide' &&

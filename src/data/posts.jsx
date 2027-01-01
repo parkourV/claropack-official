@@ -228,12 +228,12 @@ export const posts = {
   },
 
   'cup-sealing-film-machine-guide': {
-    title: 'Cup Sealing Film for 95 mm PET and PP Cups: Will It Fit?',
-    description: 'A 95 mm cup rim tells you the cup size. Check roll width, seal layer and machine insert separately before ordering film for PET or PP bubble tea cups.',
+    title: 'Cup Sealing Film for 95 mm Cups | PET vs PP Machine Fit',
+    description: 'Does your cup fit a sealing machine? Compare two 95 mm PET and PP cups, check the insert and roll width, and identify the seal layer before buying film.',
     date: "2026-08-18",
-    dateModified: "2026-12-30",
+    dateModified: "2027-01-01",
     author: "Claropack Technical Team",
-    excerpt: 'To check a custom cup for a sealing machine, match the rim to the machine insert and the film’s sealing layer to the cup material. Two cups with the same 95 mm rim can need different films.',
+    excerpt: 'A 95 mm cup can fit the machine insert and still fail to seal. Check the holder against the cup drawing, then verify that the film’s seal layer bonds to the rim material. Test PET and PP cups separately.',
     quickFacts: [
       {"label": "Cup input", "value": "Exact model and material"},
       {"label": "Machine input", "value": "Make, model and tooling"},
@@ -243,6 +243,7 @@ export const posts = {
       {"type": "text", "h2": "What should I send for a cup and sealing film trial?", "body": "Send the cup code, rim drawing, sealer make and model, a photo of the cup holder and the current roll label. Include the roll width and, for printed film, the repeat length. Ask for a trial with the exact cup and film before approving the print run."},
       {"type": "comparison", "h2": "What to verify in a trial", "body": "Use the supplier guidance and machine instructions when planning the trial. Record the results for future orders.", "table": {"head": ["Item", "Example input", "Check"], "rows": [["Cup", "95-500 U PP", "Confirm rim drawing"], ["Alternative cup", "95-500 PET", "Confirm material and film separately"], ["Film", "Proposed roll specification", "Confirm width, repeat and material"], ["Machine", "Make and model", "Confirm tooling and settings"]]}},
       {"type":"text","h2":"Does a 95 mm cup need 95 mm wide sealing film?","body":"You cannot determine roll width from the cup diameter. Measure the cup across its outer rim and the film from one side edge to the other. For a printed roll, measure the distance between matching registration marks along the feed direction. Record all three values separately and compare them with the machine and film specifications."},
+      {"type":"text","h2":"Can I switch from PP to PET on the same sealing machine?","body":"Compare the drawings before switching. The 95-500 U PP is 112 mm high with a 70 mm base. The 95-500 PET is 126 mm high with a 60 mm base. Both are listed at 500 mL with a 95 mm rim. Check the 14 mm height difference and the narrower base against the holder and supports. Ask the film supplier to identify a suitable seal layer for each cup."},
       {"type": "text", "h2": "Run a representative service check", "body": "After the supplier confirms the setup, follow the machine instructions for a sample run. Inspect the seal around the full rim and check opening behavior with the intended drink. Record the settings and any failures so the supplier can review the results."},
       {"type": "text", "h2": "Confirm the order details", "body": "Ask about roll dimensions, artwork requirements, minimum quantity and carton configuration. Film thickness and printing availability require confirmation for the selected film. Keep an approved sample and specification with the purchase record."}
     ],
@@ -548,12 +549,12 @@ export const posts = {
   },
 
   'strawless-sipper-lids-guide': {
-    dateModified: "2026-12-30",
-    title: 'What Is a Strawless Lid? 90 mm Sip Lid vs Flat and Dome Lids',
-    description: 'Compare a 90 mm PET sip lid with flat and dome lids for iced coffee, foam and toppings. Check the drinking opening, cup rim and sample fit.',
+    dateModified: "2027-01-01",
+    title: 'What Is a Strawless Lid? 90 mm Sip Lid Fit for Iced Coffee',
+    description: 'See which 380 and 500 mL cups to test with a 90 mm strawless lid. Compare sip, flat and dome lids for iced coffee, cold foam and toppings.',
     date: '2026-09-01',
     author: 'Claropack Technical Team',
-    excerpt: 'A strawless lid has a sip opening so you can drink directly from the cup. For iced coffee, check how the drink flows past the ice. For thick foam or large toppings, check the space above the fill line and the size of the opening.',
+    excerpt: 'A strawless lid has a built-in opening for drinking directly from the cup. For iced coffee, check both the rim grip and the flow past the ice. A 90 mm sip lid is a candidate for the 90-500 PET. The 95-500 PET holds the same volume but needs a different size.',
     quickFacts: [
       { label: 'Sip / Strawless Lid', value: '90 mm, PET, 3.2 g' },
       { label: 'Dome / Half-Round', value: '90-98 mm, PET, 3.5 g' },
@@ -561,6 +562,11 @@ export const posts = {
       { label: 'Sample check', value: 'Sip opening and rim grip' }
     ],
     content: [
+      {
+        type: 'text',
+        h2: 'How do you test a strawless lid with iced coffee?',
+        body: 'Use the same cup and ice portion for each lid. Check the edge all the way around, then take a sip with the vent clear. Record separately whether liquid escapes at the rim, splashes through the opening or stops flowing when ice reaches the slot. A tight rim can still leave an open path through the sip hole during delivery.'
+      },
       {
         type: 'text',
         h2: 'When does a sip lid work better than a dome lid?',

@@ -37,7 +37,9 @@ def ready():
     assert asset.encode() in read(latest), 'Latest bundle not yet live'
     assert latest.encode() in read('/sitemap.xml') and latest.encode() in read('/feed.xml'), 'Missing new URL'
 retry(ready, 10)
-urls = [e.text for e in ET.fromstring(read('/sitemap.xml')).findall('.//{*}loc')]
+entries = ET.fromstring(read('/sitemap.xml')).findall('{*}url')
+urls = [e.findtext('{*}loc') for e in entries]
+modified = {e.findtext('{*}loc'): e.findtext('{*}lastmod') for e in entries}
 assert len(urls)==len(set(urls)) and all(x.startswith(site+'/') for x in urls)
 paths = [urlsplit(u).path for u in urls]
 assert set(paths)=={'/'+p.relative_to(dist).as_posix()[:-10] for p in dist.rglob('index.html')}
@@ -55,6 +57,8 @@ def visit(path):
                 for obj in node: check_snippets(obj)
             elif isinstance(node, dict):
                 types = node.get('@type', [])
+                if types == 'Article' and node.get('dateModified'):
+                    assert (modified.get(site+path) or '') >= node['dateModified'][:10], (path,'Update sitemap lastmod for revised article')
                 if 'Product' in (types if isinstance(types, list) else [types]):
                     assert any(node.get(k) for k in ('review','offers','aggregateRating')), (path,'Incomplete Product snippet')
                 for obj in node.values(): check_snippets(obj)

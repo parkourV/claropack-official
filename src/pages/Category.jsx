@@ -5,6 +5,7 @@ import './catalog.css'
 import {anchorFor, modelView, seriesImages} from '../data/modelViews.js'
 import ModelSummary from './ModelSummary.jsx'
 import CaseOrder,{DownloadSpecs} from './CaseOrder.jsx'
+import ClosureMatch from './ClosureMatch.jsx'
 import IcedCoffee from './IcedCoffee.jsx'
 import { Link, useParams, useLocation, Navigate } from 'react-router-dom'
 import { useSEO, useJsonLd } from '../seo.jsx'
@@ -89,11 +90,13 @@ export default function Category() {
           <h1>{cat.h1}</h1>
           <p>{cat.intro}</p>
           {['pet-cold-cups','lids-sealing-films'].includes(slug) && <p><Link className="text-link" to="/clear-plastic-cups-with-lids/">Get a combined quote for 12, 16 and 20 oz cups with lids →</Link></p>}
+          {category==='lids' && <p><a className="text-link" href="#match-closure">Check your cup and request a trial ↓</a></p>}
           <a className="text-link" href="#models">Compare models and sizes ↓</a>
           {slug==='pet-cold-cups' && <p><a className="text-link" href="#case-order">Download PET cup specs or order by case ↓</a></p>}
         </div>
       </section>
 
+      {category==='lids' && <ClosureMatch/>}
       {slug === 'pet-cold-cups' && <><IcedCoffee rows={rows} /><CaseOrder source={slug}/></>}
       <section className="section">
         <div className="container about-grid">

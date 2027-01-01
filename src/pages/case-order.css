@@ -3,6 +3,10 @@
 .case-layout h2 {font-size:clamp(1.7rem,3.2vw,2.35rem);line-height:1.15;letter-spacing:-.025em}
 .case-layout p {margin:15px 0;color:#475569;max-width:58ch}
 .case-sheet {background:white;min-width:0;padding:clamp(16px,3vw,30px);border-top:3px solid #0284c7;box-shadow:var(--shadow-subtle)}
+#match-closure .lid-fields {margin-bottom:14px}
+#match-closure .form-field {margin:0 0 14px;min-width:0;font-size:.9rem;color:#0c4a6e}
+#match-closure .form-field select {font-size:16px;min-height:46px;min-width:0;max-width:100%;font-weight:400}
+#match-closure .case-facts {gap:7px}
 .case-download,.case-edit {display:inline-flex;align-items:center;gap:8px;background:none;border:0;color:#03699a;font:inherit;font-size:.94rem;font-weight:650;text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:8px 0;min-height:44px}
 .case-download:disabled,.case-order .btn:disabled {opacity:.65;cursor:not-allowed}
 .case-fields {min-width:0;color:#0c4a6e}

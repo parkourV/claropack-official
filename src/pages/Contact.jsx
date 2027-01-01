@@ -2,6 +2,7 @@ import React, { useEffect, useState, useRef } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useSEO, useJsonLd } from '../seo.jsx'
 import { categories } from '../data/categories.jsx'
+import {CupReference,referenceNote,measurementNote} from './ClosureMatch.jsx'
 import { closureChoices, comparisonSets } from '../data/buyerGuides.js'
 import {modelView} from '../data/modelViews.js'
 import {DetailWindow} from './ModelView.jsx'
@@ -60,7 +61,8 @@ function defaults(search) {
   const kind = types[params.get('intent')==='sample' ? 1 : params.get('intent')==='print' ? 2 : 0]
   const print = Object.hasOwn(prints,params.get('print')) ? params.get('print') : 'unsure'
   const planner=Boolean(model && !model.pair && params.get('via')==='carton')
-  const lidBrief=code==='lids' && ['cup-lid-compatibility-guide','cup-caliber-standardization-guide','90mm-injection-lid-selection-guide','cup-lid-weight-caliber-guide'].includes(from)
+  const cupRef=code==='lids' && from==='lids-sealing-films' && models.has(params.get('cupRef')) ? params.get('cupRef') : ''
+  const lidBrief=code==='lids' && ['lids-sealing-films','cup-lid-compatibility-guide','cup-caliber-standardization-guide','90mm-injection-lid-selection-guide','cup-lid-weight-caliber-guide'].includes(from)
   const rim=params.get('rim') || ''
   const measured=lidBrief && /^\d{1,3}(\.\d{1,2})?$/.test(rim) && Number(rim)>0 ? rim : ''
   const qty=(planner || (lidBrief && from==='cup-lid-weight-caliber-guide')) && orderSize(params.get('qty'))
@@ -86,7 +88,7 @@ function defaults(search) {
   if(from===mixSource && !model && code==='pet' && kind===types[1]) brief='Please recommend a 98 mm PET cup and lid sample set for a 12, 16 and 20 oz menu.'
   const runs=(from==='custom-printed-cups' || (from==='bubble-tea-cups' && model)) && kind===types[2] ? readPrintRuns(params.get('runs')) : null
   if(from==='custom-printed-cups' && !model && kind===types[2]) brief='Please suggest a printable cup and quote setup, proof and production separately.'
-  return {model,code,packType,from,kind,print,planner,brief,closure,referredBy,runs,measured,quantity:qty ? String(qty) : ''}
+  return {model,code,packType,from,kind,print,planner,brief,closure,referredBy,runs,measured,cupRef,quantity:qty ? String(qty) : ''}
 }
 
 export default function Contact() {
@@ -114,7 +116,7 @@ function QuoteForm({preset}) {
   const incomplete=Boolean((cases && !cases.valid) || (order && !order.valid) || (batch && !batch.empty && !batch.valid))
   const [print,setPrint]=useState(preset.print)
   const [closure,setClosure]=useState(()=>preset.closure)
-  const [briefFields,setBriefFields]=useState({artworkCount:'',perDesign:'',artworkState:'',ink:'',rim:preset.measured || '',machine:'',rollWidth:'',filmLabel:''})
+  const [briefFields,setBriefFields]=useState({artworkCount:'',perDesign:'',artworkState:'',ink:'',rim:preset.measured || '',cupRef:preset.cupRef || '',cupMaterial:'',filmFinish:'',opening:'',machine:'',rollWidth:'',filmLabel:''})
   const updateBrief=e=>{
     const {name,value}=e.target
     if (!started.current) { started.current=true; track('quote_start') }
@@ -156,6 +158,9 @@ function QuoteForm({preset}) {
   const closureLine=canSelectClosure && closure ? 'Closure: '+closure : ''
   const showRim=canSelectClosure && !model?.pair && (Boolean(closure) || code==='lids')
   const showMachine=canSelectClosure && closure==='Sealing film'
+  const showOpening=code==='lids' && ['Flat lid','Dome lid','Single-hole lid'].includes(closure)
+  const reference=code==='lids' && referenceNote(briefFields.cupRef,closure)
+  const rimNote=code==='lids' && measurementNote(briefFields.rim,briefFields.cupRef,closure)
   const clean=value=>value.trim().replace(/[\r\n]+/g,' ')
   const detail=(label,value)=>clean(value) ? label+': '+clean(value) : ''
   const briefLines=[
@@ -166,7 +171,12 @@ function QuoteForm({preset}) {
       detail('Ink colors or references',briefFields.ink),
       artworkStates[briefFields.artworkState] && 'Artwork status: '+artworkStates[briefFields.artworkState]
     ] : []),
+    reference && detail('Reference only, quote closures separately',reference),
+    code==='lids' && !reference && detail('Existing cup',briefFields.cupMaterial),
+    showOpening && detail('Opening or straw requirement',briefFields.opening),
+    showMachine && detail('Film finish or print request',briefFields.filmFinish),
     showRim && detail('Measured cup rim (mm)',briefFields.rim),
+    rimNote,
     showMachine && detail('Sealing machine brand / model',briefFields.machine),
     showMachine && detail('Film roll width (mm)',briefFields.rollWidth),
     showMachine && detail('Film label or material',briefFields.filmLabel)
@@ -240,7 +250,7 @@ function QuoteForm({preset}) {
             setModel(null)
             setValues(v=>v.message===preset.brief?{...v,message:''}:v)
             setClosure('')
-            setBriefFields(v=>({...v,rim:'',machine:'',rollWidth:'',filmLabel:''}))
+            setBriefFields(v=>({...v,rim:'',cupRef:'',cupMaterial:'',machine:'',rollWidth:'',filmLabel:'',filmFinish:'',opening:''}))
             setNote('')
           }}>Remove</button></div>}
           <input type="text" hidden name="website" aria-hidden="true" tabIndex={-1} autoComplete="off"/>
@@ -266,7 +276,7 @@ function QuoteForm({preset}) {
             <button type="button" onClick={()=>{setMix(null);setNote('')}}>Remove cup list</button>
           </div>}
           <div className="form-row">
-            <label className="form-field">Product line<select name="category" value={code} onChange={e=>{setCode(e.target.value);setItems(null);setMix(null);setRuns(null);choosePackType('');setClosure('');setModel(null);setBriefFields(v=>({...v,rim:'',machine:'',rollWidth:'',filmLabel:''}));setNote('')}}>
+            <label className="form-field">Product line<select name="category" value={code} onChange={e=>{setCode(e.target.value);setItems(null);setMix(null);setRuns(null);choosePackType('');setClosure('');setModel(null);setBriefFields(v=>({...v,rim:'',cupRef:'',cupMaterial:'',machine:'',rollWidth:'',filmLabel:'',filmFinish:'',opening:''}));setNote('')}}>
               {Object.entries(lines).map(([k,n])=><option key={k} value={k}>{n}</option>)}</select></label>
             <label className="form-field">I need<select name="inquiry_type" value={kind} onChange={e=>setKind(e.target.value)}>{types.map(t=><option key={t}>{t}</option>)}</select></label>
           </div>
@@ -302,16 +312,33 @@ function QuoteForm({preset}) {
             </select></label>
           </fieldset>}
           {canSelectClosure && <label className="form-field">Lid or sealing film (optional)
-            <select name="closure" value={closure} onChange={e=>{setClosure(e.target.value);setBriefFields(v=>({...v,machine:'',rollWidth:'',filmLabel:''}));setNote('')}}>
+            <select name="closure" value={closure} onChange={e=>{setClosure(e.target.value);setBriefFields(v=>({...v,machine:'',rollWidth:'',filmLabel:'',filmFinish:'',opening:''}));setNote('')}}>
               <option value="">Select if needed</option>
               {(code==='lids'?allLids:closureChoices).map(c=><option key={c}>{c}</option>)}
             </select></label>}
+          {code==='lids' && <>
+            <CupReference value={briefFields.cupRef} onChange={cupRef=>{
+              setBriefFields(v=>({...v,cupRef,rim:'',cupMaterial:''}))
+              setNote('')
+            }}/>
+            {reference ? <p className="brief-hint">For fit only. {reference}</p> :
+              <label className="form-field">Your cup material and model (optional)
+                <input name="cupMaterial" maxLength={90} placeholder="e.g. PP, 500 mL, supplier code" value={briefFields.cupMaterial} onChange={updateBrief}/>
+              </label>}
+          </>}
+          {showOpening && <label className="form-field">Opening or straw requirement (optional)
+            <input name="opening" maxLength={80} placeholder="e.g. 12 mm straw or closed top" value={briefFields.opening} onChange={updateBrief}/>
+          </label>}
           {showRim && <label className="form-field">Measured cup rim in mm (optional)
             <input name="rim" maxLength={40} placeholder="e.g. 95 mm outer rim" value={briefFields.rim} onChange={updateBrief}/>
           </label>}
+          {rimNote && <p className="brief-hint">{rimNote}</p>}
           {showMachine && <p className="brief-hint">Measure the width of the film from edge to edge. You can also send a photo of the label by email or WhatsApp.</p>}
           {showMachine && <label className="form-field">Sealing machine brand / model (optional)
             <input name="machine" maxLength={80} placeholder="e.g. brand and model on nameplate" value={briefFields.machine} onChange={updateBrief}/>
+          </label>}
+          {showMachine && <label className="form-field">Film finish or print request (optional)
+            <input name="filmFinish" maxLength={100} placeholder="e.g. easy peel, logo, print repeat in mm" value={briefFields.filmFinish} onChange={updateBrief}/>
           </label>}
           {showMachine && <div className="form-row">
             <label className="form-field">Film roll width in mm (optional)

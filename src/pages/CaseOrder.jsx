@@ -56,10 +56,7 @@ export function CaseFields({source,items,setItems}){
   </div>
 }
 
-export default function CaseOrder({source}){
-  const food=source==='food-packaging'
-  const catalog=caseCatalogs[source]
-  const guide=useLocation().state?.guide
+export function useVisibleSheet(){
   const sheet=useRef(null)
   useEffect(()=>{
     if(!window.IntersectionObserver)return
@@ -70,6 +67,14 @@ export default function CaseOrder({source}){
     observer.observe(node)
     return ()=>observer.disconnect()
   },[])
+  return sheet
+}
+
+export default function CaseOrder({source}){
+  const food=source==='food-packaging'
+  const catalog=caseCatalogs[source]
+  const guide=useLocation().state?.guide
+  const sheet=useVisibleSheet()
   const [items,setItems]=useState(()=>[{row:catalog.find(r=>r[0]===(food?'400 Dessert Bucket PP':'98-500 A PET')),count:''}])
   const order=caseOrder(items)
   return <section id="case-order" className="case-order" aria-labelledby="case-title">
