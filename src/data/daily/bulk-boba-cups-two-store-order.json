@@ -1,0 +1,99 @@
+{
+  "date": "2027-01-02",
+  "title": "How Many Cases of Boba Cups Do Two Shops Need?",
+  "description": "Compare one shared shipment with two store deliveries. Calculate full cases, cups per sleeve and extra stock for 95 mm PET or PP bubble tea cups.",
+  "topic": "Purchasing",
+  "category": "mixed",
+  "scene": "logistics",
+  "caption": "Stacks of cups inside a shipping carton. Ask for the sleeve count and case pack of the exact cup you order.",
+  "keyword": "bulk boba cups by the case",
+  "excerpt": "Two shops need 2,000 cups between them. See when two cases cover both counters and when a sleeve requirement pushes the order to three.",
+  "intro": "If one shop needs 1,100 cups and another needs 900 of the same model, two shared cases of 1,000 cover the order. Separate full-case deliveries take three. Before combining orders, check whether each shop can accept the split in sealed sleeves.",
+  "purchase": [
+    "/bubble-tea-cups/#menu-order",
+    "Compare 16 and 22 oz boba cup orders by size"
+  ],
+  "samples": [
+    "95-500 PET",
+    "95-700 PET",
+    "95-500 Flat-Bottom PP",
+    "95-750 Flat-Bottom PP"
+  ],
+  "related": [
+    "bubble-tea-cup-sizes-guide",
+    "how-many-iced-coffee-cups-and-lids-to-order",
+    "95mm-pet-pp-menu-planning-guide"
+  ],
+  "content": [
+    {
+      "h2": "Which cups can the two shops share?",
+      "body": "Start with one exact cup code and one approved print design. Subtract each shop’s usable stock from its forecast, including any reserve it needs. Keep a separate line for every cup size. Two shops that both use a 95 mm rim may still need different cups, artwork or film."
+    },
+    {
+      "h2": "What changes when each shop receives full cases?",
+      "body": "For separate deliveries, divide each shop’s needs by the case pack and round each result up. For one delivery, add the needs first and round up once. The table assumes you can divide the cups exactly between the shops. Both models hold a listed 500 mL. Check the shape and closure with your equipment before switching.",
+      "table": {
+        "head": [
+          "Model",
+          "Cups per case",
+          "Ship separately",
+          "One receiving point"
+        ],
+        "rows": [
+          [
+            "95-500 PET",
+            "1,000",
+            "2 + 1 cases · 3,000 cups",
+            "2 cases · 2,000 cups"
+          ],
+          [
+            "95-500 Flat-Bottom PP",
+            "500",
+            "3 + 2 cases · 2,500 cups",
+            "4 cases · 2,000 cups"
+          ]
+        ]
+      }
+    },
+    {
+      "h2": "Why can one extra cup change the order?",
+      "body": "Take the 1,000-cup PET case and assume 50 cups per sealed sleeve. At 1,100 and 900 cups, the shops need 22 and 18 sleeves. That fits two cases exactly. Now move one cup from the second shop’s forecast to the first. At 1,101 and 899 cups, the shops need 23 and 18 full sleeves. Two cases supply only 40 sleeves. The shared order now takes three cases, even though total demand is still 2,000 cups."
+    },
+    {
+      "h2": "Where do I find the sleeve count?",
+      "body": "Check the carton label or ask for pieces per sleeve and sleeves per carton. For example, Biocean lists 50 cups per sleeve and 20 sleeves per case for a 16 oz PET cup with a 98 mm rim. The 50-cup sleeve in our calculation is illustrative. Confirm the inner pack for your specific 95 mm cup before splitting stock."
+    },
+    {
+      "h2": "Which delivery option costs less?",
+      "body": "Ask for freight to each shop and a separate price for one delivery. For the shared option, include the cost of moving stock to the second shop, staff time and storage. Keep usable extra cups in the next order’s inventory count. If the shops use different lid styles, run the comparison again for each lid code."
+    },
+    {
+      "h2": "What should I send for a two-location quote?",
+      "body": "Copy this request into the quote form and replace the example figures with your own. “We need 95-500 PET cups, 1,100 for Shop A and 900 for Shop B. Both shops require sealed sleeves. Please confirm cups per sleeve, sleeves per case and the minimum order. Quote delivery to each shop separately and a second option with all cases shipped to Shop A.” Add both postal codes, your target delivery date and any printing requirements."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Can I combine regular and large cups to fill one case?",
+      "a": "Calculate each model separately. Ask whether the supplier can pack mixed cases and what that would cost before assuming two sizes share a carton."
+    },
+    {
+      "q": "What if the cups are printed for different locations?",
+      "a": "Count each design separately unless both shops can use the same approved artwork. Check the minimum print run per design, even when both orders ship together."
+    },
+    {
+      "q": "Does a sleeve quantity mean I can buy one sleeve?",
+      "a": "The sleeve count describes the inner pack. Ask for the selling unit and minimum order separately. A supplier may sell only full cases."
+    }
+  ],
+  "sources": [
+    [
+      "Claropack cup specifications and carton counts",
+      "https://claropack.com/claropack-cup-specs.csv"
+    ],
+    [
+      "Biocean 16 oz PET cup packing example",
+      "https://bioceanstore.com/products/16-oz-clear-pet-plastic-cold-cup-with-98mm-1000-case"
+    ]
+  ]
+}
