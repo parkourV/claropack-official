@@ -12,6 +12,7 @@ import { CupPlanner } from './CupPlanner.jsx'
 import { comparisonSets } from '../data/buyerGuides.js'
 import LidTrial, {hasLidTrial} from './LidTrial.jsx'
 import CapacityFinder from './CapacityFinder.jsx'
+import BobaFill from './BobaFill.jsx'
 import StoreOrder,{storeGuide} from './StoreOrder.jsx'
 import {useSalesRoute} from '../data/salesRoute.js'
 import './guide-quote.css'
@@ -256,6 +257,7 @@ export default function BlogPost() {
           {slug==='bubble-tea-cup-sizes-guide' &&
             <p className="guide-menu">
               <a className="text-link" href="#boba-size-chart">See the 12–32 oz chart ↓</a>
+              <a className="text-link" href="#boba-fill">Check my recipe and request a sample ↓</a>
               <Link className="text-link" to="/bubble-tea-cups/#boba-models" state={{guide:slug}}>Compare 500 and 700 mL samples →</Link>
               <Link className="text-link" to="/bubble-tea-cups/#menu-order" state={{guide:slug}}>Calculate cases for both sizes →</Link>
             </p>}
@@ -311,6 +313,7 @@ export default function BlogPost() {
                 {i===firstTable && slug==='pe-vs-pla-lined-paper-bowls' &&
                   <p className="guide-context-link"><Link className="text-link" to="/food-packaging/#meal-order" state={{guide:slug}}>Price bowls, lids and side cups for one order →</Link> Choose soup or salad and enter your serving size and number of meals.</p>}
                 {i===firstTable && slug===storeGuide && <StoreOrder/>}
+                {block.recipeCheck && <BobaFill/>}
                 {i === firstBody && purchaseStep && <p className="guide-purchase-step"><Link className="text-link" to={purchaseStep[0]} state={{guide:slug}}>{purchaseStep[1]} →</Link></p>}
                 {i === firstBody && clearCupLink && <p className="guide-context-link">{clearCupLink[0]}<Link className="text-link" to="/clear-plastic-cups-with-lids/" state={{guide:slug}}>{clearCupLink[1]}</Link>{clearCupLink[2]}</p>}
                 

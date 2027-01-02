@@ -112,7 +112,7 @@ export const posts = {
     title: 'Bubble Tea Cup Sizes in mL and oz: 16 oz vs 22 oz Milk Tea',
     description: '16 oz vs 22 oz milk tea is about 473 vs 651 mL. See a 12–32 oz size chart, check room for ice and pearls, and calculate 500 and 700 mL cup cases.',
     date: '2026-07-31',
-    dateModified: '2027-01-01',
+    dateModified: '2027-01-02',
     author: 'Claropack Sourcing Advisor',
     excerpt: 'A 16 US fl oz milk tea holds about 473 mL. A 22 US fl oz serving holds about 651 mL, or 37.5% more. Shops use different names for regular and large, so check the volume on the menu.',
     quickFacts: [
@@ -137,7 +137,7 @@ export const posts = {
             ['Extra large', '24 fl oz', '710 ml', 'A 700 ml cup is too small even before headspace'],
             ['Jumbo', '32 fl oz', '946 ml', 'Confirm the specific catalog capacity']
           ] } },
-      { type: 'text', h2: 'Will a 500 mL or 700 mL cup fit the recipe?',
+      { type: 'text', h2: 'Will a 500 mL or 700 mL cup fit the recipe?', recipeCheck:true,
         body: 'If 16 oz is the total finished volume, a nominal 500 mL cup leaves about 27 mL on paper. For a 22 oz drink in a 700 mL cup, the difference is about 49 mL. If your menu ounces count only the liquid, pearls and ice still need space. Make one drink in each sample, fit the lid or film and mark the highest fill line that keeps the rim dry.' },
       { type: 'text', h2: 'How many cups should a milk tea shop order for two sizes?',
         body: 'Suppose a shop serves 160 regular and 70 large drinks per day for 20 days. That works out to 3,200 regular and 1,400 large cups before waste or existing inventory. With 1,000 cups per carton for each 95 mm PET model, four regular cases and two large cases cover the run. Combining both quantities first would suggest five cases and leave one size short.' },

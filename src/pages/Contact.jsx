@@ -16,6 +16,7 @@ import PrintRuns, {printPlan,readPrintRuns} from './PrintRuns.jsx'
 import {MenuFields,menuPlan,readMenu} from './MenuPlan.jsx'
 import {readFoodKit} from './FoodKit.jsx'
 import {useStoreDraft} from '../data/salesRoute.js'
+import {recipeRequest} from './BobaFill.jsx'
 import {readStores,storePlan,StoreFields} from './StoreOrder.jsx'
 import './quote.css'
 
@@ -71,7 +72,7 @@ function defaults(search) {
   const measured=lidBrief && /^\d{1,3}(\.\d{1,2})?$/.test(rim) && Number(rim)>0 ? rim : ''
   const qty=(planner || (lidBrief && from==='cup-lid-weight-caliber-guide')) && orderSize(params.get('qty'))
   const oz=params.get('oz'), space=params.get('space')
-  let brief=''
+  let brief=recipeRequest(params,from,model)
   if (['plastic-cup-oz-to-ml-chart','pet-cold-cups',mixSource,'custom-printed-cups'].includes(from) && model && /^\d{1,2}([.]\d{1,2})?$/.test(oz) && Number(oz)>0 && /^\d{1,3}$/.test(space)) {
     brief='Please check a '+Number(oz)+' US fl oz finished drink with '+Number(space)+' mL of space for the closure.'
   } else if (from==='pe-vs-pla-lined-paper-bowls' && packType==='bowls') {
