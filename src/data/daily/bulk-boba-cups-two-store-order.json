@@ -1,7 +1,7 @@
 {
   "date": "2027-01-02",
   "title": "How Many Cases of Boba Cups Do Two Shops Need?",
-  "description": "Compare one shared shipment with two store deliveries. Calculate full cases, cups per sleeve and extra stock for 95 mm PET or PP bubble tea cups.",
+  "description": "Use the two-store calculator to compare bulk boba cups by the case. Check 95 mm PET and PP case counts, sealed sleeves and extra stock before requesting a quote.",
   "topic": "Purchasing",
   "category": "mixed",
   "scene": "logistics",
@@ -69,7 +69,7 @@
     },
     {
       "h2": "What should I send for a two-location quote?",
-      "body": "Copy this request into the quote form and replace the example figures with your own. “We need 95-500 PET cups, 1,100 for Shop A and 900 for Shop B. Both shops require sealed sleeves. Please confirm cups per sleeve, sleeves per case and the minimum order. Quote delivery to each shop separately and a second option with all cases shipped to Shop A.” Add both postal codes, your target delivery date and any printing requirements."
+      "body": "Enter each shop’s demand in the calculator, then select “Quote both delivery options.” Add both postal codes in the message field. For a manual request, adapt this example. “We need 95-500 PET cups, 1,100 for Shop A and 900 for Shop B. Both shops require sealed sleeves. Please confirm cups per sleeve, sleeves per case and the minimum order. Quote delivery to each shop separately and a second option with all cases shipped to Shop A.” Include your target delivery date and any printing requirements."
     }
   ],
   "faqs": [

@@ -70,6 +70,7 @@ export default function MenuPlan({closure,setClosure}){
         <h2 id="menu-heading">How many cases for a 16 and 22 oz boba menu?</h2>
         <p>For 3,200 regular and 1,400 large drinks, the two PET sizes take four cases plus two. That gives you 6,000 cups for 4,600 drinks. The flat-bottom PP options take seven cases plus three, or 5,000 cups.</p>
         <p>Both pairs have 95 mm rims. The large PP option holds a listed 750 mL and stands 162 mm tall. The 700 mL PET stands 157 mm tall. Check the machine holder, film and fill line for each sample.</p>
+        <p><Link className="text-link" to="/blog/bulk-boba-cups-two-store-order/#store-order">Compare a shared shipment with two store deliveries →</Link></p>
         <Link className="text-link" to="/blog/bubble-tea-cup-sizes-guide/#boba-size-chart">Compare menu ounces with cup capacity →</Link>
       </div>
       <div className="case-sheet demand-tool" ref={sheet}>

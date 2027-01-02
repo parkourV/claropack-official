@@ -214,12 +214,12 @@ export function printCandidate(row) {
   return !row[0].includes('Bucket') && /^\d/.test(row[2])
 }
 
-export function catalogInquiry(category, from, model) {
+export function catalogInquiry(category, from, model, guide) {
   let selection = { category }
   if (model) {
     if (category === 'lids') selection.closure = lidClosure(model)
     else if (category === 'paper') selection.series = model
     else selection = { model }
   }
-  return '/contact/?' + new URLSearchParams({ ...selection, from })
+  return '/contact/?' + new URLSearchParams({ ...selection, from, ...(guide?{guide}:{}) })
 }

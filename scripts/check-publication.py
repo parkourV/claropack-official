@@ -137,6 +137,11 @@ for path,p in docs.items():
     if path in guides:
         assert quotes and p.xpath('//article//figure//img'),path
         key=path.split('/')[2]
+        for selector in ('//header','//footer'):
+            destinations = p.xpath(selector+'//a[starts-with(@href,"/contact/")]/@href')
+            assert destinations and all(parse_qs(urlsplit(h).query).get('from')==[key] for h in destinations), (path,'lost sales source')
+        chats = p.xpath('//a[starts-with(@href,"https://wa.me/")]/@href')
+        assert len(chats)>=3 and all(site+path in parse_qs(urlsplit(h).query).get('text',[''])[0] for h in chats), (path,'WhatsApp context')
         if key in posts:
             post=posts[key]
             assert post['title']==p.xpath('//h1')[0].text_content() and post['intro'] in p.text_content()

@@ -4,6 +4,7 @@ import { reviewRim } from '../data/cartons.js'
 import './catalog.css'
 import {anchorFor, modelView, seriesImages} from '../data/modelViews.js'
 import ModelSummary from './ModelSummary.jsx'
+import {useSalesRoute} from '../data/salesRoute.js'
 import CaseOrder,{DownloadSpecs} from './CaseOrder.jsx'
 import ClosureMatch from './ClosureMatch.jsx'
 import IcedCoffee from './IcedCoffee.jsx'
@@ -16,6 +17,7 @@ export default function Category() {
   const { slug } = useParams()
   const cat = categories[slug]
   const {hash}=useLocation()
+  const {guide}=useSalesRoute()
   const [illustrated, setIllustrated] = useState(false)
   const [caliber, setCaliber] = useState('')
   const [capacity, setCapacity] = useState('')
@@ -71,7 +73,7 @@ export default function Category() {
 
   const isCup = slug === 'pet-cold-cups' || slug === 'injection-pp-cups'
   const category = slug === 'lids-sealing-films' ? 'lids' : slug === 'paper-pla-cups' ? 'paper' : slug === 'pet-cold-cups' ? 'pet' : 'pp'
-  const inquiry = model => catalogInquiry(category, slug, model)
+  const inquiry = model => catalogInquiry(category, slug, model, guide)
   const rows = cat?.specs.rows ?? []
   const caliberIdx = cat?.specs.head.indexOf('Caliber') ?? -1
   const capacityIdx = cat?.specs.head.indexOf('Capacity') ?? -1
@@ -166,7 +168,7 @@ export default function Category() {
           {slug==='lids-sealing-films' && <aside id="strawless" style={{padding:20,background:'#f0f9ff',borderRadius:12,marginBottom:20}}>
             <img src={fallbackImages.sip} width="100" height="100" style={{float:'right',borderRadius:10,margin:'0 0 12px 14px'}} alt={imageAltFor(fallbackImages.sip)} />
             <h3>Which cup fits a 90 mm strawless lid?</h3>
-            <p>The photo illustrates the drinking opening. The catalog lists a 90 mm PET sip lid at 3.2 g. Match the rim profile and test the snap fit on your exact cup. <Link to="/contact/?category=lids&from=lids-sealing-films&intent=sample&closure=Strawless%20lid" className="text-link">Request a lid sample</Link> and include your cup code or dimensions.</p>
+            <p>The photo illustrates the drinking opening. The catalog lists a 90 mm PET sip lid at 3.2 g. Match the rim profile and test the snap fit on your exact cup. <Link to={inquiry('Sip / strawless lid')+'&intent=sample'} className="text-link">Request a lid sample</Link> and include your cup code or dimensions.</p>
           </aside>}
           {isCup && <div className="catalog-filters" aria-label="Filter catalog">
             <label>Rim diameter<select value={caliber} onChange={e => setCaliber(e.target.value)}>
@@ -185,7 +187,7 @@ export default function Category() {
             {visibleRows.map((row, i) => (
               <div key={row[0]} id={anchorFor(row[0])} data-selected={hash==='#'+anchorFor(row[0]) || undefined} className="product-card" style={{ background: '#fff', border: '1px solid #e2e8f0', borderRadius: '12px', overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
                 <div className="catalog-model-body">
-                  <ModelSummary row={row} headings={cat.specs.head} source={slug} isCup={isCup}/>
+                  <ModelSummary guide={guide} row={row} headings={cat.specs.head} source={slug} isCup={isCup}/>
                   {isCup && reviewRim(row) && <p className="rim-note">{reviewRim(row)}</p>}
                   <Link to={inquiry(row[0])} className="btn btn-primary" style={{ marginTop: 'auto', textAlign: 'center' }}>Request Quote</Link>
                 </div>

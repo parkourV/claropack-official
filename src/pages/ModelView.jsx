@@ -29,13 +29,13 @@ export function Dimensions({row}) {
   </div>
 }
 
-export default function ModelView({row,isCup,source}) {
+export default function ModelView({row,isCup,source,guide}) {
   const dialog=useRef(null)
   const [opened,setOpened]=useState(false)
   const [name,rim,capacity,dims]=row
   if(!modelView(name)) return isCup ? <Dimensions row={row}/> : null
   const alt=isCup ? name+' · '+capacity+' · '+dims : name+' profile example'
-  const params=new URLSearchParams({from:source,intent:'sample',...(isCup?{model:name}:{category:'lids',closure:lidClosure(name)})})
+  const params=new URLSearchParams({from:source,intent:'sample',...(guide?{guide}:{}),...(isCup?{model:name}:{category:'lids',closure:lidClosure(name)})})
   return <>
     <button className="model-open" type="button" aria-label={'Enlarge '+name} aria-haspopup="dialog"
       onClick={()=>{setOpened(true);dialog.current.showModal()}}>

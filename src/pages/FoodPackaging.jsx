@@ -151,7 +151,7 @@ export default function FoodPackaging() {
                 {bucketRows.map(([model, caliber, capacity, dimensions, weight, carton]) => (
                   <tr key={model}>
                     <th scope="row">
-                      <Link className="food-model-link" to={catalogLink(model)}>
+                      <Link className="food-model-link" state={{guide}} to={catalogLink(model)}>
                         <span className="food-model-photo"><DetailWindow name={model} alt={model + ' catalog size photo'} /></span>
                         <span>{model}<small>View catalog photo</small></span>
                       </Link>
